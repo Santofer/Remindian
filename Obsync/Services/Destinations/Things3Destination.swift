@@ -688,7 +688,7 @@ class Things3Destination: TaskDestination {
                 set cutoff to (current date) - \(days) * days
                 set todoList to {}
                 set itemCount to 0
-                repeat with toDo in to dos of list "Logbook"
+                repeat with toDo in to dos of \(Things3Destination.listSpecifier(for: "Logbook"))
                     set itemCount to itemCount + 1
                     if itemCount > 500 then exit repeat
                     set todoCompletionDate to ""
@@ -776,12 +776,32 @@ class Things3Destination: TaskDestination {
         return tasks
     }
 
+    /// Things' own identifiers for its built-in lists. Unlike the names, they
+    /// are the same in every language: a Chinese Things has no `list "Logbook"`
+    /// (it is 日志簿), but `list id "TMLogbookListSource"` always resolves. (#117)
+    static let builtInListIds: [String: String] = [
+        "Inbox": "TMInboxListSource",
+        "Today": "TMTodayListSource",
+        "Anytime": "TMNextListSource",
+        "Upcoming": "TMCalendarListSource",
+        "Someday": "TMSomedayListSource",
+        "Logbook": "TMLogbookListSource",
+        "Trash": "TMTrashListSource",
+    ]
+
+    /// The AppleScript reference for a list: by identifier for a built-in list,
+    /// by (escaped) name for anything else.
+    static func listSpecifier(for listName: String) -> String {
+        if let id = builtInListIds[listName] { return "list id \"\(id)\"" }
+        return "list \"\(appleScriptEscape(listName))\""
+    }
+
     /// Fetch tasks from a specific Things 3 list via AppleScript (with 30s timeout).
     private func fetchTasksFromList(_ listName: String) async throws -> [SyncTask] {
         // `list "Name"` is localized by Things (Today/Hoy/Aujourd'hui…). Used for
         // the per-list pass; the locale-independent fallback below uses a status
         // query instead. (#77)
-        try await fetchTasks(collection: "to dos of list \"\(Things3Destination.appleScriptEscape(listName))\"", defaultList: listName)
+        try await fetchTasks(collection: "to dos of \(Things3Destination.listSpecifier(for: listName))", defaultList: listName)
     }
 
     /// Locale-independent open-task fetch — doesn't reference any (localized)

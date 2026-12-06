@@ -142,3 +142,21 @@ final class Things3DestinationTests: XCTestCase {
         XCTAssertTrue(script.contains("My \\\"Big\\\" Project\\\\"), "Quote and backslash must be escaped. Got:\n\(script)")
     }
 }
+
+/// #117 — built-in Things lists must be addressed by identifier, not by their
+/// English name, which does not exist when Things runs in another language.
+final class Things3ListSpecifierTests: XCTestCase {
+
+    func test_117_builtInListsAreAddressedByLocaleIndependentId() {
+        XCTAssertEqual(Things3Destination.listSpecifier(for: "Logbook"), "list id \"TMLogbookListSource\"")
+        XCTAssertEqual(Things3Destination.listSpecifier(for: "Today"), "list id \"TMTodayListSource\"")
+        for name in ["Inbox", "Today", "Anytime", "Upcoming", "Someday", "Logbook"] {
+            XCTAssertTrue(Things3Destination.listSpecifier(for: name).hasPrefix("list id \"TM"), name)
+        }
+    }
+
+    func test_117_otherListsAreStillAddressedByEscapedName() {
+        XCTAssertEqual(Things3Destination.listSpecifier(for: "Errands"), "list \"Errands\"")
+        XCTAssertEqual(Things3Destination.listSpecifier(for: "a\"b\\c"), "list \"a\\\"b\\\\c\"")
+    }
+}
