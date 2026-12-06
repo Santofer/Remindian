@@ -326,3 +326,62 @@ final class TaskNotesParserTests: XCTestCase {
         XCTAssertEqual(tasks.count, 1, "The blanked-mapping vault must scan without crashing")
     }
 }
+
+/// #118 — new notes must match how the TaskNotes plugin itself is configured.
+final class TaskNotesPluginSettingsTests: XCTestCase {
+
+    private func settings(_ json: String) -> TaskNotesPluginSettings {
+        TaskNotesPluginSettings.parse(Data(json.utf8))
+    }
+
+    func test_118_readsPropertyIdentificationAndTitleInFilename() {
+        let s = settings(#"{"taskIdentificationMethod":"property","taskPropertyName":"type","taskPropertyValue":"task","storeTitleInFilename":true}"#)
+        XCTAssertEqual(s.identificationProperty?.name, "type")
+        XCTAssertEqual(s.identificationProperty?.value, "task")
+        XCTAssertTrue(s.storeTitleInFilename)
+    }
+
+    func test_118_tagIdentificationOrMissingFileMeansDefaults() {
+        XCTAssertEqual(settings(#"{"taskIdentificationMethod":"tag","taskPropertyName":"type"}"#), TaskNotesPluginSettings())
+        XCTAssertEqual(settings("not json"), TaskNotesPluginSettings())
+        XCTAssertEqual(TaskNotesPluginSettings.load(vaultPath: "/no/such/vault"), TaskNotesPluginSettings())
+    }
+
+    func test_118_aPropertyNameThatCouldBreakTheFrontmatterIsIgnored() {
+        XCTAssertNil(settings(#"{"taskIdentificationMethod":"property","taskPropertyName":"a: b\nstatus","taskPropertyValue":"x"}"#).identificationProperty)
+    }
+
+    func test_118_titleBecomesAFileNameWithOnlyIllegalCharactersRemoved() {
+        XCTAssertEqual(TaskNotesPluginSettings.fileName(forTitle: "Send offer to client"), "Send offer to client")
+        XCTAssertEqual(TaskNotesPluginSettings.fileName(forTitle: "Q3: plan / review?"), "Q3 plan review")
+        XCTAssertEqual(TaskNotesPluginSettings.fileName(forTitle: "..hidden"), "hidden")
+        XCTAssertEqual(TaskNotesPluginSettings.fileName(forTitle: "///"), "Untitled")
+        XCTAssertEqual(TaskNotesPluginSettings.fileName(forTitle: "发送报价"), "发送报价")
+    }
+
+    /// End to end: the note Remindian writes carries the property, is named
+    /// after the title, and reads back with that title.
+    func test_118_newNoteFollowsThePluginSettings() throws {
+        let vault = FileManager.default.temporaryDirectory.appendingPathComponent("tn-118-\(UUID().uuidString)")
+        let pluginDir = vault.appendingPathComponent(".obsidian/plugins/tasknotes")
+        try FileManager.default.createDirectory(at: pluginDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: vault) }
+        try #"{"taskIdentificationMethod":"property","taskPropertyName":"type","taskPropertyValue":"task","storeTitleInFilename":true}"#
+            .write(to: pluginDir.appendingPathComponent("data.json"), atomically: true, encoding: .utf8)
+
+        let source = TaskNotesSource()
+        source.integrationMode = .fileBased
+        let config = SyncConfiguration()
+        config.vaultPath = vault.path
+        config.taskNotesFolder = "tasks"
+
+        let written = try source.appendNewTask(SyncTask(title: "Send offer to client"), config: config)
+        XCTAssertEqual(written.filePath, "/tasks/Send offer to client.md")
+        let content = try String(contentsOf: vault.appendingPathComponent("tasks/Send offer to client.md"), encoding: .utf8)
+        XCTAssertTrue(content.contains("\ntype: task\n"), content)
+        XCTAssertFalse(content.contains("title:"), "No title property when the file name is the title")
+
+        let scanned = try source.scanTasks(config: config)
+        XCTAssertEqual(scanned.map(\.title), ["Send offer to client"])
+    }
+}

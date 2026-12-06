@@ -631,8 +631,15 @@ class TaskNotesSource: TaskSource {
             try fileManager.createDirectory(at: dirURL, withIntermediateDirectories: true)
         }
 
-        // Generate filename from title (Unicode-aware slugification, #73)
-        let sanitizedTitle = Self.slugify(task.title)
+        // Follow the TaskNotes plugin's own settings when it has them (#118):
+        // how it recognises a task, and whether the file name *is* the title.
+        let plugin = TaskNotesPluginSettings.load(vaultPath: config.vaultPath)
+
+        // Generate filename from title (Unicode-aware slugification, #73) — or
+        // the title itself when the plugin stores the title in the file name.
+        let sanitizedTitle = plugin.storeTitleInFilename
+            ? TaskNotesPluginSettings.fileName(forTitle: task.title)
+            : Self.slugify(task.title)
         let fileName = "\(sanitizedTitle).md"
         var fileURL = dirURL.appendingPathComponent(fileName)
 
@@ -648,7 +655,16 @@ class TaskNotesSource: TaskSource {
         // Build YAML frontmatter using mapped field names (#19)
         let fm = fieldMapping
         var frontmatter = "---\n"
-        frontmatter += "\(fm.title): \(task.title)\n"
+        // With the title in the file name there is no title property: writing
+        // one would make the two disagree as soon as the note is renamed.
+        if !plugin.storeTitleInFilename {
+            frontmatter += "\(fm.title): \(task.title)\n"
+        }
+        // Identification by property (e.g. `type: task`): without it TaskNotes
+        // does not treat the new note as a task at all.
+        if let property = plugin.identificationProperty {
+            frontmatter += "\(property.name): \(property.value)\n"
+        }
         frontmatter += "\(fm.status): \(task.isCompleted ? doneStatus : openStatus)\n"
 
         let priorityStr: String
@@ -1305,5 +1321,54 @@ enum TaskNotesError: LocalizedError {
         case .cliError(let message):
             return "TaskNotes CLI error: \(message)"
         }
+    }
+}
+
+/// The parts of the TaskNotes plugin's own configuration that decide what a
+/// note must look like to be seen as a task. Read from the vault so the user
+/// does not have to repeat them in Remindian. (#118)
+struct TaskNotesPluginSettings: Equatable {
+    /// `name: value` to stamp on new notes when tasks are identified by a
+    /// property rather than by tag.
+    var identificationProperty: (name: String, value: String)?
+    /// The file name is the task's title; there is no title property.
+    var storeTitleInFilename = false
+
+    static func == (a: Self, b: Self) -> Bool {
+        a.storeTitleInFilename == b.storeTitleInFilename
+            && a.identificationProperty?.name == b.identificationProperty?.name
+            && a.identificationProperty?.value == b.identificationProperty?.value
+    }
+
+    /// Missing or unreadable settings mean "plugin defaults", never an error.
+    static func load(vaultPath: String) -> TaskNotesPluginSettings {
+        let url = URL(fileURLWithPath: vaultPath).appendingPathComponent(".obsidian/plugins/tasknotes/data.json")
+        guard let data = try? Data(contentsOf: url) else { return TaskNotesPluginSettings() }
+        return parse(data)
+    }
+
+    static func parse(_ data: Data) -> TaskNotesPluginSettings {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return TaskNotesPluginSettings() }
+        var settings = TaskNotesPluginSettings()
+        settings.storeTitleInFilename = json["storeTitleInFilename"] as? Bool ?? false
+        if (json["taskIdentificationMethod"] as? String)?.lowercased() == "property",
+           let name = (json["taskPropertyName"] as? String)?.trimmingCharacters(in: .whitespaces), !name.isEmpty,
+           // A property name goes into YAML as a key: refuse anything that could
+           // start a new line or a new mapping.
+           name.rangeOfCharacter(from: CharacterSet(charactersIn: ":\n\r#")) == nil {
+            let value = (json["taskPropertyValue"] as? String ?? "").replacingOccurrences(of: "\n", with: " ")
+            settings.identificationProperty = (name, value)
+        }
+        return settings
+    }
+
+    /// The title as a file name: only what a file name cannot hold is removed.
+    static func fileName(forTitle title: String) -> String {
+        let illegal = CharacterSet(charactersIn: "/\\:*?\"<>|#^[]").union(.newlines).union(.controlCharacters)
+        var name = title.components(separatedBy: illegal).joined(separator: " ")
+        name = name.split(separator: " ", omittingEmptySubsequences: true).joined(separator: " ")
+        while name.hasPrefix(".") { name.removeFirst() }
+        name = String(name.prefix(120)).trimmingCharacters(in: .whitespaces)
+        return name.isEmpty ? "Untitled" : name
     }
 }
