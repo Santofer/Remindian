@@ -4,6 +4,22 @@ All notable changes to Remindian (formerly Obsync) are documented here.
 
 ---
 
+## v5.36.0 (December 2026)
+
+A new icon, and a menu bar that speaks your language.
+
+### New
+
+- **A new app icon.** A violet glass crystal with a check, built with Apple's Icon Composer: on macOS 26 and later the system renders it itself, with Liquid Glass and its own light, dark and tinted variants. Earlier systems get matching images.
+- **Remindian's own mark in the menu bar.** The crystal replaces the generic system symbol. It is still followed by your due count, and still turns into the sync arrows while a sync is running.
+
+### Bug fixes
+
+- **The menu bar menu is translated.** Its rows were never looked up in the translations, so they stayed in English in the French and Simplified Chinese interface added in 5.35.0. 21 strings added in both languages.
+- **The Dock icon is no longer replaced by a flat image in dark mode** on macOS 26 and later, where that would have thrown away the system's own rendering.
+
+---
+
 ## v5.35.0 (December 2026)
 
 Remindian speaks Simplified Chinese and French, renames keep their reminder, and large vaults sync much faster.
