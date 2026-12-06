@@ -10,7 +10,7 @@ Remindian speaks Simplified Chinese and French, renames keep their reminder, and
 
 ### New
 
-- **Simplified Chinese and French (#119).** The interface is now translated into 简体中文 and français. Remindian follows your Mac's language; to choose one for this app only, use **System Settings → General → Language & Region → Applications**. Status messages and error texts are still in English for now. Corrections are welcome — the strings live in one file, `Obsync/Localizable.xcstrings`.
+- **Simplified Chinese and French (#119).** The interface is now translated into 简体中文 and français. Remindian follows your Mac's language; to choose one for this app only, use **System Settings → General → Language & Region → Applications**. Status messages and error texts are still in English for now. Corrections are welcome — the strings live in one file, `Obsync/Localizable.xcstrings`. The stock Reminders list keeps appearing as "Reminders" in Remindian whatever the language, because that is the name your settings refer to.
 - **TaskNotes: new notes follow the plugin's own settings (#118).** When TaskNotes identifies tasks by a property (for example `type: task`), notes created from Reminders get that property. With "Store title in filename" on, the note is named after the title — `Send offer to client.md`, not `send-offer-to-client.md` — and carries no separate title property. Both are read from the plugin's settings in your vault; nothing to configure.
 
 ### Bug fixes

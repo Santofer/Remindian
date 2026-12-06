@@ -92,3 +92,11 @@ target's Sources phase) or they silently never run.
 - **AppleScript escaping must escape `\` before `"`.** Task content is
   attacker-influenced; escaping only the quote allowed injection into
   `NSAppleScript`. Use `Things3Destination.appleScriptEscape`. (GHSA-3q2g-hmqg-qj5r)
+- **System names change with the app's language.** EventKit reports the stock
+  "Reminders" list under a title translated into the *app's* language, so adding
+  a French translation turned it into "Rappels": the configured list was no
+  longer found, a list created as "Reminders" read back as "Rappels" too, and one
+  sync created 99 lists. Titles are normalised in
+  `RemindersDestination.canonicalListName`; every new language needs its entry in
+  `builtInListNames` (a test enforces it). After adding a language, run a real
+  sync with the Mac set to that language before releasing.
