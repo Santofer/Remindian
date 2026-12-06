@@ -1,6 +1,6 @@
 cask "remindian" do
-  version "5.36.0"
-  sha256 "f4eb41ba882d0050a0edce6cec77bad64435edab5c67f8bf43ca6f9f02e3bbcb"
+  version "5.37.0"
+  sha256 "a98e4e9eff18228c1f18f4eab92a071e75db7f261509b57a9503262caa444841"
 
   url "https://github.com/Santofer/Remindian/releases/download/v#{version}/Remindian-#{version}.dmg"
   name "Remindian"
