@@ -25,6 +25,7 @@
 		016 /* SyncLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118; };
 		017 /* SyncHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119; };
 		018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 120; };
+		ICNB /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = ICNR; };
 		LOCB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LOCR; };
 		IPLB /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = IPLR; };
 		019 /* FileWatcherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121; };
@@ -140,6 +141,7 @@
 		118 /* SyncLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncLog.swift; sourceTree = "<group>"; };
 		119 /* SyncHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncHistoryView.swift; sourceTree = "<group>"; };
 		120 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ICNR /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		LOCR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		IPLR /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		121 /* FileWatcherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcherService.swift; sourceTree = "<group>"; };
@@ -260,6 +262,7 @@
 				305 /* Services */,
 				306 /* Protocols */,
 				120 /* Assets.xcassets */,
+				ICNR /* AppIcon.icon */,
 				LOCR /* Localizable.xcstrings */,
 				IPLR /* InfoPlist.xcstrings */,
 				112 /* Info.plist */,
@@ -506,6 +509,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				018 /* Assets.xcassets in Resources */,
+				ICNB /* AppIcon.icon in Resources */,
 				LOCB /* Localizable.xcstrings in Resources */,
 				IPLB /* InfoPlist.xcstrings in Resources */,
 			);

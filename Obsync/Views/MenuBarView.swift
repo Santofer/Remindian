@@ -142,7 +142,7 @@ struct MenuBarView: View {
             if syncManager.lastSyncUndoCount > 0 {
                 RowButton(
                     icon: "arrow.uturn.backward",
-                    title: "Undo Last Sync (\(syncManager.lastSyncUndoCount) file\(syncManager.lastSyncUndoCount == 1 ? "" : "s"))"
+                    title: "Undo Last Sync (^[\(syncManager.lastSyncUndoCount) file](inflect: true))"
                 ) {
                     syncManager.undoLastSyncVaultChanges()
                 }
@@ -153,7 +153,7 @@ struct MenuBarView: View {
         if !syncManager.pendingConflicts.isEmpty {
             RowButton(
                 icon: "exclamationmark.triangle.fill",
-                title: "\(syncManager.pendingConflicts.count) Conflict\(syncManager.pendingConflicts.count == 1 ? "" : "s")",
+                title: "^[\(syncManager.pendingConflicts.count) Conflict](inflect: true)",
                 tint: .orange
             ) {
                 openMainWindow()
@@ -439,9 +439,9 @@ struct MenuBarView: View {
     // MARK: - Status model
 
     private struct Status {
-        let label: String
+        let label: LocalizedStringKey
         let color: Color
-        let tooltip: String
+        let tooltip: LocalizedStringKey
     }
 
     private var status: Status {
@@ -531,7 +531,7 @@ struct MenuBarView: View {
 
 private struct RowButton: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     var tint: Color? = nil
     let action: () -> Void
 
@@ -572,7 +572,7 @@ private struct RowButton: View {
 // row double as the status hub so no separate status section is needed.
 
 private struct SyncActionRow<Trailing: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     var tint: Color? = nil
     let lastSync: Date?
@@ -720,7 +720,7 @@ private struct AgendaRow: View {
 // MARK: - DueInfo
 
 private struct DueInfo {
-    let text: String
+    let text: LocalizedStringKey
     let color: Color
 
     static func make(for due: Date, overdue: Bool) -> DueInfo {
@@ -744,7 +744,7 @@ private struct DueInfo {
 
         let f = DateFormatter()
         f.dateFormat = "MMM d"
-        return DueInfo(text: f.string(from: due), color: .secondary)
+        return DueInfo(text: LocalizedStringKey(f.string(from: due)), color: .secondary)
     }
 }
 

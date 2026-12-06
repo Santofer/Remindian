@@ -305,6 +305,22 @@
         }
       }
     },
+    "%lld more…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de plus…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 项…"
+          }
+        }
+      }
+    },
     "%lld of %lld sync profiles enabled": {
       "localizations": {
         "fr": {
@@ -317,6 +333,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已启用 %1$lld/%2$lld 个同步配置方案"
+          }
+        }
+      }
+    },
+    "%lldd late": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j de retard"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逾期 %lld 天"
           }
         }
       }
@@ -861,6 +893,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "API 令牌："
+          }
+        }
+      }
+    },
+    "About Remindian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos de Remindian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 Remindian"
           }
         }
       }
@@ -1645,6 +1693,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "请在“历史记录”标签页中查看错误详情"
+          }
+        }
+      }
+    },
+    "Check Sync Health…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier l’état de la synchronisation…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查同步状况…"
           }
         }
       }
@@ -2589,6 +2653,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有内容均已同步！"
+          }
+        }
+      }
+    },
+    "Everything is synced and up to date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est synchronisé et à jour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切已同步，均为最新"
           }
         }
       }
@@ -3809,6 +3889,22 @@
         }
       }
     },
+    "No Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès refusé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无访问权限"
+          }
+        }
+      }
+    },
     "No changes — everything is already in sync.": {
       "localizations": {
         "fr": {
@@ -3837,6 +3933,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有冲突"
+          }
+        }
+      }
+    },
+    "No destination access — check configuration in Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’accès à la destination — vérifiez la configuration dans Réglages"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问目标应用，请在“设置”中检查配置"
           }
         }
       }
@@ -4337,6 +4449,22 @@
         }
       }
     },
+    "Open Main Window": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la fenêtre principale"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开主窗口"
+          }
+        }
+      }
+    },
     "Open Settings": {
       "localizations": {
         "fr": {
@@ -4449,6 +4577,22 @@
         }
       }
     },
+    "Overdue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En retard"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已逾期"
+          }
+        }
+      }
+    },
     "Parse dataview inline fields": {
       "localizations": {
         "fr": {
@@ -4513,6 +4657,22 @@
         }
       }
     },
+    "Pinned Tasks Window": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtre des tâches épinglées"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置顶任务窗口"
+          }
+        }
+      }
+    },
     "Preview Changes": {
       "localizations": {
         "fr": {
@@ -4525,6 +4685,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "预览更改"
+          }
+        }
+      }
+    },
+    "Preview Changes…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu des changements…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览更改…"
           }
         }
       }
@@ -4573,6 +4749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "项目"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
           }
         }
       }
@@ -5489,6 +5681,22 @@
         }
       }
     },
+    "Stop Sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter la synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止同步"
+          }
+        }
+      }
+    },
     "Store sync state in": {
       "localizations": {
         "fr": {
@@ -5681,6 +5889,22 @@
         }
       }
     },
+    "Sync in progress": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation en cours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在同步"
+          }
+        }
+      }
+    },
     "Sync interval": {
       "localizations": {
         "fr": {
@@ -5821,6 +6045,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Obsidian、Apple 提醒事项和 Things 3 之间同步任务"
+          }
+        }
+      }
+    },
+    "Synced": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已同步"
+          }
+        }
+      }
+    },
+    "Syncing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步中"
           }
         }
       }
@@ -6353,6 +6609,22 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd’hui"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        }
+      }
+    },
     "Todoist": {
       "localizations": {
         "fr": {
@@ -6381,6 +6653,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "标记方言：配置你的工具在任务行中标注日期和优先级的方式。默认值与 NotePlan 一致。字段留空即可停用。"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明天"
           }
         }
       }
@@ -6429,6 +6717,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入任务并按下 Return 键。可识别日期（“friday”）、重复规则（“every month”、“toutes les 2 semaines”）、优先级（!、!!、!!!）和 #标签。"
+          }
+        }
+      }
+    },
+    "Undo Last Sync (^[%lld file](inflect: true))": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler la dernière synchro (fichiers : %lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销上次同步（%lld 个文件）"
+          }
+        }
+      }
+    },
+    "Unresolved conflicts — open main window to resolve": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflits non résolus — ouvrez la fenêtre principale pour les traiter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存在未解决的冲突，请打开主窗口处理"
           }
         }
       }
@@ -6909,6 +7229,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "仓库、筛选条件和目标看起来都一致。"
+          }
+        }
+      }
+    },
+    "^[%lld Conflict](inflect: true)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflits : %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个冲突"
           }
         }
       }

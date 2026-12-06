@@ -1340,6 +1340,13 @@ class SyncManager: ObservableObject {
     /// appearances in the asset catalog are not reliably resolved at runtime.
     /// In light mode, we reset to nil so macOS uses the default AppIcon natively.
     func refreshDockIcon() {
+        // From macOS 26 the system renders the Icon Composer icon itself —
+        // light, dark, tinted, with live glass. Replacing it with a flat PNG
+        // would throw that away, so the override below is for older systems.
+        if #available(macOS 26, *) {
+            NSApp.applicationIconImage = nil
+            return
+        }
         let isDark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         if isDark {
             if let icon = NSImage(named: "AppIconDark") {
