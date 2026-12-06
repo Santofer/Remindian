@@ -4,6 +4,16 @@ All notable changes to Remindian (formerly Obsync) are documented here.
 
 ---
 
+## v5.37.0 (December 2026)
+
+The crystal now shows you a sync is running.
+
+### New
+
+- **An animated menu bar mark while syncing.** The menu bar used to switch to a generic system symbol during a sync. It now keeps Remindian's crystal, with two arrows turning inside it in place of the check. The animation runs only while a sync is in progress, and stays still if you have asked macOS to reduce motion.
+
+---
+
 ## v5.36.0 (December 2026)
 
 A new icon, and a menu bar that speaks your language.

@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="screenshots/app-icon.png" alt="Remindian app icon: a violet glass crystal with a check mark" width="128">
+</p>
+
+<p align="center">
   <b>A native macOS menu-bar app that syncs your Obsidian tasks<br>to Apple Reminders, Things 3, Todoist, or TickTick.</b>
 </p>
 
@@ -23,6 +27,16 @@
 </p>
 
 ---
+
+## What's new
+
+- **A new icon (5.36).** A violet glass crystal with a check, built with Apple's Icon Composer: on macOS 26 and later the system renders it with Liquid Glass and its own light, dark and tinted variants.
+- **Remindian's own mark in the menu bar (5.36–5.37).** The crystal replaces the generic system symbol, and its check turns into two rotating arrows while a sync runs.
+- **Simplified Chinese and French (5.35).** The interface follows your Mac's language.
+- **Renaming a task keeps its reminder (5.35)**, with the notes and sub-tasks you added in Reminders.
+- **Completed recurring tasks no longer multiply reminders (5.33)**, and a safer duplicate cleanup (5.34.1) removes what earlier versions left behind.
+
+Every release is described in the [changelog](CHANGELOG.md).
 
 ## What it does
 
