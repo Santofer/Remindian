@@ -31,7 +31,7 @@ struct RemindianApp: App {
                 }
         } label: {
             let count = syncManager.config.showMenuBarTaskCount ? syncManager.agenda.count : 0
-            Image(nsImage: RemindianApp.menuBarImage(count: count, syncing: syncManager.isSyncing))
+            Image(nsImage: RemindianApp.menuBarImage(count: count, syncing: syncManager.isSyncing, spin: syncManager.syncSpinAngle))
         }
         // Render the menu as a real SwiftUI panel. The default `.menu` style
         // is a native NSMenu that flattens multi-element rows (the Today list,
@@ -46,7 +46,7 @@ struct RemindianApp: App {
     /// Drawn in code from the icon's own geometry (the 1024-point canvas of
     /// `Remindian Icon/gem-6-silhouette.svg`), so it stays sharp at any scale and
     /// cannot drift from the icon.
-    static func crystalGlyph(height: CGFloat) -> NSImage {
+    static func crystalGlyph(height: CGFloat, syncAngle: CGFloat? = nil) -> NSImage {
         // (x, y, corner radius), y pointing down as in the SVG.
         let corners: [(CGFloat, CGFloat, CGFloat)] = [
             (476, 140, 58), (772, 338, 64), (806, 648, 70), (566, 890, 66), (262, 764, 70), (224, 410, 60),
@@ -70,18 +70,39 @@ struct RemindianApp: App {
             NSColor.black.setFill()
             crystal.fill()
 
-            // The check is removed from the crystal, not drawn on it: a template
-            // image has one colour, so the only way to show it is as a gap.
-            let check = NSBezierPath()
-            check.move(to: point(372, 548))
-            check.line(to: point(470, 646))
-            check.line(to: point(662, 454))
-            check.lineWidth = 104 * scale
-            check.lineCapStyle = .round
-            check.lineJoinStyle = .round
+            // The inner sign is removed from the crystal, not drawn on it: a
+            // template image has one colour, so the only way to show it is as a gap.
             NSGraphicsContext.current?.compositingOperation = .destinationOut
             NSColor.black.setStroke()
-            check.stroke()
+            NSColor.black.setFill()
+            if let angle = syncAngle {
+                // Two clockwise arrows around the crystal's centre, turned by `angle`.
+                let centre = point(514, 532), radius = 150 * scale, width = 66 * scale
+                for half in 0..<2 {
+                    let start = angle + CGFloat(half) * 180
+                    let arc = NSBezierPath()
+                    arc.appendArc(withCenter: centre, radius: radius, startAngle: start, endAngle: start - 118, clockwise: true)
+                    arc.lineWidth = width
+                    arc.lineCapStyle = .round
+                    arc.stroke()
+                    let end = (start - 118) * .pi / 180
+                    let head = NSBezierPath()
+                    head.move(to: NSPoint(x: centre.x + radius * cos(end - 0.42), y: centre.y + radius * sin(end - 0.42)))
+                    head.line(to: NSPoint(x: centre.x + (radius + width * 1.05) * cos(end), y: centre.y + (radius + width * 1.05) * sin(end)))
+                    head.line(to: NSPoint(x: centre.x + (radius - width * 1.05) * cos(end), y: centre.y + (radius - width * 1.05) * sin(end)))
+                    head.close()
+                    head.fill()
+                }
+            } else {
+                let check = NSBezierPath()
+                check.move(to: point(372, 548))
+                check.line(to: point(470, 646))
+                check.line(to: point(662, 454))
+                check.lineWidth = 104 * scale
+                check.lineCapStyle = .round
+                check.lineJoinStyle = .round
+                check.stroke()
+            }
             return true
         }
         image.isTemplate = true
@@ -91,18 +112,11 @@ struct RemindianApp: App {
     /// Compose the menu-bar status icon, optionally with a due/overdue count
     /// drawn beside it. Returns a template image so the menu bar tints it for
     /// light/dark automatically. (menu-bar badge)
-    static func menuBarImage(count: Int, syncing: Bool) -> NSImage {
-        // Syncing keeps the system "arrows" symbol — it is the one state that has
-        // to read as activity. Otherwise the mark is Remindian's own crystal.
-        let symbol: NSImage
-        if syncing {
-            let cfg = NSImage.SymbolConfiguration(pointSize: 14, weight: .regular)
-            symbol = NSImage(systemSymbolName: "arrow.triangle.2.circlepath.circle.fill", accessibilityDescription: "Remindian")?
-                .withSymbolConfiguration(cfg) ?? NSImage()
-        } else {
-            symbol = crystalGlyph(height: 16)
-            symbol.accessibilityDescription = "Remindian"
-        }
+    static func menuBarImage(count: Int, syncing: Bool, spin: CGFloat = 0) -> NSImage {
+        // One mark for every state: the crystal. At rest the check is cut out of
+        // it; while a sync runs, two arrows turn inside it instead.
+        let symbol = crystalGlyph(height: 16, syncAngle: syncing ? spin : nil)
+        symbol.accessibilityDescription = syncing ? "Remindian, syncing" : "Remindian"
 
         guard count > 0, !syncing else {
             symbol.isTemplate = true

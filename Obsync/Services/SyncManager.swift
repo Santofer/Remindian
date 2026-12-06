@@ -104,7 +104,30 @@ class SyncManager: ObservableObject {
     /// All sync profiles + which one is active. The active profile's `config` is
     /// mirrored into `config` above. Persisted to profiles.json.
     @Published var profileStore: ProfileStore
-    @Published var isSyncing = false
+    @Published var isSyncing = false {
+        didSet { if isSyncing != oldValue { updateSyncSpin() } }
+    }
+
+    /// Rotation of the arrows in the menu bar mark, in degrees. It only moves
+    /// while a sync is running; at rest nothing is published and nothing redraws.
+    @Published private(set) var syncSpinAngle: CGFloat = 0
+    private var syncSpinTimer: Timer?
+
+    private func updateSyncSpin() {
+        syncSpinTimer?.invalidate()
+        syncSpinTimer = nil
+        guard isSyncing else { syncSpinAngle = 0; return }
+        // People who asked the system for less motion get the arrows, still.
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
+        let timer = Timer(timeInterval: 1.0 / 15.0, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, self.isSyncing else { return }
+                self.syncSpinAngle = (self.syncSpinAngle - 12).truncatingRemainder(dividingBy: 360)   // one turn in 2 s
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        syncSpinTimer = timer
+    }
     /// Diff-preview state: a forced dry-run result the user can review before
     /// applying. (Diff preview + Undo)
     @Published var isPreviewing = false
