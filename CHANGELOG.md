@@ -4,6 +4,24 @@ All notable changes to Remindian (formerly Obsync) are documented here.
 
 ---
 
+## v5.35.0 (December 2026)
+
+Remindian speaks Simplified Chinese and French, renames keep their reminder, and large vaults sync much faster.
+
+### New
+
+- **Simplified Chinese and French (#119).** The interface is now translated into 简体中文 and français. Remindian follows your Mac's language; to choose one for this app only, use **System Settings → General → Language & Region → Applications**. Status messages and error texts are still in English for now. Corrections are welcome — the strings live in one file, `Obsync/Localizable.xcstrings`.
+- **TaskNotes: new notes follow the plugin's own settings (#118).** When TaskNotes identifies tasks by a property (for example `type: task`), notes created from Reminders get that property. With "Store title in filename" on, the note is named after the title — `Send offer to client.md`, not `send-offer-to-client.md` — and carries no separate title property. Both are read from the plugin's settings in your vault; nothing to configure.
+
+### Bug fixes
+
+- **Renaming a task keeps its reminder (#113, #116).** A task's identity included its title, so a rename looked like one task deleted and another created: the reminder went to Recently Deleted and a new one appeared, without the notes, sub-tasks or attachments you had added in Reminders. A rename is now recognised when nothing but the title changed, and the same reminder is retitled. A rename made together with another change (a new date, a new tag) is still treated as a new task. Contributed by **@TomBunting1243**.
+- **Completed history is never linked to open work by title (#115).** Routines leave many completed lines and reminders with the same title. A new open task could be paired with one of them and then be ticked off on the next sync, or reopen an old reminder. Matching by title now requires the same completion state everywhere it happens. Contributed by **@TomBunting1243**.
+- **The vault scan cache finally survives between syncs (#114).** It lived on an object that was rebuilt for every sync, so it was always empty and every sync re-read the whole vault. On a 10,500-file vault a scan drops from about 5 seconds to 1–2, and memory no longer climbs with each sync. Contributed by **@TomBunting1243**.
+- **Things 3 in other languages: the Logbook is read again (#117).** Built-in lists were addressed by their English names; a Chinese Things has no "Logbook" (it is 日志簿), so that fetch failed on every sync. Built-in lists are now addressed by Things' own language-independent identifiers.
+
+---
+
 ## v5.34.1 (November 2026)
 
 A safer "Remove Duplicate Reminders".

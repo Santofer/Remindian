@@ -454,7 +454,7 @@ struct OnboardingView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
 
-                Label("Completion writeback \(syncManager.config.enableCompletionWriteback ? "enabled" : "disabled")",
+                Label(syncManager.config.enableCompletionWriteback ? "Completion writeback enabled" : "Completion writeback disabled",
                       systemImage: syncManager.config.enableCompletionWriteback ? "checkmark.circle.fill" : "circle")
                     .font(.caption)
                     .foregroundColor(.secondary)

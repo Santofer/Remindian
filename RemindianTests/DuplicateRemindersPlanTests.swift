@@ -90,3 +90,32 @@ final class DuplicateRemindersPlanTests: XCTestCase {
                       "Two mapped copies: both are kept, so there is no group to report")
     }
 }
+
+/// The stock Reminders list is reported under a translated title once the app
+/// itself is translated. Settings store "Reminders"; without bringing the title
+/// back, the first French build created one new list per reminder.
+final class BuiltInListNameTests: XCTestCase {
+
+    func test_translatedStockListNameIsBroughtBackToTheStoredOne() {
+        XCTAssertEqual(RemindersDestination.canonicalListName("Rappels", localization: "fr"), "Reminders")
+        XCTAssertEqual(RemindersDestination.canonicalListName("提醒事项", localization: "zh-Hans"), "Reminders")
+    }
+
+    func test_otherListsAndOtherLanguagesAreLeftAlone() {
+        XCTAssertEqual(RemindersDestination.canonicalListName("Rappels", localization: "en"), "Rappels",
+                       "In English a list called Rappels is the user's own")
+        XCTAssertEqual(RemindersDestination.canonicalListName("Travail", localization: "fr"), "Travail")
+        XCTAssertEqual(RemindersDestination.canonicalListName("Reminders", localization: "fr"), "Reminders")
+        XCTAssertEqual(RemindersDestination.canonicalListName("Rappels", localization: nil), "Rappels")
+    }
+
+    /// A new translation without its stock-list name would reintroduce the bug.
+    func test_everyShippedLanguageHasAStockListName() throws {
+        let shipped = Set(Bundle(for: SyncEngine.self).localizations).subtracting(["en", "Base"])
+        XCTAssertFalse(shipped.isEmpty, "precondition: the app bundle is localized")
+        for language in shipped {
+            XCTAssertNotNil(RemindersDestination.builtInListNames[language],
+                            "Add the stock Reminders list's name for “\(language)” to builtInListNames")
+        }
+    }
+}

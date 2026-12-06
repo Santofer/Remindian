@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian a besoin d’envoyer des commandes à Things 3 pour synchroniser vos tâches."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 需要向 Things 3 发送指令，以便同步你的任务。"
+          }
+        }
+      }
+    },
+    "NSRemindersUsageDescription": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian a besoin d’accéder à Rappels pour synchroniser vos tâches depuis Obsidian ou TaskNotes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 需要访问“提醒事项”，以便同步 Obsidian 或 TaskNotes 中的任务。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -592,7 +592,7 @@ private struct SyncActionRow<Trailing: View>: View {
                     Text(title)
                         .font(.system(size: 13))
                     if let last = lastSync {
-                        (Text("synced ") + Text(last, style: .relative) + Text(" ago"))
+                        Text("synced \(last, style: .relative) ago")
                             .font(.system(size: 10))
                             .foregroundColor(.secondary)
                             .lineLimit(1)

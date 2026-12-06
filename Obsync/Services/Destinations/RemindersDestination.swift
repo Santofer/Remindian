@@ -28,6 +28,10 @@ class RemindersDestination: TaskDestination {
     // MARK: - Fetching
 
     func fetchAllTasks() async throws -> [SyncTask] {
+        if CommandLine.arguments.contains("--merge-duplicate-reminders-lists"), !RemindersDestination.didMergeDuplicateLists {
+            RemindersDestination.didMergeDuplicateLists = true
+            await mergeDuplicateBuiltInLists()
+        }
         let lists = eventStore.calendars(for: .reminder)
 
         // Fetch every list concurrently. EventKit's `fetchReminders` is
@@ -52,7 +56,7 @@ class RemindersDestination: TaskDestination {
                             }
                         }
                     }
-                    return reminders.map { SyncTask.fromReminder($0, listName: list.title) }
+                    return reminders.map { SyncTask.fromReminder($0, listName: RemindersDestination.canonicalListName(list.title)) }
                 }
             }
 
@@ -65,7 +69,11 @@ class RemindersDestination: TaskDestination {
     }
 
     func getAvailableLists() async -> [String] {
-        return eventStore.calendars(for: .reminder).map { $0.title }
+        // Several lists can share a canonical name; offer each name once.
+        var seen = Set<String>()
+        return eventStore.calendars(for: .reminder)
+            .map { RemindersDestination.canonicalListName($0.title) }
+            .filter { seen.insert($0).inserted }
     }
 
     // MARK: - Maintenance: de-duplicate reminders
@@ -112,7 +120,7 @@ class RemindersDestination: TaskDestination {
                     id: r.calendarItemIdentifier,
                     title: (r.title ?? "").trimmingCharacters(in: .whitespaces),
                     listId: r.calendar?.calendarIdentifier ?? "?",
-                    listName: r.calendar?.title ?? "?",
+                    listName: RemindersDestination.canonicalListName(r.calendar?.title ?? "?"),
                     isCompleted: r.isCompleted,
                     due: r.dueDateComponents.flatMap { Calendar.current.date(from: $0) },
                     isLinked: r.url?.scheme == "obsidian")
@@ -148,7 +156,7 @@ class RemindersDestination: TaskDestination {
     /// reports it, so the engine can fingerprint reality instead of a prediction.
     func currentTask(withId id: String) async -> SyncTask? {
         guard let reminder = eventStore.calendarItem(withIdentifier: id) as? EKReminder else { return nil }
-        return SyncTask.fromReminder(reminder, listName: reminder.calendar?.title ?? "")
+        return SyncTask.fromReminder(reminder, listName: RemindersDestination.canonicalListName(reminder.calendar?.title ?? ""))
     }
 
     // MARK: - CRUD
@@ -256,8 +264,77 @@ class RemindersDestination: TaskDestination {
 
     // MARK: - Private Helpers
 
+    // MARK: - List names
+
+    /// What the system calls its stock "Reminders" list in each language this
+    /// app is translated into. **Add an entry with every new language.**
+    static let builtInListNames: [String: String] = ["fr": "Rappels", "zh-Hans": "提醒事项"]
+
+    /// EventKit reports the stock list's title in the *app's* language: the same
+    /// list is "Reminders" to an English app and "Rappels" to a French one. Every
+    /// stored setting says "Reminders", so the first build that shipped a French
+    /// translation stopped finding the list — and, because a list it then created
+    /// as "Reminders" also read back as "Rappels", it created a new list for
+    /// every reminder it tried to move there. Names are therefore brought back to
+    /// the English one at the boundary, and nothing above this file ever sees a
+    /// translated title.
+    static func canonicalListName(_ title: String,
+                                  localization: String? = Bundle.main.preferredLocalizations.first) -> String {
+        guard let localization, let translated = builtInListNames[localization], title == translated else { return title }
+        return "Reminders"
+    }
+
+    private static var didMergeDuplicateLists = false
+
+    /// Repair for the damage described above: several lists that all answer to
+    /// the stock name. Their reminders are moved into the default list and the
+    /// emptied lists removed. Only lists in the default list's own account are
+    /// touched, and a list is only deleted once it is empty. Runs solely when
+    /// the app is launched with `--merge-duplicate-reminders-lists`.
+    private func mergeDuplicateBuiltInLists() async {
+        guard let keep = eventStore.defaultCalendarForNewReminders(),
+              RemindersDestination.canonicalListName(keep.title) == "Reminders" else {
+            debugLog("[RemindersDestination] List merge: the default list is not the stock one — nothing done.")
+            return
+        }
+        let extras = eventStore.calendars(for: .reminder).filter {
+            $0.calendarIdentifier != keep.calendarIdentifier
+                && RemindersDestination.canonicalListName($0.title) == "Reminders"
+                && $0.source?.sourceIdentifier == keep.source?.sourceIdentifier
+                && $0.allowsContentModifications
+        }
+        debugLog("[RemindersDestination] List merge: \(extras.count) extra list(s) named like the default one.")
+        var moved = 0, removed = 0
+        for list in extras {
+            let predicate = eventStore.predicateForReminders(in: [list])
+            let reminders: [EKReminder] = await withCheckedContinuation { c in
+                eventStore.fetchReminders(matching: predicate) { c.resume(returning: $0 ?? []) }
+            }
+            var failed = false
+            for r in reminders {
+                r.calendar = keep
+                do { try eventStore.save(r, commit: false); moved += 1 } catch { failed = true }
+            }
+            do { try eventStore.commit() } catch { failed = true }
+            guard !failed else {
+                debugLog("[RemindersDestination] List merge: could not empty one list — left in place.")
+                continue
+            }
+            let left: [EKReminder] = await withCheckedContinuation { c in
+                eventStore.fetchReminders(matching: predicate) { c.resume(returning: $0 ?? []) }
+            }
+            if left.isEmpty, (try? eventStore.removeCalendar(list, commit: true)) != nil { removed += 1 }
+        }
+        debugLog("[RemindersDestination] List merge: moved \(moved) reminder(s), removed \(removed) empty list(s) of \(extras.count).")
+    }
+
     private func getOrCreateList(named name: String) throws -> EKCalendar {
-        if let existingList = eventStore.calendars(for: .reminder).first(where: { $0.title == name }) {
+        // The default list first: with duplicates around, it is the real one.
+        if let preferred = eventStore.defaultCalendarForNewReminders(),
+           RemindersDestination.canonicalListName(preferred.title) == name {
+            return preferred
+        }
+        if let existingList = eventStore.calendars(for: .reminder).first(where: { RemindersDestination.canonicalListName($0.title) == name }) {
             return existingList
         }
 

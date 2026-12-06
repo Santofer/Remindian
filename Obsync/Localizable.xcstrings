@@ -1,0 +1,7302 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " , /, ?, <": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " , /, ?, <"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " , /, ?, <"
+          }
+        }
+      }
+    },
+    "!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!"
+          }
+        }
+      }
+    },
+    "!!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!!"
+          }
+        }
+      }
+    },
+    "!!!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!!!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "!!!"
+          }
+        }
+      }
+    },
+    "## %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## %@"
+          }
+        }
+      }
+    },
+    "#%@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%@"
+          }
+        }
+      }
+    },
+    "#tag": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#tag"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#tag"
+          }
+        }
+      }
+    },
+    "%@ (%lld)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "%@ Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès à %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 访问权限"
+          }
+        }
+      }
+    },
+    "%@ List Filtering": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrage des listes %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 列表筛选"
+          }
+        }
+      }
+    },
+    "%@ access granted": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès à %@ accordé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已获得 %@ 访问权限"
+          }
+        }
+      }
+    },
+    "%@ access needed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès à %@ requis"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 %@ 访问权限"
+          }
+        }
+      }
+    },
+    "%@ priority": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorité %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@优先级"
+          }
+        }
+      }
+    },
+    "%@ → Obsidian (Writeback)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → Obsidian (écriture retour)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → Obsidian（回写）"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld Conflicts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld conflits"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个冲突"
+          }
+        }
+      }
+    },
+    "%lld completed in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld terminées dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在 Obsidian 中完成 %lld 项"
+          }
+        }
+      }
+    },
+    "%lld errors occurred": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld erreurs sont survenues"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出现 %lld 个错误"
+          }
+        }
+      }
+    },
+    "%lld metadata written back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld métadonnées répercutées"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已回写 %lld 项元数据"
+          }
+        }
+      }
+    },
+    "%lld of %lld sync profiles enabled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld profils de synchronisation activés sur %2$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用 %1$lld/%2$lld 个同步配置方案"
+          }
+        }
+      }
+    },
+    "(off)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(désactivé)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（关闭）"
+          }
+        }
+      }
+    },
+    ".obsidian, .git, .trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".obsidian, .git, .trash"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".obsidian, .git, .trash"
+          }
+        }
+      }
+    },
+    "/opt/homebrew/bin/mtn": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/opt/homebrew/bin/mtn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/opt/homebrew/bin/mtn"
+          }
+        }
+      }
+    },
+    "1 hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 heure"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 小时"
+          }
+        }
+      }
+    },
+    "1 minute": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 minute"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 分钟"
+          }
+        }
+      }
+    },
+    "1 year": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 an"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 年"
+          }
+        }
+      }
+    },
+    "1. Tag mapping on the task (#tag → List)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Correspondance de tag sur la tâche (#tag → liste)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. 任务上的标签映射（#tag → 列表）"
+          }
+        }
+      }
+    },
+    "10 items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 éléments"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 项"
+          }
+        }
+      }
+    },
+    "100 items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 éléments"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 项"
+          }
+        }
+      }
+    },
+    "14 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 jours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 天"
+          }
+        }
+      }
+    },
+    "15 minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 分钟"
+          }
+        }
+      }
+    },
+    "180 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 jours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 天"
+          }
+        }
+      }
+    },
+    "2. Heading mapping (## Heading → List)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Correspondance de titre (## Titre → liste)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. 标题映射（## 标题 → 列表）"
+          }
+        }
+      }
+    },
+    "25 items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 éléments"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 项"
+          }
+        }
+      }
+    },
+    "3. File mapping (file.md → List)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Correspondance de fichier (fichier.md → liste)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. 文件映射（file.md → 列表）"
+          }
+        }
+      }
+    },
+    "30 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 jours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 天"
+          }
+        }
+      }
+    },
+    "30 minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 分钟"
+          }
+        }
+      }
+    },
+    "4. Note tag mapping (note tagged #tag → List)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Correspondance de tag de note (note taguée #tag → liste)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. 笔记标签映射（带 #tag 标签的笔记 → 列表）"
+          }
+        }
+      }
+    },
+    "5 minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 分钟"
+          }
+        }
+      }
+    },
+    "5. Folder mapping (folder/ → List)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5. Correspondance de dossier (dossier/ → liste)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5. 文件夹映射（folder/ → 列表）"
+          }
+        }
+      }
+    },
+    "50 items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 éléments"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 项"
+          }
+        }
+      }
+    },
+    "6. Tag naming a list, ignoring spaces (#MentalHealth → Mental Health)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6. Tag portant le nom d’une liste, espaces ignorés (#MentalHealth → Mental Health)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6. 与列表同名的标签，忽略空格（#MentalHealth → Mental Health）"
+          }
+        }
+      }
+    },
+    "7 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 jours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        }
+      }
+    },
+    "7. (Tags without a mapping use the default list)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7. (Les tags sans correspondance vont dans la liste par défaut)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7.（没有映射的标签使用默认列表）"
+          }
+        }
+      }
+    },
+    "7. Tag without a mapping → a list named after the tag": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7. Tag sans correspondance → une liste portant le nom du tag"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7. 没有映射的标签 → 以该标签命名的列表"
+          }
+        }
+      }
+    },
+    "8. Default list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8. Liste par défaut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8. 默认列表"
+          }
+        }
+      }
+    },
+    "90 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 jours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 天"
+          }
+        }
+      }
+    },
+    ">": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ">"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ">"
+          }
+        }
+      }
+    },
+    "@done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@done"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@done"
+          }
+        }
+      }
+    },
+    "A floating, always-on-top window of your open tasks, grouped by date / priority / tag / recurrence.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fenêtre flottante, toujours au premier plan, de vos tâches en cours, regroupées par date, priorité, tag ou récurrence."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个始终置顶的浮动窗口，显示未完成的任务，可按日期 / 优先级 / 标签 / 重复规则分组。"
+          }
+        }
+      }
+    },
+    "API Key:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 密钥："
+          }
+        }
+      }
+    },
+    "API Token:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton API :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 令牌："
+          }
+        }
+      }
+    },
+    "API URL:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL de l’API :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API URL："
+          }
+        }
+      }
+    },
+    "API token:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton API :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 令牌："
+          }
+        }
+      }
+    },
+    "Access granted": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès accordé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已获得访问权限"
+          }
+        }
+      }
+    },
+    "Active profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil actif"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前配置方案"
+          }
+        }
+      }
+    },
+    "Activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活动"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        }
+      }
+    },
+    "Add ${text} to Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter ${text} à Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 ${text} 添加到 Obsidian"
+          }
+        }
+      }
+    },
+    "Add Task": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une tâche"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加任务"
+          }
+        }
+      }
+    },
+    "Add Task to Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une tâche à Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加任务到 Obsidian"
+          }
+        }
+      }
+    },
+    "Add an alarm to reminders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une alarme aux rappels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为提醒事项添加提醒时间"
+          }
+        }
+      }
+    },
+    "Add task link to Reminders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter le lien de la tâche dans Rappels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在提醒事项中添加任务链接"
+          }
+        }
+      }
+    },
+    "Add task… e.g. Pay rent friday every month !! #home": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une tâche… ex. Pay rent friday every month !! #home"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加任务…例如 Pay rent friday every month !! #home"
+          }
+        }
+      }
+    },
+    "Added “%@” to your Obsidian inbox.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » ajoutée à votre boîte de réception Obsidian."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将“%@”添加到 Obsidian 收件箱。"
+          }
+        }
+      }
+    },
+    "Adds a \"Tags: #a #b\" line to each reminder's notes. Apple gives apps no access to Reminders' native tags, so the notes are the only place Remindian can show them. Turning this off also pauses \"Sync tag changes back\", which reads tags from that line.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute une ligne « Tags: #a #b » aux notes de chaque rappel. Apple ne donne aux apps aucun accès aux tags natifs de Rappels : les notes sont donc le seul endroit où Remindian peut les afficher. Désactiver cette option suspend aussi « Répercuter les changements de tags », qui lit les tags sur cette ligne."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在每个提醒事项的备注中添加一行“Tags: #a #b”。Apple 不允许 App 访问提醒事项的原生标签，因此 Remindian 只能在备注中显示标签。关闭此项也会暂停“回写标签更改”，因为它要从这一行读取标签。"
+          }
+        }
+      }
+    },
+    "Adds an obsidian:// URL to the reminder's native URL field — Apple Reminders shows it as a clickable Obsidian icon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute une URL obsidian:// au champ URL natif du rappel — Rappels l’affiche sous forme d’icône Obsidian cliquable."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 obsidian:// URL 写入提醒事项的原生 URL 字段，Apple 提醒事项会将其显示为可点按的 Obsidian 图标。"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级"
+          }
+        }
+      }
+    },
+    "Alarm time for all-day tasks:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure d’alarme des tâches sur la journée :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天任务的提醒时间："
+          }
+        }
+      }
+    },
+    "All tasks in any file within the specified folder (and subfolders) will sync to the mapped list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les tâches des fichiers du dossier indiqué (et de ses sous-dossiers) sont synchronisées vers la liste associée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定文件夹（及其子文件夹）内所有文件中的任务都会同步到映射的列表"
+          }
+        }
+      }
+    },
+    "All tasks in the specified file will sync to the mapped list, regardless of their tags": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les tâches du fichier indiqué sont synchronisées vers la liste associée, quels que soient leurs tags"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定文件中的所有任务都会同步到映射的列表，不论其标签"
+          }
+        }
+      }
+    },
+    "Also append URL to notes (legacy clients)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter aussi l’URL aux notes (anciens clients)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时将 URL 附加到备注（旧版客户端）"
+          }
+        }
+      }
+    },
+    "Also leave alone reminders in these lists that were synced before you excluded them: Remindian won't update, move or complete them, or write their completion back. Useful for shared lists.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisse aussi intacts les rappels de ces listes synchronisés avant leur exclusion : Remindian ne les met plus à jour, ne les déplace pas, ne les termine pas et ne répercute pas leur achèvement. Utile pour les listes partagées."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对这些列表中在排除之前已同步的提醒事项也不做任何处理：Remindian 不会更新、移动或完成它们，也不会回写其完成状态。适用于共享列表。"
+          }
+        }
+      }
+    },
+    "Also match copies with different due dates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure aussi les copies dont l’échéance diffère"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时匹配截止日期不同的副本"
+          }
+        }
+      }
+    },
+    "Also read [key::value] and (key::value) metadata from task lines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire aussi les métadonnées [key::value] et (key::value) des lignes de tâche"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时读取任务行中的 [key::value] 和 (key::value) 元数据"
+          }
+        }
+      }
+    },
+    "Analyzing what would change…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse des changements à venir…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在分析将发生的更改…"
+          }
+        }
+      }
+    },
+    "App will only appear in the menu bar": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app n’apparaîtra que dans la barre des menus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 仅显示在菜单栏中"
+          }
+        }
+      }
+    },
+    "Appearance & Shortcuts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparence et raccourcis"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观与快捷键"
+          }
+        }
+      }
+    },
+    "Apple Reminders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels Apple"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 提醒事项"
+          }
+        }
+      }
+    },
+    "Apple Reminders only notify you if they have an alarm. When on, each synced reminder with a due date gets one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels ne vous notifie que si le rappel a une alarme. Si l’option est activée, chaque rappel synchronisé ayant une échéance en reçoit une."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 提醒事项只有设置了提醒时间才会通知你。开启后，每个带截止日期的已同步提醒事项都会设置提醒时间。"
+          }
+        }
+      }
+    },
+    "Apply Changes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer les changements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用更改"
+          }
+        }
+      }
+    },
+    "Asana": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asana"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asana"
+          }
+        }
+      }
+    },
+    "Auth Token:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton d’authentification :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授权令牌："
+          }
+        }
+      }
+    },
+    "Authorize Remindian to access your TickTick account via OAuth.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez Remindian à accéder à votre compte TickTick via OAuth."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 OAuth 授权 Remindian 访问你的 TickTick 账户。"
+          }
+        }
+      }
+    },
+    "Auto-sync every %lld minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation auto toutes les %lld minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 %lld 分钟自动同步"
+          }
+        }
+      }
+    },
+    "Automatic sync is set per profile — this applies to “%@”. Other profiles keep their own interval, so a work pipeline can run every few minutes while a personal one runs hourly.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation automatique se règle par profil — ce réglage s’applique à « %@ ». Les autres profils gardent leur propre intervalle : un pipeline pro peut ainsi tourner toutes les quelques minutes et un pipeline perso toutes les heures."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动同步按配置方案分别设置，此处的设置应用于“%@”。其他配置方案保留各自的间隔，例如工作流程可以每几分钟同步一次，个人流程每小时同步一次。"
+          }
+        }
+      }
+    },
+    "Automatically added to the tags of every note Remindian creates here from a reminder. Apple Reminders don't carry tags into the sync, so this lets you stamp a fixed one (e.g. \"task\"). Leave empty for none. (#78)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté automatiquement aux tags de chaque note que Remindian crée ici à partir d’un rappel. Rappels ne transmet pas de tags à la synchronisation : ce réglage permet d’en apposer un fixe (ex. « task »). Laissez vide pour n’en ajouter aucun. (#78)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 根据提醒事项在此处创建的每个笔记都会自动添加此标签。Apple 提醒事项的标签不会随同步带入，因此可以在这里指定一个固定标签（例如“task”）。留空则不添加。(#78)"
+          }
+        }
+      }
+    },
+    "Automatically start Remindian when you log in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer automatiquement Remindian à l’ouverture de session"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时自动启动 Remindian"
+          }
+        }
+      }
+    },
+    "Automatically sync when markdown files in your vault are modified": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser automatiquement quand des fichiers Markdown du coffre sont modifiés"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库中的 Markdown 文件被修改时自动同步"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
+        }
+      }
+    },
+    "Backups are created automatically before any Obsidian file modification.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une sauvegarde est créée automatiquement avant toute modification d’un fichier Obsidian."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改任何 Obsidian 文件之前都会自动创建备份。"
+          }
+        }
+      }
+    },
+    "Browse...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcourir..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览..."
+          }
+        }
+      }
+    },
+    "Buy Me a Coffee": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy Me a Coffee"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请我喝杯咖啡"
+          }
+        }
+      }
+    },
+    "CLI (mtn)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI (mtn)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI (mtn)"
+          }
+        }
+      }
+    },
+    "Calendar Feed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flux de calendrier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历订阅"
+          }
+        }
+      }
+    },
+    "Calendar name:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du calendrier :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历名称："
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Cancel the current sync operation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler la synchronisation en cours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消当前同步操作"
+          }
+        }
+      }
+    },
+    "Capture a task into your Obsidian inbox. Understands natural-language dates (\"friday\", \"tomorrow 3pm\"), priority (!, !!, !!!) and #tags.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturez une tâche dans votre boîte de réception Obsidian. Comprend les dates en langage naturel (« friday », « tomorrow 3pm »), la priorité (!, !!, !!!) et les #tags."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将任务快速记录到 Obsidian 收件箱。可识别自然语言日期（“friday”、“tomorrow 3pm”）、优先级（!、!!、!!!）和 #标签。"
+          }
+        }
+      }
+    },
+    "Changing a due date in %@ will update the 📅 date in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier une échéance dans %@ met à jour la date 📅 dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中更改截止日期会更新 Obsidian 中的 📅 日期"
+          }
+        }
+      }
+    },
+    "Changing a start date in %@ will update the 🛫 date in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier une date de début dans %@ met à jour la date 🛫 dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中更改开始日期会更新 Obsidian 中的 🛫 日期"
+          }
+        }
+      }
+    },
+    "Changing priority in %@ will update the priority emoji in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la priorité dans %@ met à jour l’emoji de priorité dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中更改优先级会更新 Obsidian 中的优先级表情符号"
+          }
+        }
+      }
+    },
+    "Check History tab for error details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez l’onglet Historique pour le détail des erreurs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“历史记录”标签页中查看错误详情"
+          }
+        }
+      }
+    },
+    "Check for Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新"
+          }
+        }
+      }
+    },
+    "Check your vault, filters, and destination for anything that would make a sync do something you didn't expect. Changes nothing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie que rien dans votre coffre, vos filtres ou votre destination ne conduirait une synchronisation à faire quelque chose d’inattendu. Ne modifie rien."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查仓库、筛选条件和目标，找出可能导致同步出现意外行为的问题。不会更改任何内容。"
+          }
+        }
+      }
+    },
+    "Checking...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查..."
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
+          }
+        }
+      }
+    },
+    "Checks your setup without changing anything.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie votre configuration sans rien modifier."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查你的设置，不会更改任何内容。"
+          }
+        }
+      }
+    },
+    "Choose Your Setup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez votre configuration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择配置方式"
+          }
+        }
+      }
+    },
+    "Choose the Obsidian vault folder that contains your tasks.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez le dossier du coffre Obsidian qui contient vos tâches."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择包含任务的 Obsidian 仓库文件夹。"
+          }
+        }
+      }
+    },
+    "Clean Up Duplicates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les doublons"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理重复项"
+          }
+        }
+      }
+    },
+    "Cleaning…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在清理…"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
+          }
+        }
+      }
+    },
+    "Clears all sync mappings, history, and logs. The next sync will treat all tasks as new.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efface toutes les correspondances de synchronisation, l’historique et les journaux. La prochaine synchronisation traitera toutes les tâches comme nouvelles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除所有同步映射、历史记录和日志。下次同步会将所有任务视为新任务。"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Comma-separated list of status values that mean \"completed\".": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste, séparée par des virgules, des valeurs de statut signifiant « terminé »."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示“已完成”的状态值，以英文逗号分隔。"
+          }
+        }
+      }
+    },
+    "Comma-separated single characters. Open and completed markers classify checkbox state; ignored markers tell Remindian to skip the line entirely (useful for status markers like `[i]` that aren't real tasks).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caractères uniques séparés par des virgules. Les marqueurs « ouvert » et « terminé » déterminent l’état de la case ; les marqueurs ignorés indiquent à Remindian de sauter la ligne (utile pour des marqueurs de statut comme `[i]`, qui ne sont pas de vraies tâches)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以英文逗号分隔的单个字符。未完成和已完成标记用于判断复选框状态；忽略的标记会让 Remindian 完全跳过该行（适用于 `[i]` 这类并非真正任务的状态标记）。"
+          }
+        }
+      }
+    },
+    "Comma-separated. If set, ONLY these folders are scanned (the inbox file is always included). Leave empty to scan the entire vault. Add \"/\" to also scan notes at the vault root.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séparés par des virgules. Si renseigné, SEULS ces dossiers sont analysés (le fichier de boîte de réception est toujours inclus). Laissez vide pour analyser tout le coffre. Ajoutez « / » pour analyser aussi les notes à la racine du coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以英文逗号分隔。设置后，仅扫描这些文件夹（收件箱文件始终包含在内）。留空则扫描整个仓库。添加“/”可同时扫描仓库根目录下的笔记。"
+          }
+        }
+      }
+    },
+    "Comma-separated. If set, only notes carrying one of these tags are scanned — the tag can be in the note's frontmatter `tags:` or written inline anywhere in it. A parent tag also matches its children, so `project` selects `project/alpha`. The inbox file is always scanned. Leave empty to scan every note.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séparés par des virgules. Si renseigné, seules les notes portant l’un de ces tags sont analysées — le tag peut figurer dans le `tags:` du frontmatter ou n’importe où dans le texte de la note. Un tag parent inclut aussi ses enfants : `project` sélectionne `project/alpha`. Le fichier de boîte de réception est toujours analysé. Laissez vide pour analyser toutes les notes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以英文逗号分隔。设置后，仅扫描带有其中任一标签的笔记，标签可以位于笔记 frontmatter 的 `tags:` 中，也可以写在正文任意位置。父标签也会匹配其子标签，因此 `project` 会匹配 `project/alpha`。收件箱文件始终会被扫描。留空则扫描所有笔记。"
+          }
+        }
+      }
+    },
+    "Completed markers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqueurs « terminé »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成标记"
+          }
+        }
+      }
+    },
+    "Completed statuses": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statuts « terminé »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成状态"
+          }
+        }
+      }
+    },
+    "Completion writeback disabled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écriture retour des tâches terminées désactivée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未启用完成状态回写"
+          }
+        }
+      }
+    },
+    "Completion writeback enabled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écriture retour des tâches terminées activée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用完成状态回写"
+          }
+        }
+      }
+    },
+    "Configuration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置"
+          }
+        }
+      }
+    },
+    "Configure Sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurer la synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置同步"
+          }
+        }
+      }
+    },
+    "Conflicts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflits"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冲突"
+          }
+        }
+      }
+    },
+    "Connect TickTick": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter TickTick"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 TickTick"
+          }
+        }
+      }
+    },
+    "Connected to TickTick": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté à TickTick"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接 TickTick"
+          }
+        }
+      }
+    },
+    "Context": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contexte"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文"
+          }
+        }
+      }
+    },
+    "Couldn't add the task — open Remindian to check your vault setup.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ajouter la tâche — ouvrez Remindian pour vérifier la configuration du coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法添加任务，请打开 Remindian 检查仓库设置。"
+          }
+        }
+      }
+    },
+    "Create": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建"
+          }
+        }
+      }
+    },
+    "Creates a new sync pipeline, copied from the current profile as a starting point. Adjust its source, destination, vault, and mappings below.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crée un nouveau pipeline de synchronisation, copié du profil actuel comme point de départ. Ajustez ci-dessous sa source, sa destination, son coffre et ses correspondances."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以当前配置方案为基础复制出一个新的同步流程。可在下方调整其来源、目标、仓库和映射。"
+          }
+        }
+      }
+    },
+    "Custom status markers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqueurs de statut personnalisés"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义状态标记"
+          }
+        }
+      }
+    },
+    "DRY RUN": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULATION"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试运行"
+          }
+        }
+      }
+    },
+    "Date/priority/tag changes from Reminders → written back to Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changements de date, priorité ou tag dans Rappels → répercutés dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒事项中的日期/优先级/标签更改 → 回写到 Obsidian"
+          }
+        }
+      }
+    },
+    "Dates accept bare (`>2025-01-20`) and parenthesized (`@done(2025-01-20)`) forms. Tasks use `- [ ]` / `- [x]` checkboxes (also `*`/`+` bullets). Recurrence isn't parsed in this dialect.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dates acceptent la forme nue (`>2025-01-20`) et entre parenthèses (`@done(2025-01-20)`). Les tâches utilisent les cases `- [ ]` / `- [x]` (ainsi que les puces `*`/`+`). La récurrence n’est pas interprétée dans ce dialecte."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期支持直接书写（`>2025-01-20`）和带括号（`@done(2025-01-20)`）两种形式。任务使用 `- [ ]` / `- [x]` 复选框（也支持 `*`/`+` 列表符号）。此方言不解析重复规则。"
+          }
+        }
+      }
+    },
+    "Default List": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste par défaut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认列表"
+          }
+        }
+      }
+    },
+    "Default list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste par défaut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认列表"
+          }
+        }
+      }
+    },
+    "Default tag:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag par défaut :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认标签："
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        }
+      }
+    },
+    "Delete this profile?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce profil ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除此配置方案？"
+          }
+        }
+      }
+    },
+    "Deleting is the only irreversible thing a sync does. A large batch almost always means the scan narrowed — a moved vault, a new folder or tag filter — rather than that you really deleted that many tasks. Above the limit the whole batch is refused and reported; nothing is removed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La suppression est la seule action irréversible d’une synchronisation. Un lot important signifie presque toujours que l’analyse s’est restreinte — coffre déplacé, nouveau filtre de dossier ou de tag — et non que vous avez réellement supprimé autant de tâches. Au-delà de la limite, le lot entier est refusé et signalé ; rien n’est supprimé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除是同步中唯一不可逆的操作。大批量删除几乎总是因为扫描范围变小了（仓库被移动、新增了文件夹或标签筛选），而不是你真的删除了这么多任务。超过上限时，整批删除会被拒绝并报告，不会移除任何内容。"
+          }
+        }
+      }
+    },
+    "Direct Files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers directs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接读取文件"
+          }
+        }
+      }
+    },
+    "Disconnect": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "断开连接"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "Done status": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statut « terminé »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成状态"
+          }
+        }
+      }
+    },
+    "Done:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成："
+          }
+        }
+      }
+    },
+    "Download Update": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger la mise à jour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载更新"
+          }
+        }
+      }
+    },
+    "Dry Run mode is on — disable it in Settings > Advanced": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode simulation est activé — désactivez-le dans Réglages > Avancé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试运行模式已开启，可在“设置”>“高级”中关闭"
+          }
+        }
+      }
+    },
+    "Dry run - no changes were made": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulation — aucun changement effectué"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试运行 - 未做任何更改"
+          }
+        }
+      }
+    },
+    "Dry run is active. No changes will be made.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La simulation est active. Aucun changement ne sera effectué."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试运行已启用，不会做任何更改。"
+          }
+        }
+      }
+    },
+    "Dry run mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode simulation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试运行模式"
+          }
+        }
+      }
+    },
+    "Due token:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqueur d’échéance :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截止标记："
+          }
+        }
+      }
+    },
+    "Duplicates the obsidian:// URL into the reminder's notes body. Off by default — only useful if you use a client that doesn't show the URL field.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplique l’URL obsidian:// dans les notes du rappel. Désactivé par défaut — utile seulement si votre client n’affiche pas le champ URL."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 obsidian:// URL 同时写入提醒事项的备注正文。默认关闭，仅在你使用的客户端不显示 URL 字段时有用。"
+          }
+        }
+      }
+    },
+    "Each profile is an independent source → destination pipeline with its own mappings, filters, tokens, and sync state. All enabled profiles sync together. Every setting below applies to the selected profile.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque profil est un pipeline source → destination indépendant, avec ses propres correspondances, filtres, jetons et état de synchronisation. Tous les profils activés se synchronisent ensemble. Tous les réglages ci-dessous s’appliquent au profil sélectionné."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个配置方案都是一条独立的“来源 → 目标”同步流程，拥有各自的映射、筛选条件、令牌和同步状态。所有已启用的配置方案会一起同步。下方的每项设置都应用于所选配置方案。"
+          }
+        }
+      }
+    },
+    "Emoji-based metadata takes precedence. Dataview fields fill in any gaps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les métadonnées en emoji sont prioritaires. Les champs Dataview comblent les manques."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表情符号元数据优先，Dataview 字段用于补全缺失的部分。"
+          }
+        }
+      }
+    },
+    "Enable automatic sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer la synchronisation automatique"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用自动同步"
+          }
+        }
+      }
+    },
+    "Enable notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer les notifications"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用通知"
+          }
+        }
+      }
+    },
+    "Enter a file path, tags and/or a heading to see the result.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un chemin de fichier, des tags et/ou un titre pour voir le résultat."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入文件路径、标签和/或标题以查看结果。"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
+        }
+      }
+    },
+    "Every task in a note carrying the tag (in its frontmatter or body) syncs to the mapped list, whatever folder the note is in. A tag or heading mapping on the task itself, or a file mapping, still wins.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les tâches d’une note portant le tag (dans son frontmatter ou son texte) sont synchronisées vers la liste associée, quel que soit le dossier de la note. Une correspondance de tag ou de titre sur la tâche elle-même, ou une correspondance de fichier, reste prioritaire."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带有该标签（位于 frontmatter 或正文中）的笔记，其中的所有任务都会同步到映射的列表，不论笔记位于哪个文件夹。任务自身的标签或标题映射以及文件映射仍然优先。"
+          }
+        }
+      }
+    },
+    "Everything is in sync!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est synchronisé !"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有内容均已同步！"
+          }
+        }
+      }
+    },
+    "Example: - [ ] Buy milk [due::2025-01-15] [priority::high] [project::Shopping]": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple : - [ ] Buy milk [due::2025-01-15] [priority::high] [project::Shopping]"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "示例：- [ ] Buy milk [due::2025-01-15] [priority::high] [project::Shopping]"
+          }
+        }
+      }
+    },
+    "Exclude": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclure"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除"
+          }
+        }
+      }
+    },
+    "Exclude lists": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclure des listes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除列表"
+          }
+        }
+      }
+    },
+    "Exclude tags": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclure des tags"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除标签"
+          }
+        }
+      }
+    },
+    "Excluded folders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers exclus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除的文件夹"
+          }
+        }
+      }
+    },
+    "Field Mapping": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondance des champs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字段映射"
+          }
+        }
+      }
+    },
+    "File extensions:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensions de fichier :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件扩展名："
+          }
+        }
+      }
+    },
+    "File path (e.g. Projects/plan.md)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin du fichier (ex. Projects/plan.md)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件路径（例如 Projects/plan.md）"
+          }
+        }
+      }
+    },
+    "File path (e.g., Projects/Work.md)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin du fichier (ex. Projects/Work.md)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件路径（例如 Projects/Work.md）"
+          }
+        }
+      }
+    },
+    "File → List Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances fichier → liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件 → 列表映射"
+          }
+        }
+      }
+    },
+    "Finds reminders that are exact duplicates (same title, due date, list) — left over from older buggy versions — and removes all but one. Reminders synced from Obsidian (with the obsidian:// link) are kept.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche les rappels strictement identiques (même titre, même échéance, même liste) — laissés par d’anciennes versions boguées — et n’en garde qu’un. Les rappels synchronisés depuis Obsidian (avec le lien obsidian://) sont conservés."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找完全重复的提醒事项（标题、截止日期和列表均相同，由存在缺陷的旧版本遗留），每组仅保留一个，其余移除。从 Obsidian 同步的提醒事项（带 obsidian:// 链接）会被保留。"
+          }
+        }
+      }
+    },
+    "Finds repeated task lines inside your notes — the debris an older sync loop could append to your inbox, one copy per recurrence. Keeps the first copy of each and backs up every file it touches, so it's undoable from the backups folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche les lignes de tâche répétées dans vos notes — les résidus qu’une ancienne boucle de synchronisation a pu ajouter à votre boîte de réception, une copie par récurrence. Garde la première copie de chacune et sauvegarde chaque fichier modifié : l’opération est donc réversible depuis le dossier des sauvegardes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找笔记中重复的任务行，即旧版同步循环可能追加到收件箱的残留内容（每次重复产生一份副本）。每组保留第一份，并备份所有改动的文件，因此可以从备份文件夹恢复。"
+          }
+        }
+      }
+    },
+    "First, select your Obsidian vault folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez par sélectionner le dossier de votre coffre Obsidian."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首先，选择你的 Obsidian 仓库文件夹。"
+          }
+        }
+      }
+    },
+    "Folder Filtering": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrage des dossiers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹筛选"
+          }
+        }
+      }
+    },
+    "Folder path (e.g., Projects/Work)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin du dossier (ex. Projects/Work)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹路径（例如 Projects/Work）"
+          }
+        }
+      }
+    },
+    "Folder → List Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances dossier → liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹 → 列表映射"
+          }
+        }
+      }
+    },
+    "Folder:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹："
+          }
+        }
+      }
+    },
+    "Force dark mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer le mode sombre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制使用深色模式"
+          }
+        }
+      }
+    },
+    "Forces the app into dark mode regardless of system setting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force l’app en mode sombre, quel que soit le réglage du système"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无论系统设置如何，App 始终使用深色模式"
+          }
+        }
+      }
+    },
+    "Found ^[%lld duplicate reminder](inflect: true) to remove, keeping one of each:\n\n%@%@\n\nOnly reminders Remindian manages are considered — ones tied to a vault task or carrying an Obsidian link, and their copies. The full list is in the debug log.\n\nThis can't be undone — but Obsidian stays your source of truth, so the next sync re-creates anything still in your vault.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels en double à supprimer : %1$lld, en gardant un exemplaire de chaque :\n\n%2$@%3$@\n\nSeuls les rappels gérés par Remindian sont pris en compte — ceux liés à une tâche du coffre ou portant un lien Obsidian, ainsi que leurs copies. La liste complète figure dans le journal de débogage.\n\nCette action est irréversible — mais Obsidian reste votre source de vérité : la prochaine synchronisation recrée tout ce qui se trouve encore dans votre coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发现 %1$lld 个待移除的重复提醒事项，每组保留一个：\n\n%2$@%3$@\n\n仅处理由 Remindian 管理的提醒事项，即与仓库任务关联或带有 Obsidian 链接的提醒事项及其副本。完整列表见调试日志。\n\n此操作无法撤销，但 Obsidian 始终是你的数据源，下次同步会重新创建仓库中仍存在的任务。"
+          }
+        }
+      }
+    },
+    "Found ^[%lld repeated task line](inflect: true), keeping the first copy of each:\n\n%@%@\n\nEvery file is backed up before editing — you can restore from the backups folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lignes de tâche en double : %1$lld, en gardant la première copie de chacune :\n\n%2$@%3$@\n\nChaque fichier est sauvegardé avant modification — vous pouvez le restaurer depuis le dossier des sauvegardes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发现 %1$lld 行重复的任务，每组保留第一份：\n\n%2$@%3$@\n\n编辑前会备份每个文件，你可以从备份文件夹恢复。"
+          }
+        }
+      }
+    },
+    "Free and open source under the MIT License": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit et open source, sous licence MIT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基于 MIT 许可证的免费开源软件"
+          }
+        }
+      }
+    },
+    "From TaskNotes settings > HTTP API": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les réglages de TaskNotes > HTTP API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于 TaskNotes 设置 > HTTP API"
+          }
+        }
+      }
+    },
+    "From Things > Settings > General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Things > Réglages > Général"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于 Things > 设置 > 通用"
+          }
+        }
+      }
+    },
+    "From Things Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les réglages de Things"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于 Things 设置"
+          }
+        }
+      }
+    },
+    "From Todoist Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les réglages de Todoist"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于 Todoist 设置"
+          }
+        }
+      }
+    },
+    "From Todoist Settings > Integrations": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Todoist : Paramètres > Intégrations"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于 Todoist 设置 > 集成"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
+          }
+        }
+      }
+    },
+    "Generates a subscribable .ics file with your tasks as VTODO entries. Subscribe to it from Apple Calendar, Google Calendar, or any CalDAV client.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Génère un fichier .ics auquel s’abonner, avec vos tâches sous forme d’entrées VTODO. Abonnez-vous-y depuis Calendrier d’Apple, Google Agenda ou tout client CalDAV."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成可订阅的 .ics 文件，任务以 VTODO 条目的形式写入。可在 Apple 日历、Google 日历或任何 CalDAV 客户端中订阅。"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用"
+          }
+        }
+      }
+    },
+    "Get your key from Linear > Settings > API > Personal API Keys.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenez votre clé dans Linear > Settings > API > Personal API Keys."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Linear > Settings > API > Personal API Keys 中获取密钥。"
+          }
+        }
+      }
+    },
+    "Get your token from Asana > My Settings > Apps > Developer Apps > Personal Access Tokens.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenez votre jeton dans Asana > My Settings > Apps > Developer Apps > Personal Access Tokens."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Asana > My Settings > Apps > Developer Apps > Personal Access Tokens 中获取令牌。"
+          }
+        }
+      }
+    },
+    "Get your token from Todoist > Settings > Integrations > Developer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenez votre jeton dans Todoist > Paramètres > Intégrations > Développeur."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Todoist > 设置 > 集成 > 开发者 中获取令牌。"
+          }
+        }
+      }
+    },
+    "Global filter": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre global"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全局筛选"
+          }
+        }
+      }
+    },
+    "Global sync hotkey": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourci global de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全局同步快捷键"
+          }
+        }
+      }
+    },
+    "Grant Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser l’accès"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授予访问权限"
+          }
+        }
+      }
+    },
+    "HTTP API": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP API"
+          }
+        }
+      }
+    },
+    "Heading (e.g. ## Work)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre (ex. ## Work)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题（例如 ## Work）"
+          }
+        }
+      }
+    },
+    "Heading (e.g., Work or ## Work)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre (ex. Work ou ## Work)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题（例如 Work 或 ## Work）"
+          }
+        }
+      }
+    },
+    "Heading → List Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances titre → liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题 → 列表映射"
+          }
+        }
+      }
+    },
+    "Healthy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout va bien"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        }
+      }
+    },
+    "Hide dock icon": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer l’icône du Dock"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏程序坞图标"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史记录"
+          }
+        }
+      }
+    },
+    "Hotkey:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourci :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键："
+          }
+        }
+      }
+    },
+    "Ignore excluded lists completely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer totalement les listes exclues"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全忽略已排除的列表"
+          }
+        }
+      }
+    },
+    "Ignored markers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqueurs ignorés"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忽略的标记"
+          }
+        }
+      }
+    },
+    "Inbox file:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier de boîte de réception :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收件箱文件："
+          }
+        }
+      }
+    },
+    "Inbox.md": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inbox.md"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inbox.md"
+          }
+        }
+      }
+    },
+    "Include this profile when syncing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure ce profil dans la synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步时包含此配置方案"
+          }
+        }
+      }
+    },
+    "Include time in due dates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure l’heure dans les échéances"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截止日期包含时间"
+          }
+        }
+      }
+    },
+    "Indented subtasks:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous-tâches indentées :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩进的子任务："
+          }
+        }
+      }
+    },
+    "Indented tasks are listed as a checklist inside the parent reminder's notes. Apple Reminders and Things 3 provide no API for real subtasks, so this is display-only — ticking an item in the notes can't be read back.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches indentées sont listées sous forme de checklist dans les notes du rappel parent. Rappels et Things 3 n’offrent aucune API pour de vraies sous-tâches : c’est donc un simple affichage — cocher un élément dans les notes ne peut pas être relu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩进的任务会以清单形式列在父提醒事项的备注中。Apple 提醒事项和 Things 3 没有提供真正的子任务 API，因此仅供显示，在备注中勾选的项目无法读回。"
+          }
+        }
+      }
+    },
+    "Integration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intégration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集成方式"
+          }
+        }
+      }
+    },
+    "Integration:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intégration :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集成方式："
+          }
+        }
+      }
+    },
+    "Issues (%lld)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problèmes (%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问题 (%lld)"
+          }
+        }
+      }
+    },
+    "Keeps a non-tag filter such as TODO out of the reminder title. Your Markdown is not modified.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retire du titre du rappel un filtre qui n’est pas un tag, comme TODO. Votre Markdown n’est pas modifié."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "避免 TODO 这类非标签筛选文本出现在提醒事项标题中。不会修改你的 Markdown。"
+          }
+        }
+      }
+    },
+    "Last checked: %@ ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière vérification : il y a %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查：%@前"
+          }
+        }
+      }
+    },
+    "Last sync:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière synchronisation :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次同步："
+          }
+        }
+      }
+    },
+    "Launch at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer à l’ouverture de session"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时启动"
+          }
+        }
+      }
+    },
+    "Leave empty to scan the entire vault. Only the listed folders are scanned (the inbox file is always included); add \"/\" to also scan notes at the vault root.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez vide pour analyser tout le coffre. Seuls les dossiers indiqués sont analysés (le fichier de boîte de réception est toujours inclus) ; ajoutez « / » pour analyser aussi les notes à la racine du coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空则扫描整个仓库。填写后仅扫描列出的文件夹（收件箱文件始终包含在内）；添加“/”可同时扫描仓库根目录下的笔记。"
+          }
+        }
+      }
+    },
+    "Linear": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linear"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linear"
+          }
+        }
+      }
+    },
+    "List": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表"
+          }
+        }
+      }
+    },
+    "List Name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de la liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表名称"
+          }
+        }
+      }
+    },
+    "List/Folder Source": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source de la liste/du dossier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表/文件夹来源"
+          }
+        }
+      }
+    },
+    "Loading…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在载入…"
+          }
+        }
+      }
+    },
+    "Made by": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créé par"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作者"
+          }
+        }
+      }
+    },
+    "Map Obsidian #tags to specific Reminders lists. Unmapped tags auto-capitalize (e.g. #work → Work).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associez des #tags Obsidian à des listes Rappels précises. Les tags sans correspondance prennent une majuscule (ex. #work → Work)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Obsidian 的 #标签映射到指定的提醒事项列表。未映射的标签会自动首字母大写（例如 #work → Work）。"
+          }
+        }
+      }
+    },
+    "Map your YAML frontmatter field names to Remindian properties. If your TaskNotes uses custom field names (e.g., \"deadline\" instead of \"due\"), configure them here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associez les noms de champs de votre frontmatter YAML aux propriétés de Remindian. Si votre TaskNotes utilise des noms personnalisés (ex. « deadline » au lieu de « due »), configurez-les ici."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 YAML frontmatter 字段名映射到 Remindian 属性。如果你的 TaskNotes 使用自定义字段名（例如用“deadline”代替“due”），请在此处配置。"
+          }
+        }
+      }
+    },
+    "Mapping Priority (highest to lowest):": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorité des correspondances (de la plus haute à la plus basse) :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "映射优先级（从高到低）："
+          }
+        }
+      }
+    },
+    "Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "映射"
+          }
+        }
+      }
+    },
+    "Mark complete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer comme terminée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记为完成"
+          }
+        }
+      }
+    },
+    "Marking a task complete in %@ will update the checkbox and add a completion date in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer une tâche comme terminée dans %@ coche la case et ajoute une date d’achèvement dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中将任务标记为完成，会更新 Obsidian 中的复选框并添加完成日期"
+          }
+        }
+      }
+    },
+    "New Profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau profil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建配置方案"
+          }
+        }
+      }
+    },
+    "New Profile…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau profil…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建配置方案…"
+          }
+        }
+      }
+    },
+    "New tasks created in %@ will be appended to an inbox file in your vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouvelles tâches créées dans %@ sont ajoutées à un fichier de boîte de réception dans votre coffre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中新建的任务会追加到仓库中的收件箱文件"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
+          }
+        }
+      }
+    },
+    "No changes — everything is already in sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun changement — tout est déjà synchronisé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有更改，所有内容均已同步。"
+          }
+        }
+      }
+    },
+    "No conflicts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun conflit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有冲突"
+          }
+        }
+      }
+    },
+    "No duplicate reminders found 🎉": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun rappel en double 🎉"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发现重复的提醒事项 🎉"
+          }
+        }
+      }
+    },
+    "No duplicate task lines found in your vault.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune ligne de tâche en double dans votre coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库中未发现重复的任务行。"
+          }
+        }
+      }
+    },
+    "No limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune limite"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无限制"
+          }
+        }
+      }
+    },
+    "No matches": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无匹配项"
+          }
+        }
+      }
+    },
+    "No open tasks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune tâche en cours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有未完成的任务"
+          }
+        }
+      }
+    },
+    "No problems found": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun problème détecté"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发现问题"
+          }
+        }
+      }
+    },
+    "No sync history yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun historique de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无同步历史记录"
+          }
+        }
+      }
+    },
+    "No vault selected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun coffre sélectionné"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择仓库"
+          }
+        }
+      }
+    },
+    "Note tag (e.g., client13)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag de note (ex. client13)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "笔记标签（例如 client13）"
+          }
+        }
+      }
+    },
+    "Note tags (e.g. client13)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags de note (ex. client13)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "笔记标签（例如 client13）"
+          }
+        }
+      }
+    },
+    "Note: TickTick's API does not support tags. Tags from Obsidian will not sync to TickTick.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remarque : l’API de TickTick ne gère pas les tags. Les tags d’Obsidian ne seront pas synchronisés vers TickTick."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注意：TickTick 的 API 不支持标签，Obsidian 中的标签不会同步到 TickTick。"
+          }
+        }
+      }
+    },
+    "Notes with these tags → List": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes portant ces tags → liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带这些标签的笔记 → 列表"
+          }
+        }
+      }
+    },
+    "Nothing due today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune échéance aujourd’hui"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天没有到期的任务"
+          }
+        }
+      }
+    },
+    "Nothing here changes your data.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien ici ne modifie vos données."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处的操作不会更改你的数据。"
+          }
+        }
+      }
+    },
+    "Nothing is written until you choose Apply.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’est écrit tant que vous n’avez pas choisi Appliquer."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你选择“应用更改”之前不会写入任何内容。"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "Obsidian Vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffre Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian 仓库"
+          }
+        }
+      }
+    },
+    "Obsidian is the source of truth. Use 'Use Obsidian' to sync to Reminders.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian est la source de vérité. Choisissez « Utiliser la version Obsidian » pour synchroniser vers Rappels."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 Obsidian 为准。使用“使用 Obsidian 版本”同步到提醒事项。"
+          }
+        }
+      }
+    },
+    "Obsidian → %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian → %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian → %@"
+          }
+        }
+      }
+    },
+    "Obsidian ↔ Reminders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian ↔ Rappels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsidian ↔ 提醒事项"
+          }
+        }
+      }
+    },
+    "On: a task tagged #errands goes to a list called \"Errands\", created if needed — so a typo like #erands adds a list too. Off: only mapped tags route, everything else goes to the default list. That includes reminders you create in a list that has no mapping: they come back tagged with the list's name and move to the default list, so map the lists you use.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé : une tâche taguée #errands va dans une liste nommée « Errands », créée au besoin — une faute de frappe comme #erands crée donc aussi une liste. Désactivé : seuls les tags ayant une correspondance sont routés, tout le reste va dans la liste par défaut. Cela vaut aussi pour les rappels créés dans une liste sans correspondance : ils reviennent tagués du nom de la liste et passent dans la liste par défaut ; associez donc les listes que vous utilisez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启：带 #errands 标签的任务会进入名为“Errands”的列表，列表不存在时会自动创建，因此 #erands 这样的拼写错误也会新增一个列表。关闭：只有已映射的标签才会决定列表，其余任务全部进入默认列表。这也包括你在没有映射的列表中创建的提醒事项：它们回写时会带上以列表名命名的标签，并被移到默认列表，因此请为你使用的列表添加映射。"
+          }
+        }
+      }
+    },
+    "Only notes tagged": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement les notes taguées"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限带以下标签的笔记"
+          }
+        }
+      }
+    },
+    "Only scan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser uniquement"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅扫描"
+          }
+        }
+      }
+    },
+    "Only scan these folders (whitelist)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser uniquement ces dossiers (liste blanche)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅扫描这些文件夹（白名单）"
+          }
+        }
+      }
+    },
+    "Only sync lists": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser uniquement les listes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅同步以下列表"
+          }
+        }
+      }
+    },
+    "Only sync tasks due within:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser uniquement les tâches à échéance sous :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅同步在此期限内到期的任务："
+          }
+        }
+      }
+    },
+    "Only sync tasks whose line contains this text. Matches the Obsidian Tasks plugin global filter setting. Leave empty to sync all tasks. The filter marks which tasks sync — it never decides which list they go to.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne synchronise que les tâches dont la ligne contient ce texte. Correspond au réglage de filtre global du plugin Obsidian Tasks. Laissez vide pour synchroniser toutes les tâches. Le filtre désigne les tâches à synchroniser — il ne décide jamais de leur liste."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅同步所在行包含此文本的任务，对应 Obsidian Tasks 插件的全局筛选设置。留空则同步所有任务。筛选只决定哪些任务参与同步，不会决定它们进入哪个列表。"
+          }
+        }
+      }
+    },
+    "Only top-level tasks become reminders. Indented tasks stay in Obsidian — and any reminders they already created will be removed on the next sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules les tâches de premier niveau deviennent des rappels. Les tâches indentées restent dans Obsidian — et les rappels qu’elles ont déjà créés seront supprimés à la prochaine synchronisation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有顶层任务会成为提醒事项。缩进的任务保留在 Obsidian 中，它们此前创建的提醒事项会在下次同步时移除。"
+          }
+        }
+      }
+    },
+    "Open Audit Log": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le journal d’audit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开审计日志"
+          }
+        }
+      }
+    },
+    "Open Backups Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le dossier des sauvegardes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开备份文件夹"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Open Source": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open source"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开源"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages Système"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开系统设置"
+          }
+        }
+      }
+    },
+    "Open markers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqueurs « ouvert »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完成标记"
+          }
+        }
+      }
+    },
+    "Open status": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statut « ouvert »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完成状态"
+          }
+        }
+      }
+    },
+    "Optional — you can always change these in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif — vous pourrez toujours les modifier dans Réglages."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选，之后随时可在“设置”中更改。"
+          }
+        }
+      }
+    },
+    "Output path:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin de sortie :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出路径："
+          }
+        }
+      }
+    },
+    "Parse dataview inline fields": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire les champs en ligne Dataview"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析 Dataview 行内字段"
+          }
+        }
+      }
+    },
+    "Pending Conflicts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflits en attente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待处理的冲突"
+          }
+        }
+      }
+    },
+    "Personal API Key": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API personnelle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人 API 密钥"
+          }
+        }
+      }
+    },
+    "Personal Access Token": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton d’accès personnel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人访问令牌"
+          }
+        }
+      }
+    },
+    "Preview Changes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu des changements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览更改"
+          }
+        }
+      }
+    },
+    "Priority high/med/low:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorité haute/moy./basse :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级 高/中/低："
+          }
+        }
+      }
+    },
+    "Profile name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du profil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置方案名称"
+          }
+        }
+      }
+    },
+    "Project": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "项目"
+          }
+        }
+      }
+    },
+    "Re-check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revérifier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查"
+          }
+        }
+      }
+    },
+    "Read tasks from:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire les tâches depuis :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取任务自："
+          }
+        }
+      }
+    },
+    "Reads TaskNotes files with YAML frontmatter from your vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit les fichiers TaskNotes avec frontmatter YAML de votre coffre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从仓库读取带 YAML frontmatter 的 TaskNotes 文件"
+          }
+        }
+      }
+    },
+    "Reads inline tasks (- [ ] Task 📅 2026-01-01) from your vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit les tâches en ligne (- [ ] Task 📅 2026-01-01) de votre coffre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从仓库读取行内任务（- [ ] Task 📅 2026-01-01）"
+          }
+        }
+      }
+    },
+    "Recognized fields: due, start, scheduled, completed, priority, tags, project, list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champs reconnus : due, start, scheduled, completed, priority, tags, project, list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可识别的字段：due, start, scheduled, completed, priority, tags, project, list"
+          }
+        }
+      }
+    },
+    "Recovery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupération"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
+    "Recurring": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récurrente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重复"
+          }
+        }
+      }
+    },
+    "Recurring tasks pile up as one copy per occurrence, each with a different date — the strict match above can't see those. With this on, copies sharing a title and list count as duplicates and the most relevant one is kept (still open, latest due date). You'll see the full list before anything is removed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches récurrentes s’accumulent à raison d’une copie par occurrence, chacune avec une date différente — la comparaison stricte ci-dessus ne les voit pas. Avec cette option, les copies ayant le même titre et la même liste comptent comme des doublons et la plus pertinente est conservée (encore ouverte, échéance la plus tardive). Vous verrez la liste complète avant toute suppression."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重复任务会在每次重复时堆积一份副本，且日期各不相同，上面的严格匹配无法识别这种情况。开启后，标题和列表相同的副本会被视为重复项，并保留最相关的一个（仍未完成、截止日期最晚）。移除之前会向你显示完整列表。"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新"
+          }
+        }
+      }
+    },
+    "Refresh Lists": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser les listes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新列表"
+          }
+        }
+      }
+    },
+    "Refuse a sync deleting more than:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuser une synchronisation supprimant plus de :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除数量超过此值时拒绝同步："
+          }
+        }
+      }
+    },
+    "Register a global keyboard shortcut to trigger sync from any app": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre un raccourci clavier global pour lancer la synchronisation depuis n’importe quelle app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册全局键盘快捷键，在任何 App 中都能触发同步"
+          }
+        }
+      }
+    },
+    "Relative path within your vault where TaskNotes stores task files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin relatif, dans votre coffre, où TaskNotes stocke les fichiers de tâche."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes 存放任务文件的位置（相对于仓库的路径）。"
+          }
+        }
+      }
+    },
+    "Released": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publication"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发布日期"
+          }
+        }
+      }
+    },
+    "Reminders list from:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste Rappels d’après :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒事项列表来源："
+          }
+        }
+      }
+    },
+    "Remindian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian"
+          }
+        }
+      }
+    },
+    "Remindian Tasks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian Tasks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 任务"
+          }
+        }
+      }
+    },
+    "Remindian needs permission to access %@ to sync your tasks.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian a besoin d’accéder à %@ pour synchroniser vos tâches."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 需要 %@ 的访问权限才能同步任务。"
+          }
+        }
+      }
+    },
+    "Remindian recovered from a crash. Automatic sync is paused so the app can open.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian s’est rétabli après un plantage. La synchronisation automatique est suspendue pour que l’app puisse s’ouvrir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 已从崩溃中恢复。自动同步已暂停，以确保 App 能正常打开。"
+          }
+        }
+      }
+    },
+    "Remindian sync complete — %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation Remindian terminée — %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 同步完成 — %@"
+          }
+        }
+      }
+    },
+    "Remove %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除 %lld 项"
+          }
+        }
+      }
+    },
+    "Remove Duplicate Reminders…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les rappels en double…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除重复的提醒事项…"
+          }
+        }
+      }
+    },
+    "Remove Duplicate Task Lines in Vault…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les lignes de tâche en double du coffre…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除仓库中重复的任务行…"
+          }
+        }
+      }
+    },
+    "Remove duplicate reminders?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les rappels en double ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除重复的提醒事项？"
+          }
+        }
+      }
+    },
+    "Remove duplicate task lines?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les lignes de tâche en double ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除重复的任务行？"
+          }
+        }
+      }
+    },
+    "Remove the filter text from synced titles": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer le texte du filtre des titres synchronisés"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从同步的标题中移除筛选文本"
+          }
+        }
+      }
+    },
+    "Removes the profile and its sync-state mappings. Tasks already synced to your destination are not deleted.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprime le profil et ses correspondances d’état de synchronisation. Les tâches déjà synchronisées vers votre destination ne sont pas supprimées."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除此配置方案及其同步状态映射。已同步到目标的任务不会被删除。"
+          }
+        }
+      }
+    },
+    "Rename Profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renommer le profil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新命名配置方案"
+          }
+        }
+      }
+    },
+    "Rename…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renommer…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新命名…"
+          }
+        }
+      }
+    },
+    "Requesting...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在请求..."
+          }
+        }
+      }
+    },
+    "Required for updating tasks. Go to Things > Settings > General > Enable Things URLs to get your token.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requis pour mettre à jour les tâches. Allez dans Things > Réglages > Général > Activer les URL Things pour obtenir votre jeton."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新任务时需要。前往 Things > 设置 > 通用 > 启用 Things URL 获取令牌。"
+          }
+        }
+      }
+    },
+    "Required since TaskNotes 4.13 — every API request must carry it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requis depuis TaskNotes 4.13 — chaque requête API doit le contenir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes 4.13 起必填，每个 API 请求都必须携带。"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置"
+          }
+        }
+      }
+    },
+    "Reset Sync State": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser l’état de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置同步状态"
+          }
+        }
+      }
+    },
+    "Reset Sync State?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser l’état de synchronisation ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置同步状态？"
+          }
+        }
+      }
+    },
+    "Restore the Obsidian files changed by the last sync to their previous content. Reversible — the current content is backed up first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablit le contenu précédent des fichiers Obsidian modifiés par la dernière synchronisation. Réversible — le contenu actuel est d’abord sauvegardé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上次同步更改的 Obsidian 文件恢复为之前的内容。此操作可逆，当前内容会先行备份。"
+          }
+        }
+      }
+    },
+    "Resume automatic sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre la synchronisation automatique"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复自动同步"
+          }
+        }
+      }
+    },
+    "Run a Remindian sync of all enabled profiles.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance une synchronisation Remindian de tous les profils activés."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对所有已启用的配置方案运行一次 Remindian 同步。"
+          }
+        }
+      }
+    },
+    "Run check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la vérification"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行检查"
+          }
+        }
+      }
+    },
+    "Safe Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode sans échec"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全模式"
+          }
+        }
+      }
+    },
+    "Santofer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santofer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santofer"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Scanning your vault and simulating a sync…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse du coffre et simulation d’une synchronisation…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在扫描仓库并模拟同步…"
+          }
+        }
+      }
+    },
+    "Select Obsidian Vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner le coffre Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 Obsidian 仓库"
+          }
+        }
+      }
+    },
+    "Select Your Vault": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez votre coffre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择你的仓库"
+          }
+        }
+      }
+    },
+    "Select list...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une liste..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择列表..."
+          }
+        }
+      }
+    },
+    "Select the mtn binary to grant sandbox access. Run 'which mtn' in Terminal to find its location.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez le binaire mtn pour lui donner accès depuis le bac à sable. Exécutez « which mtn » dans Terminal pour le localiser."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 mtn 可执行文件以授予沙盒访问权限。在“终端”中运行 'which mtn' 可查看其位置。"
+          }
+        }
+      }
+    },
+    "Show macOS notifications for sync errors and first sync completion": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher des notifications macOS pour les erreurs de synchronisation et la fin de la première synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步出错和首次同步完成时显示 macOS 通知"
+          }
+        }
+      }
+    },
+    "Show task count on menu bar icon": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le nombre de tâches sur l’icône de la barre des menus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单栏图标旁显示任务数量"
+          }
+        }
+      }
+    },
+    "Shows the number of tasks due today or overdue next to the menu bar icon": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche le nombre de tâches à échéance aujourd’hui ou en retard à côté de l’icône de la barre des menus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单栏图标旁显示今天到期或已过期的任务数量"
+          }
+        }
+      }
+    },
+    "Shows what would change without making any actual changes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montre ce qui changerait sans rien modifier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示将发生的更改，但不实际执行"
+          }
+        }
+      }
+    },
+    "Single characters inside `[ ]` that classify a task. Add markers from plugins like Task-Board. The standard `[ ]` open / `[x]` `[X]` completed are always recognized.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caractères uniques placés dans `[ ]` qui classent une tâche. Ajoutez les marqueurs de plugins comme Task-Board. Les marqueurs standard `[ ]` (ouvert) et `[x]` `[X]` (terminé) sont toujours reconnus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "`[ ]` 内用于判断任务状态的单个字符。可添加 Task-Board 等插件使用的标记。标准的 `[ ]` 未完成 / `[x]` `[X]` 已完成始终可识别。"
+          }
+        }
+      }
+    },
+    "Skip completed tasks older than:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les tâches terminées depuis plus de :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过完成时间早于此期限的任务："
+          }
+        }
+      }
+    },
+    "Source & Destination": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source et destination"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来源与目标"
+          }
+        }
+      }
+    },
+    "Start:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Début :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始："
+          }
+        }
+      }
+    },
+    "Status Mapping": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondance des statuts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态映射"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
+        }
+      }
+    },
+    "Store sync state in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement de l’état de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步状态存储位置"
+          }
+        }
+      }
+    },
+    "Sync Health": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santé de la synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步健康检查"
+          }
+        }
+      }
+    },
+    "Sync History": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步历史记录"
+          }
+        }
+      }
+    },
+    "Sync Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即同步"
+          }
+        }
+      }
+    },
+    "Sync Options": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步选项"
+          }
+        }
+      }
+    },
+    "Sync Profiles": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profils de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步配置方案"
+          }
+        }
+      }
+    },
+    "Sync State Storage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage de l’état de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步状态存储"
+          }
+        }
+      }
+    },
+    "Sync Status": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État de la synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步状态"
+          }
+        }
+      }
+    },
+    "Sync To": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser vers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步到"
+          }
+        }
+      }
+    },
+    "Sync completed tasks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser les tâches terminées"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步已完成的任务"
+          }
+        }
+      }
+    },
+    "Sync completions back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répercuter les tâches terminées"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写完成状态"
+          }
+        }
+      }
+    },
+    "Sync due date changes back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répercuter les changements d’échéance"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写截止日期更改"
+          }
+        }
+      }
+    },
+    "Sync interval": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalle de synchronisation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步间隔"
+          }
+        }
+      }
+    },
+    "Sync on app launch": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser au lancement de l’app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 启动时同步"
+          }
+        }
+      }
+    },
+    "Sync operations will appear here": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les opérations de synchronisation apparaîtront ici"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步操作将显示在此处"
+          }
+        }
+      }
+    },
+    "Sync priority changes back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répercuter les changements de priorité"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写优先级更改"
+          }
+        }
+      }
+    },
+    "Sync start date changes back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répercuter les changements de date de début"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写开始日期更改"
+          }
+        }
+      }
+    },
+    "Sync tag changes back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répercuter les changements de tags"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写标签更改"
+          }
+        }
+      }
+    },
+    "Sync tasks to:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser les tâches vers :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步任务到："
+          }
+        }
+      }
+    },
+    "Sync your Obsidian Tasks with Apple Reminders.\nLet's get you set up in a few quick steps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez vos tâches Obsidian avec Rappels.\nConfigurons tout cela en quelques étapes rapides."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Obsidian 任务与 Apple 提醒事项同步。\n只需几步即可完成设置。"
+          }
+        }
+      }
+    },
+    "Sync your tasks between Obsidian, Apple Reminders & Things 3": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez vos tâches entre Obsidian, Rappels et Things 3"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Obsidian、Apple 提醒事项和 Things 3 之间同步任务"
+          }
+        }
+      }
+    },
+    "TODAY": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AUJOURD’HUI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        }
+      }
+    },
+    "Tag (e.g., work or +project)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag (ex. work ou +project)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签（例如 work 或 +project）"
+          }
+        }
+      }
+    },
+    "Tag changes in %@ will update #tags in Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les changements de tags dans %@ mettent à jour les #tags dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中更改标签会更新 Obsidian 中的 #标签"
+          }
+        }
+      }
+    },
+    "Tag → List Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances tag → liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签 → 列表映射"
+          }
+        }
+      }
+    },
+    "Tag → Reminders List Mappings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances tag → liste Rappels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签 → 提醒事项列表映射"
+          }
+        }
+      }
+    },
+    "Tags": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签"
+          }
+        }
+      }
+    },
+    "Tags (e.g. #task, #work)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags (ex. #task, #work)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签（例如 #task, #work）"
+          }
+        }
+      }
+    },
+    "Tags without a mapping get their own list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tags sans correspondance ont leur propre liste"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有映射的标签使用各自的列表"
+          }
+        }
+      }
+    },
+    "Task": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâche"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务"
+          }
+        }
+      }
+    },
+    "Task Source": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source des tâches"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务来源"
+          }
+        }
+      }
+    },
+    "TaskNotes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes"
+          }
+        }
+      }
+    },
+    "TaskNotes/Tasks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes/Tasks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TaskNotes/Tasks"
+          }
+        }
+      }
+    },
+    "Tasks Folder:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier des tâches :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务文件夹："
+          }
+        }
+      }
+    },
+    "Tasks below a Markdown heading (for example, ## Work) sync to the mapped list. Tag mappings still take priority.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches situées sous un titre Markdown (par exemple ## Work) sont synchronisées vers la liste associée. Les correspondances de tag restent prioritaires."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于某个 Markdown 标题（例如 ## Work）下的任务会同步到映射的列表。标签映射仍然优先。"
+          }
+        }
+      }
+    },
+    "Tasks created in Reminders from Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâches créées dans Rappels depuis Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据 Obsidian 在提醒事项中创建的任务"
+          }
+        }
+      }
+    },
+    "Tasks map to Linear issues. Obsidian lists map to Linear teams.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches correspondent aux tickets Linear. Les listes Obsidian correspondent aux équipes Linear."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务对应 Linear 的 issue，Obsidian 列表对应 Linear 的团队。"
+          }
+        }
+      }
+    },
+    "Tasks marked complete in Reminders → written back to Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâches marquées comme terminées dans Rappels → répercutées dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在提醒事项中标记为完成的任务 → 回写到 Obsidian"
+          }
+        }
+      }
+    },
+    "Tasks removed from Reminders (deleted in Obsidian)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâches retirées de Rappels (supprimées dans Obsidian)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从提醒事项中移除的任务（已在 Obsidian 中删除）"
+          }
+        }
+      }
+    },
+    "Tasks updated in Reminders to match Obsidian changes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâches mises à jour dans Rappels d’après les changements d’Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据 Obsidian 的更改在提醒事项中更新的任务"
+          }
+        }
+      }
+    },
+    "Tasks with #tag or +tag will sync to the mapped list": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches portant #tag ou +tag sont synchronisées vers la liste associée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带 #tag 或 +tag 的任务会同步到映射的列表"
+          }
+        }
+      }
+    },
+    "Tasks with **no** due date are always synced — this only limits how far ahead you look. Tasks due beyond the horizon are removed from the destination and come back automatically as their due date approaches. Useful for very large vaults.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches **sans** échéance sont toujours synchronisées — ce réglage limite seulement jusqu’où vous regardez. Les tâches dont l’échéance dépasse l’horizon sont retirées de la destination et reviennent automatiquement à l’approche de leur échéance. Utile pour les très gros coffres."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**没有**截止日期的任务始终会同步，此项只限制向前查看的时间范围。截止日期超出范围的任务会从目标中移除，并在截止日期临近时自动恢复。适用于超大型仓库。"
+          }
+        }
+      }
+    },
+    "Tasks with a %@ field will go to that list instead. This is the fallback for tasks without one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches ayant un champ %@ vont dans la liste qu’il désigne. Celle-ci sert de repli pour les tâches qui n’en ont pas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带有 %@ 字段的任务会进入该字段指定的列表。此处是没有该字段的任务的备用列表。"
+          }
+        }
+      }
+    },
+    "Tasks with a matching tag mapping go to that list. This is the fallback for untagged tasks.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches dont un tag a une correspondance vont dans la liste associée. Celle-ci sert de repli pour les tâches sans tag."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签有对应映射的任务会进入映射的列表。此处是无标签任务的备用列表。"
+          }
+        }
+      }
+    },
+    "Tasks with a specific time alarm at that time; date-only tasks alarm at the time above. Existing reminders' alarms aren't changed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches ayant une heure précise sonnent à cette heure ; les tâches sans heure sonnent à l’heure ci-dessus. Les alarmes des rappels existants ne sont pas modifiées."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有具体时间的任务在该时间提醒；只有日期的任务在上述时间提醒。现有提醒事项的提醒时间不会更改。"
+          }
+        }
+      }
+    },
+    "Tasks with any of these tags will be skipped during sync. Enter tag names without the # prefix, separated by commas.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches portant l’un de ces tags sont ignorées lors de la synchronisation. Saisissez les noms de tags sans le préfixe #, séparés par des virgules."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带有其中任一标签的任务会在同步时跳过。输入不带 # 前缀的标签名，以英文逗号分隔。"
+          }
+        }
+      }
+    },
+    "The mapping table is stored at `.remindian/sync_state.json` inside your vault. If you already sync your vault across Macs (Obsidian Sync, iCloud Drive, Dropbox, git…), each Mac reuses the same reminders instead of creating duplicates. Existing mappings on this Mac are copied into the vault the first time. For best results, avoid syncing on two Macs at the very same moment — Remindian reloads the shared state at the start of every sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La table de correspondance est stockée dans `.remindian/sync_state.json`, dans votre coffre. Si vous synchronisez déjà votre coffre entre plusieurs Mac (Obsidian Sync, iCloud Drive, Dropbox, git…), chaque Mac réutilise les mêmes rappels au lieu de créer des doublons. Les correspondances existantes de ce Mac sont copiées dans le coffre la première fois. Pour de meilleurs résultats, évitez de synchroniser sur deux Mac au même instant — Remindian recharge l’état partagé au début de chaque synchronisation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "映射表存储在仓库内的 `.remindian/sync_state.json`。如果你已在多台 Mac 之间同步仓库（Obsidian Sync、iCloud 云盘、Dropbox、git…），每台 Mac 会复用相同的提醒事项，而不会创建重复项。首次使用时，这台 Mac 上的现有映射会拷贝到仓库中。为获得最佳效果，请避免两台 Mac 在同一时刻同步，Remindian 会在每次同步开始时重新载入共享状态。"
+          }
+        }
+      }
+    },
+    "The mapping table is stored in Application Support on this Mac only. Choose “Inside vault” to share mappings across devices via your existing vault sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La table de correspondance est stockée dans Application Support, sur ce Mac uniquement. Choisissez « Inside vault » pour partager les correspondances entre appareils via la synchronisation existante de votre coffre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "映射表仅存储在这台 Mac 的 Application Support 中。选取“Inside vault”（仓库内）可通过现有的仓库同步在设备间共享映射。"
+          }
+        }
+      }
+    },
+    "Things 3": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things 3"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things 3"
+          }
+        }
+      }
+    },
+    "This will clear all sync mappings, history, and logs. The next sync will treat all tasks as new and re-create them in Reminders.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette action efface toutes les correspondances de synchronisation, l’historique et les journaux. La prochaine synchronisation traitera toutes les tâches comme nouvelles et les recréera dans Rappels."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将清除所有同步映射、历史记录和日志。下次同步会将所有任务视为新任务，并在提醒事项中重新创建。"
+          }
+        }
+      }
+    },
+    "This will clear all sync mappings, history, and logs. The next sync will treat all tasks as new.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette action efface toutes les correspondances de synchronisation, l’historique et les journaux. La prochaine synchronisation traitera toutes les tâches comme nouvelles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将清除所有同步映射、历史记录和日志。下次同步会将所有任务视为新任务。"
+          }
+        }
+      }
+    },
+    "TickTick": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TickTick"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TickTick"
+          }
+        }
+      }
+    },
+    "TickTick OAuth registration is pending. This destination will be available in a future update.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement OAuth auprès de TickTick est en attente. Cette destination sera disponible dans une prochaine mise à jour."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TickTick OAuth 注册尚在处理中。此目标将在后续更新中提供。"
+          }
+        }
+      }
+    },
+    "TickTick integration coming soon": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intégration TickTick bientôt disponible"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TickTick 集成即将推出"
+          }
+        }
+      }
+    },
+    "Todoist": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todoist"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todoist"
+          }
+        }
+      }
+    },
+    "Token dialect — configure how your tool marks dates and priority on a task line. Defaults match NotePlan. Leave a field blank to disable it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dialecte de marqueurs — configurez la façon dont votre outil note les dates et la priorité sur une ligne de tâche. Les valeurs par défaut correspondent à NotePlan. Laissez un champ vide pour le désactiver."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记方言：配置你的工具在任务行中标注日期和优先级的方式。默认值与 NotePlan 一致。字段留空即可停用。"
+          }
+        }
+      }
+    },
+    "Troubleshooting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépannage"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故障排除"
+          }
+        }
+      }
+    },
+    "Try a task without syncing — this uses the same routing code as a real sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testez une tâche sans synchroniser — le code de routage est le même que pour une vraie synchronisation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需同步即可测试任务的去向，使用的分配逻辑与实际同步完全相同。"
+          }
+        }
+      }
+    },
+    "Type a task and press Return. Understands dates (\"friday\"), recurrence (\"every month\", \"toutes les 2 semaines\"), priority (!, !!, !!!) and #tags.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une tâche et appuyez sur Retour. Comprend les dates (« friday »), la récurrence (« every month », « toutes les 2 semaines »), la priorité (!, !!, !!!) et les #tags."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入任务并按下 Return 键。可识别日期（“friday”）、重复规则（“every month”、“toutes les 2 semaines”）、优先级（!、!!、!!!）和 #标签。"
+          }
+        }
+      }
+    },
+    "Update available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour disponible"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有可用更新"
+          }
+        }
+      }
+    },
+    "Update available: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour disponible : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有可用更新：%@"
+          }
+        }
+      }
+    },
+    "Use Obsidian Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser la version Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Obsidian 版本"
+          }
+        }
+      }
+    },
+    "Use the relative folder path from your vault root. More specific folders take priority over broader ones.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez le chemin relatif du dossier depuis la racine du coffre. Les dossiers les plus précis priment sur les plus généraux."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用相对于仓库根目录的文件夹路径。更具体的文件夹优先于范围更大的文件夹。"
+          }
+        }
+      }
+    },
+    "Use the relative path from your vault root (e.g., Projects/Work.md)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez le chemin relatif depuis la racine du coffre (ex. Projects/Work.md)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用相对于仓库根目录的路径（例如 Projects/Work.md）"
+          }
+        }
+      }
+    },
+    "Useful when the filter isn't a tag (e.g. `TODO`), which would otherwise appear in every synced title. Tags are already excluded from titles. Existing reminders are renamed on the next sync, not recreated.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utile quand le filtre n’est pas un tag (ex. `TODO`) : il apparaîtrait sinon dans chaque titre synchronisé. Les tags sont déjà exclus des titres. Les rappels existants sont renommés à la prochaine synchronisation, pas recréés."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适用于筛选文本不是标签的情况（例如 `TODO`），否则它会出现在每个同步的标题中。标签本身不会出现在标题中。现有提醒事项会在下次同步时重新命名，不会重新创建。"
+          }
+        }
+      }
+    },
+    "Uses mdbase-tasknotes CLI. Works without Obsidian. Install: npm install -g mdbase-tasknotes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise la CLI mdbase-tasknotes. Fonctionne sans Obsidian. Installation : npm install -g mdbase-tasknotes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 mdbase-tasknotes CLI，无需运行 Obsidian。安装：npm install -g mdbase-tasknotes"
+          }
+        }
+      }
+    },
+    "Uses the TaskNotes plugin HTTP API. Requires Obsidian to be open.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise l’API HTTP du plugin TaskNotes. Obsidian doit être ouvert."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 TaskNotes 插件的 HTTP API，需要 Obsidian 保持打开。"
+          }
+        }
+      }
+    },
+    "Vault Path": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin du coffre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库路径"
+          }
+        }
+      }
+    },
+    "Vault configured": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffre configuré"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库已配置"
+          }
+        }
+      }
+    },
+    "Vault: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffre : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库：%@"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$@ (%2$@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "View Release Notes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir les notes de version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看发布说明"
+          }
+        }
+      }
+    },
+    "View on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir sur GitHub"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上查看"
+          }
+        }
+      }
+    },
+    "Watch vault for changes (real-time sync)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surveiller les changements du coffre (synchronisation en temps réel)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监视仓库更改（实时同步）"
+          }
+        }
+      }
+    },
+    "Welcome to Remindian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans Remindian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎使用 Remindian"
+          }
+        }
+      }
+    },
+    "Welcome! Let's set up your sync.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue ! Configurons votre synchronisation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎！让我们来设置同步。"
+          }
+        }
+      }
+    },
+    "When disabled, reminders will be all-day tasks without a specific time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si désactivé, les rappels sont des tâches sur la journée, sans heure précise"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后，提醒事项将成为没有具体时间的全天任务"
+          }
+        }
+      }
+    },
+    "Which TaskNotes field determines the Reminders list/folder. Supports wikilinks (e.g., [[My Project]] → My Project). Tasks without a value fall back to the Default List in General.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champ TaskNotes qui détermine la liste ou le dossier Rappels. Gère les wikiliens (ex. [[My Project]] → My Project). Les tâches sans valeur vont dans la « Liste par défaut » de Général."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "决定提醒事项列表/文件夹的 TaskNotes 字段。支持 wikilink（例如 [[My Project]] → My Project）。该字段没有值的任务会进入“通用”中的“默认列表”。"
+          }
+        }
+      }
+    },
+    "Which list would a task go to?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans quelle liste irait une tâche ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务会进入哪个列表？"
+          }
+        }
+      }
+    },
+    "Write new %@ tasks to Obsidian": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire les nouvelles tâches %@ dans Obsidian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 %@ 中的新任务写入 Obsidian"
+          }
+        }
+      }
+    },
+    "Write tags into the reminder's notes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire les tags dans les notes du rappel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将标签写入提醒事项的备注"
+          }
+        }
+      }
+    },
+    "Writeback is active. Your Obsidian files will be modified. Backups are created automatically.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’écriture retour est active. Vos fichiers Obsidian seront modifiés. Des sauvegardes sont créées automatiquement."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回写已启用。你的 Obsidian 文件将被修改，并会自动创建备份。"
+          }
+        }
+      }
+    },
+    "Written when marking complete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrit quand la tâche est marquée terminée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记为完成时写入"
+          }
+        }
+      }
+    },
+    "Written when marking incomplete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrit quand la tâche est marquée non terminée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记为未完成时写入"
+          }
+        }
+      }
+    },
+    "You can change these settings anytime from the menu bar icon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez modifier ces réglages à tout moment depuis l’icône de la barre des menus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以随时通过菜单栏图标更改这些设置。"
+          }
+        }
+      }
+    },
+    "You're All Set!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est prêt !"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置完成！"
+          }
+        }
+      }
+    },
+    "You're up to date!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous êtes à jour !"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已是最新版本！"
+          }
+        }
+      }
+    },
+    "Your vault, filters, and destination all look consistent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre coffre, vos filtres et votre destination semblent cohérents."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库、筛选条件和目标看起来都一致。"
+          }
+        }
+      }
+    },
+    "done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        }
+      }
+    },
+    "done, completed, cancelled, archived, shipped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done, completed, cancelled, archived, shipped"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done, completed, cancelled, archived, shipped"
+          }
+        }
+      }
+    },
+    "e.g. \"Pay rent friday !! #home\"": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. « Pay rent friday !! #home »"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如“Pay rent friday !! #home”"
+          }
+        }
+      }
+    },
+    "e.g. #task": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. #task"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 #task"
+          }
+        }
+      }
+    },
+    "e.g. Groceries, Shared": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Groceries, Shared"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 Groceries, Shared"
+          }
+        }
+      }
+    },
+    "e.g. Routine, SomeDay": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Routine, SomeDay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 Routine, SomeDay"
+          }
+        }
+      }
+    },
+    "e.g. Work, Personal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Work, Personal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 Work, Personal"
+          }
+        }
+      }
+    },
+    "e.g. project, area/work": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. project, area/work"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 project, area/work"
+          }
+        }
+      }
+    },
+    "e.g. task (optional)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. task (facultatif)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 task（可选）"
+          }
+        }
+      }
+    },
+    "http://localhost:8080": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "http://localhost:8080"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "http://localhost:8080"
+          }
+        }
+      }
+    },
+    "i, _": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i, _"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i, _"
+          }
+        }
+      }
+    },
+    "md, txt": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "md, txt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "md, txt"
+          }
+        }
+      }
+    },
+    "mtn configured: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mtn configuré : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mtn 已配置：%@"
+          }
+        }
+      }
+    },
+    "mtn path:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin de mtn :"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mtn 路径："
+          }
+        }
+      }
+    },
+    "open": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        }
+      }
+    },
+    "synced %@ ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "synchronisé il y a %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@前同步"
+          }
+        }
+      }
+    },
+    "tasks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tasks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tasks"
+          }
+        }
+      }
+    },
+    "x, X, -": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x, X, -"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x, X, -"
+          }
+        }
+      }
+    },
+    "~/Documents/remindian-tasks.ics": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "~/Documents/remindian-tasks.ics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "~/Documents/remindian-tasks.ics"
+          }
+        }
+      }
+    },
+    "~/Documents/tasks.ics": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "~/Documents/tasks.ics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "~/Documents/tasks.ics"
+          }
+        }
+      }
+    },
+    "— %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "— %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "— %@"
+          }
+        }
+      }
+    },
+    "•": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "•"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "•"
+          }
+        }
+      }
+    },
+    "• %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• %@"
+          }
+        }
+      }
+    },
+    "☕": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☕"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☕"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
