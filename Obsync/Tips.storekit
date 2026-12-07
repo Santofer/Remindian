@@ -1,0 +1,92 @@
+{
+  "identifier": "6A1F0000",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6A1F0001",
+      "localizations": [
+        {
+          "description": "A small thank-you for Remindian.",
+          "displayName": "Small tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Un petit merci pour Remindian.",
+          "displayName": "Petit pourboire",
+          "locale": "fr"
+        },
+        {
+          "description": "对 Remindian 的一点心意。",
+          "displayName": "小额打赏",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.remindian.app.tip.small",
+      "referenceName": "Small tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "6A1F0002",
+      "localizations": [
+        {
+          "description": "A generous thank-you for Remindian.",
+          "displayName": "Medium tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Un merci généreux pour Remindian.",
+          "displayName": "Pourboire moyen",
+          "locale": "fr"
+        },
+        {
+          "description": "对 Remindian 的一份心意。",
+          "displayName": "中额打赏",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.remindian.app.tip.medium",
+      "referenceName": "Medium tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "8.99",
+      "familyShareable": false,
+      "internalID": "6A1F0003",
+      "localizations": [
+        {
+          "description": "A big thank-you for Remindian.",
+          "displayName": "Large tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Un grand merci pour Remindian.",
+          "displayName": "Gros pourboire",
+          "locale": "fr"
+        },
+        {
+          "description": "对 Remindian 的一大份心意。",
+          "displayName": "大额打赏",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.remindian.app.tip.large",
+      "referenceName": "Large tip",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

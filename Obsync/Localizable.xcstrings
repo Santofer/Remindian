@@ -3617,6 +3617,22 @@
         }
       }
     },
+    "Leave a Tip…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisser un pourboire…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打赏…"
+          }
+        }
+      }
+    },
     "Leave empty to scan the entire vault. Only the listed folders are scanned (the inbox file is always included); add \"/\" to also scan notes at the vault root.": {
       "localizations": {
         "fr": {
@@ -5037,6 +5053,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remindian 任务"
+          }
+        }
+      }
+    },
+    "Remindian is free. If it saves you time, you can leave a tip.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian est gratuit. S’il vous fait gagner du temps, vous pouvez laisser un pourboire."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remindian 是免费的。如果它帮你节省了时间，欢迎打赏。"
           }
         }
       }
@@ -6477,6 +6509,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "带有其中任一标签的任务会在同步时跳过。输入不带 # 前缀的标签名，以英文逗号分隔。"
+          }
+        }
+      }
+    },
+    "Thank you!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci !"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢！"
           }
         }
       }

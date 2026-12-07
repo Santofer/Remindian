@@ -29,3 +29,22 @@ Suggested set: menu bar popover, pinned tasks window, settings with mappings, no
 - Review notes: paste `review_notes.md`; no demo account.
 - App Privacy: Data Not Collected (see `app_privacy.md`).
 - Things 3 mention is one separate sentence in each description, easy to delete if Apple objects.
+
+## In-app purchases to create in App Store Connect
+Three consumables, all optional tips. Review note for each: "Optional tip. Unlocks nothing."
+
+| Reference name | Product ID | Type | Price tier |
+|---|---|---|---|
+| Small tip | `com.remindian.app.tip.small` | Consumable | $2.99 |
+| Medium tip | `com.remindian.app.tip.medium` | Consumable | $5.99 |
+| Large tip | `com.remindian.app.tip.large` | Consumable | $8.99 |
+
+Display name / description per locale:
+
+| Product | en-US | fr-FR | zh-Hans |
+|---|---|---|---|
+| Small | Small tip / A small thank-you for Remindian. | Petit pourboire / Un petit merci pour Remindian. | 小额打赏 / 对 Remindian 的一点心意。 |
+| Medium | Medium tip / A generous thank-you for Remindian. | Pourboire moyen / Un merci généreux pour Remindian. | 中额打赏 / 对 Remindian 的一份心意。 |
+| Large | Large tip / A big thank-you for Remindian. | Gros pourboire / Un grand merci pour Remindian. | 大额打赏 / 对 Remindian 的一大份心意。 |
+
+Local testing: `Obsync/Tips.storekit` (used by the Run action of the Remindian scheme, not bundled in the app).

@@ -9,6 +9,8 @@ struct AboutView: View {
     private let buyMeCoffeeURL = "https://buymeacoffee.com/santofer"
 
     @StateObject private var updater = UpdaterService.shared
+    #else
+    @StateObject private var tipJar = TipJar()
     #endif
 
     var body: some View {
@@ -182,6 +184,10 @@ struct AboutView: View {
                 #endif
             }
 
+            #if APPSTORE
+            tipSection
+            #endif
+
             Text("Free and open source under the MIT License")
                 .font(.caption2)
                 .foregroundColor(.secondary)
@@ -189,11 +195,59 @@ struct AboutView: View {
         }
         .padding(30)
         #if APPSTORE
-        .frame(width: 340, height: 440)
+        .frame(width: 340, height: tipJar.products.isEmpty ? 440 : 610)
+        .task { await tipJar.load() }
         #else
         .frame(width: 340, height: 580)
         #endif
     }
+
+    #if APPSTORE
+    /// Empty (nothing drawn) when the store returned no products.
+    @ViewBuilder
+    private var tipSection: some View {
+        if !tipJar.products.isEmpty {
+            VStack(spacing: 8) {
+                Text("Remindian is free. If it saves you time, you can leave a tip.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(width: 260)
+
+                ForEach(tipJar.products, id: \.id) { product in
+                    Button(action: { Task { await tipJar.buy(product) } }) {
+                        HStack {
+                            Text(verbatim: product.displayName)
+                            Spacer()
+                            Text(verbatim: product.displayPrice)
+                                .foregroundColor(.secondary)
+                        }
+                        .frame(width: 180)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(tipJar.state == .purchasing)
+                }
+
+                switch tipJar.state {
+                case .purchasing:
+                    ProgressView().controlSize(.small)
+                case .thanked:
+                    Text("Thank you!")
+                        .font(.caption)
+                        .fontWeight(.medium)
+                case .failed(let message):
+                    Text(verbatim: message)
+                        .font(.caption2)
+                        .foregroundColor(.red)
+                        .multilineTextAlignment(.center)
+                        .frame(width: 260)
+                default:
+                    EmptyView()
+                }
+            }
+        }
+    }
+    #endif
 }
 
 #Preview {

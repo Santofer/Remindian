@@ -427,6 +427,11 @@ struct MenuBarView: View {
             RowButton(icon: "info.circle", title: "About Remindian") {
                 openAboutWindow()
             }
+            #if APPSTORE
+            RowButton(icon: "heart", title: "Leave a Tip…") {
+                openAboutWindow()
+            }
+            #endif
             RowButton(icon: "power", title: "Quit") {
                 NSApplication.shared.terminate(nil)
             }

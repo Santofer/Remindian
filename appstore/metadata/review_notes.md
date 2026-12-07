@@ -31,5 +31,5 @@ Remindian only needs a folder of Markdown files.
 - **Apple Events to Things 3** (`automation.apple-events` plus a temporary exception limited to `com.culturedcode.ThingsMac`): used only when the user selects Things 3 as destination; macOS shows its standard consent prompt before anything is sent. Nothing is sent to any other app.
 
 ## Other notes
-- No account, no sign-in to any service of ours, no analytics, no ads. Optional tip-jar in-app purchases (consumable) are planned; they unlock nothing.
+- No account, no sign-in to any service of ours, no analytics, no ads. Optional tip-jar in-app purchases (three consumables) are in the About window (menu bar icon, then "About Remindian" or "Leave a Tip…"); they unlock nothing and no feature depends on them.
 - Interface languages: English, French, Simplified Chinese.
