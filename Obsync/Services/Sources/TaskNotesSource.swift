@@ -128,7 +128,11 @@ class TaskNotesSource: TaskSource {
 
         var description: String {
             switch self {
+            #if APPSTORE
+            case .cli: return "Not available in this version."
+            #else
             case .cli: return "Uses mdbase-tasknotes CLI. Works without Obsidian. Install: npm install -g mdbase-tasknotes"
+            #endif
             case .fileBased: return "Reads/writes task files directly. Works without Obsidian."
             case .httpApi: return "Uses the TaskNotes plugin HTTP API. Requires Obsidian to be open."
             }
@@ -136,7 +140,11 @@ class TaskNotesSource: TaskSource {
     }
 
     /// Current integration mode
+    #if APPSTORE
+    var integrationMode: IntegrationMode = .fileBased
+    #else
     var integrationMode: IntegrationMode = .cli
+    #endif
 
     /// HTTP API base URL (default: TaskNotes plugin local server)
     var apiBaseUrl: String = "http://localhost:8080"
@@ -257,6 +265,12 @@ class TaskNotesSource: TaskSource {
     /// common bin directories (homebrew, npm-global, /usr/local/bin).
     /// Note: we intentionally avoid -l (login shell) because macOS sandbox blocks
     /// sourcing /etc/profile, causing "Operation not permitted" errors (#45).
+    #if APPSTORE
+    // The Mac App Store build never launches external processes; CLI mode is treated as file mode.
+    private func runMtn(args: [String], collectionPath: String) throws -> String {
+        throw TaskNotesError.cliError("CLI mode is not available in this version.")
+    }
+    #else
     private func runMtn(args: [String], collectionPath: String) throws -> String {
         // Build the full command string for shell execution
         let mtnBinary: String
@@ -326,6 +340,7 @@ class TaskNotesSource: TaskSource {
 
         return output
     }
+    #endif
 
     // MARK: - Task Scanning
 
@@ -1317,7 +1332,11 @@ enum TaskNotesError: LocalizedError {
         case .apiError(let message):
             return "TaskNotes API error: \(message)"
         case .mtnNotFound:
+            #if APPSTORE
+            return "TaskNotes CLI mode is not available in this version."
+            #else
             return "mdbase-tasknotes CLI (mtn) not found. Install with: npm install -g mdbase-tasknotes — then go to Settings > Advanced and click 'Browse...' to select the mtn binary (run 'which mtn' in Terminal to find it)"
+            #endif
         case .cliError(let message):
             return "TaskNotes CLI error: \(message)"
         }

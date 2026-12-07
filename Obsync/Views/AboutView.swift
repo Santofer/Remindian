@@ -5,9 +5,11 @@ struct AboutView: View {
     private let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "3"
     private let releaseDate = "March 2026"
     private let githubURL = "https://github.com/Santofer/Remindian"
+    #if !APPSTORE
     private let buyMeCoffeeURL = "https://buymeacoffee.com/santofer"
 
     @StateObject private var updater = UpdaterService.shared
+    #endif
 
     var body: some View {
         VStack(spacing: 16) {
@@ -67,6 +69,7 @@ struct AboutView: View {
             Divider()
                 .frame(width: 240)
 
+            #if !APPSTORE
             // Update section
             if updater.updateAvailable {
                 VStack(spacing: 6) {
@@ -141,6 +144,7 @@ struct AboutView: View {
                     .multilineTextAlignment(.center)
                     .frame(width: 260)
             }
+            #endif
 
             // Action buttons
             VStack(spacing: 10) {
@@ -157,6 +161,7 @@ struct AboutView: View {
                 }
                 .buttonStyle(.bordered)
 
+                #if !APPSTORE
                 // Buy Me a Coffee button
                 Button(action: {
                     if let url = URL(string: buyMeCoffeeURL) {
@@ -174,6 +179,7 @@ struct AboutView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.orange)
+                #endif
             }
 
             Text("Free and open source under the MIT License")
@@ -182,7 +188,11 @@ struct AboutView: View {
                 .padding(.top, 2)
         }
         .padding(30)
+        #if APPSTORE
+        .frame(width: 340, height: 440)
+        #else
         .frame(width: 340, height: 580)
+        #endif
     }
 }
 

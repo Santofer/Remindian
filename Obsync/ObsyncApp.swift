@@ -183,7 +183,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         safeInit("MTN bookmark") { _ = TaskNotesSource.resolveMtnBookmark() }
         safeInit("Global hotkey") { SyncManager.shared.updateHotKey() }
         safeInit("File watcher") { SyncManager.shared.updateFileWatcher() }
+        #if !APPSTORE
         safeInit("Auto-updater") { _ = UpdaterService.shared }
+        #endif
 
         // Request destination access on launch + auto-sync if configured.
         // performLaunchSyncIfReady combines both so runtime config changes

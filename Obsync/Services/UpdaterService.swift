@@ -1,3 +1,4 @@
+#if !APPSTORE
 import Foundation
 import AppKit
 
@@ -202,3 +203,4 @@ enum UpdateError: LocalizedError {
         }
     }
 }
+#endif
