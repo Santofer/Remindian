@@ -1,0 +1,1 @@
+Free. Keeps the tasks in your Markdown notes and your reminders in step, both ways, from the menu bar. Your notes stay yours: only the line that changed is edited.
