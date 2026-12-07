@@ -15,7 +15,7 @@ h1 em{font-style:normal;color:#8f84ff;text-shadow:0 0 44px rgba(125,112,255,.75)
 .lights{position:absolute;left:18px;top:18px;display:flex;gap:8px}.lights i{width:13px;height:13px;border-radius:50%}
 .lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{font-size:15px;font-weight:650;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.card h3{font-size:15px;font-weight:650;display:flex;align-items:center;gap:9px;margin-bottom:12px}.card h3 svg{width:20px;height:20px;color:#a79dff;flex:none}
 .row{display:flex;justify-content:space-between;font-size:13px;color:#a8a4c2;padding:5px 0}.row b{color:#fff;font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:10px 0 2px}
 .nums b{display:block;font-size:24px;font-weight:700}.nums span{font-size:11.5px;color:#a8a4c2}
@@ -39,11 +39,11 @@ h1 em{font-style:normal;color:#8f84ff;text-shadow:0 0 44px rgba(125,112,255,.75)
 <div class="win">
   <div class="side">
     <div class="lights"><i></i><i></i><i></i></div>
-    <div class="card"><h3>⟳ Sync Status</h3>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.300M4 12a8 8 0 0 1 14-5.300M18 3v4h-4M6 21v-4h4"/></svg>Sync Status</h3>
       <div class="row"><span>Last sync</span><b>2 min ago</b></div>
       <div class="nums"><div><b class="g">3</b><span>Created</span></div><div><b class="b">12</b><span>Updated</span></div><div><b class="r">0</b><span>Deleted</span></div></div>
     </div>
-    <div class="card"><h3>⚙ Configuration</h3>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.400" stroke-width="3.400" stroke-dasharray="3.300 3.300" stroke-dashoffset="1.650"/><circle cx="12" cy="12" r="6.200" stroke-width="2.200"/><circle cx="12" cy="12" r="2.300" stroke-width="2"/></svg>Configuration</h3>
       <div class="row"><span>Vault</span><b>Work Vault</b></div>
       <div class="row"><span>Auto-sync</span><b>Every 5 min</b></div>
       <div class="row"><span>Default list</span><b>Reminders</b></div>
