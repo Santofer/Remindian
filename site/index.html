@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remindian — Obsidian tasks in Apple Reminders</title>
+<meta name="description" content="Remindian is a free, open-source macOS menu bar app that syncs your Obsidian tasks with Apple Reminders, Things 3, Todoist or TickTick — in both directions.">
+<meta property="og:title" content="Remindian — Obsidian tasks in Apple Reminders">
+<meta property="og:description" content="Write tasks in your notes. Tick them off anywhere. Free and open source for macOS.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root {
+  --plate: #f6f5fb; --surface: #ffffff; --ink: #17152b; --muted: #645f80; --line: #e4e1f0;
+  --violet: #6155f5; --violet-deep: #3f30d4; --violet-soft: #a79dff; --wash: #ecebfd;
+  --ok: #1f9d6b; --editor: #1d1b2e; --editor-ink: #dcd9f5; --editor-dim: #8a85b3;
+  --radius: 22px; --shadow: 0 1px 2px rgba(34,24,110,.06), 0 18px 40px -18px rgba(34,24,110,.28);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plate: #100f1a; --surface: #191726; --ink: #f1effc; --muted: #a49fc4; --line: #2b2840;
+    --wash: #221f3d; --editor: #0c0b14; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--plate); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3 { letter-spacing: -.022em; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 700; }
+h2 { font-size: clamp(34px, 5.200vw, 60px); font-weight: 700; letter-spacing: -.03em; }
+h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+p { margin: 0; }
+.lead { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 34em; text-wrap: pretty; }
+.eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+section { padding: clamp(72px, 10vw, 128px) 0; scroll-margin-top: 58px; }
+section[style*="padding-top:0"] { scroll-margin-top: 90px; }
+
+/* ——— nav ——— */
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px);
+      background: rgba(10,9,20,.86); border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+nav .wrap { display: flex; align-items: center; gap: 22px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+.brand img { width: 30px; height: 30px; }
+nav .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; }
+nav .links a { text-decoration: none; color: #b9b4dc; }
+nav .links a:hover { color: #fff; }
+nav .links a.btn { height: 36px; padding: 0 15px; border-radius: 10px; font-size: 14px; color: #fff; }
+@media (max-width: 760px) { nav .links a:not(.keep) { display: none; } }
+
+/* ——— buttons ——— */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 14px; border: 1px solid transparent;
+       font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: linear-gradient(180deg, #7a6ffb, var(--violet) 55%, #5142e6); color: #fff;
+               box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px -10px rgba(81,66,230,.8); }
+.btn.primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 14px 26px -10px rgba(81,66,230,.9); }
+.btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { background: var(--wash); }
+.btn.soon { background: transparent; border: 1px dashed var(--line); color: var(--muted); cursor: default; }
+.btn.soon small { font-weight: 500; opacity: .8; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--violet) 55%, transparent); outline-offset: 3px; border-radius: 8px; }
+
+/* ——— hero ——— */
+.hero { margin-top: -59px; padding-top: calc(59px + clamp(56px, 8vw, 104px)); padding-bottom: clamp(56px, 8vw, 104px); text-align: center; color: #fff; position: relative; isolation: isolate;
+        background: radial-gradient(1100px 700px at 88% -6%, #4a3bd0 0%, rgba(74,59,208,.34) 36%, transparent 64%), radial-gradient(900px 600px at 4% 104%, #1f1960 0%, transparent 62%), #0a0914; }
+.hero .lead { color: #b9b4dc; }
+.hero .meta { color: #8f8ab4; }
+.hero .btn.ghost, .hero .brew { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #eceaff; }
+.hero .btn.soon { border-color: rgba(255,255,255,.22); color: #b9b4dc; }
+.hero .brew { color: #cfcaf2; } .hero .brew button { background: rgba(255,255,255,.12); color: #fff; }
+.hero .win { border-color: rgba(255,255,255,.12); box-shadow: 0 40px 90px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08); }
+.hero .win:not(.editor) { background: #fbfaff; color: #17152b; }
+.hero .win:not(.editor) header { color: #645f80; border-color: #e4e1f0; } .hero .win:not(.editor) header b { color: #17152b; } .hero .win:not(.editor) header i { background: #dcd9ea; }
+.hero .win:not(.editor) .rem { border-color: #e9e6f3; } .hero .win:not(.editor) small { color: #645f80; }
+.hero .caption { color: #b9b4dc; font-size: 16px; }
+.hero .bridge::before { opacity: .8; }
+.hero .icon { width: clamp(112px, 13vw, 156px); height: auto; filter: drop-shadow(0 26px 44px rgba(98,84,255,.55)); animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.hero h1 { margin: 30px auto 20px; max-width: 12ch; font-size: clamp(46px, 8.6vw, 104px); letter-spacing: -.035em; line-height: 1; }
+.hero h1 em { font-style: normal; color: #8f84ff; text-shadow: 0 0 46px rgba(125,112,255,.7); }
+.hero .lead { margin: 0 auto 30px; }
+.hero .cta { justify-content: center; }
+.brew { margin: 18px auto 0; display: inline-flex; align-items: center; gap: 12px; padding: 9px 9px 9px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+        font: 14px/1 var(--mono); color: var(--muted); max-width: 100%; }
+.brew code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brew button { border: 0; border-radius: 8px; padding: 8px 12px; background: var(--wash); color: var(--violet); font: 600 13px/1 var(--sans); cursor: pointer; }
+.meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* ——— demo ——— */
+.demo { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1.2fr auto .9fr; gap: 0; align-items: stretch; text-align: left; }
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.win header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.win header i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.win header b { margin-left: 6px; font-weight: 600; color: var(--ink); }
+.win.editor { background: var(--editor); border-color: #2a2745; }
+.win.editor header { border-color: #2a2745; color: var(--editor-dim); }
+.win.editor header b { color: var(--editor-ink); }
+.win.editor header i { background: #35325a; }
+.note { padding: 18px 20px 22px; font: 13.5px/1.9 var(--mono); color: var(--editor-ink); min-height: 232px; }
+.note .h { color: #b9b0ff; font-weight: 700; }
+.note .ln { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 6px; margin: 0 -8px; padding: 0 8px; transition: background .5s ease, color .5s ease; }
+.note .ln.flash { background: rgba(125,112,255,.22); }
+.note .ln.done { color: var(--editor-dim); }
+.note .tag { color: #8fd6b4; } .note .date { color: #f3c98b; }
+.caret { display: inline-block; width: 8px; height: 1.1em; background: #b9b0ff; vertical-align: -3px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.list { padding: 14px 18px 20px; min-height: 232px; }
+.list h4 { margin: 4px 0 10px; font-size: 22px; letter-spacing: -.02em; color: var(--violet); }
+.rem { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.rem:last-child { border-bottom: 0; }
+.rem.enter { opacity: 0; transform: translateY(-8px); }
+.rem .dot { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 1.6px solid #b9b5d3; display: grid; place-items: center; transition: background .25s ease, border-color .25s ease; }
+.rem .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--violet); transform: scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.rem.checked .dot { border-color: var(--violet); } .rem.checked .dot::after { transform: scale(1); }
+.rem.checked .t { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+.rem:has(input:checked) .dot { border-color: var(--violet); } .rem:has(input:checked) .dot::after { transform: scale(1); }
+.rem:has(input:checked) .t { color: var(--muted); text-decoration: line-through; }
+.rem input { position: absolute; opacity: 0; pointer-events: none; } label.rem { cursor: pointer; }
+.rem:has(input:focus-visible) .dot { outline: 3px solid color-mix(in srgb, var(--violet) 55%, transparent); outline-offset: 2px; }
+.rem small { display: block; color: var(--muted); font-size: 12.5px; }
+.bridge { width: clamp(56px, 9vw, 110px); display: grid; place-items: center; position: relative; }
+.bridge::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, var(--violet-soft) 0 6px, transparent 6px 12px); opacity: .55; }
+.bridge img { width: clamp(44px, 6vw, 62px); position: relative; transition: transform .5s cubic-bezier(.3,1.5,.5,1), filter .5s ease; }
+.bridge.pulse img { transform: scale(1.18) rotate(-6deg); filter: drop-shadow(0 0 18px rgba(125,112,255,.9)); }
+.bridge .packet { position: absolute; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--violet); opacity: 0; }
+.bridge.ltr .packet { animation: ltr .7s ease-in-out; } .bridge.rtl .packet { animation: rtl .7s ease-in-out; }
+@keyframes ltr { 0% { left: 0; opacity: 1; } 100% { left: calc(100% - 10px); opacity: 1; } }
+@keyframes rtl { 0% { left: calc(100% - 10px); opacity: 1; } 100% { left: 0; opacity: 1; } }
+.caption { margin: 18px auto 0; text-align: center; font-size: 15px; color: var(--muted); min-height: 1.6em; transition: opacity .3s ease; }
+@media (max-width: 820px) {
+  .demo { grid-template-columns: 1fr; }
+  .bridge { width: auto; height: 64px; } .bridge::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--violet-soft) 0 6px, transparent 6px 12px); }
+  .bridge .packet { display: none; }
+  .note { font-size: 13px; line-height: 1.6; } .note .ln { white-space: normal; padding: 3px 8px 3px 2.6em; text-indent: -1.9em; }
+}
+
+/* ——— generic blocks ——— */
+.head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
+.card { min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; }
+.card p { color: var(--muted); font-size: 16px; }
+.num { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff;
+       background: linear-gradient(180deg, var(--violet-soft), var(--violet)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+.ico { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--wash); color: var(--violet); }
+.ico svg { width: 21px; height: 21px; }
+
+/* ——— routing ——— */
+.route { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: stretch; }
+@media (max-width: 820px) { .route { grid-template-columns: 1fr; } }
+.rules { display: grid; gap: 10px; }
+.rule { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; text-align: left; width: 100%; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+        color: inherit; font: inherit; cursor: pointer; transition: border-color .25s ease, background .25s ease, transform .25s ease; }
+.rule code, .rule span { min-width: 0; }
+.rule code { font: 13.5px/1.5 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rule span { grid-column: 1; font-size: 13.5px; color: var(--muted); }
+.rule em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; font-weight: 650; padding: 6px 11px; border-radius: 999px; background: var(--wash); color: var(--violet); white-space: nowrap; }
+.rule[aria-pressed="true"] { border-color: var(--violet); background: color-mix(in srgb, var(--violet) 7%, var(--surface)); transform: translateX(4px); }
+.lists { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 10px; align-content: start; }
+.lists h3 { margin-bottom: 4px; }
+.lst { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid transparent; transition: background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.3,1.4,.5,1); }
+.lst b { font-weight: 600; } .lst small { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lst i { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+.lst.hit { background: var(--wash); border-color: color-mix(in srgb, var(--violet) 40%, transparent); transform: scale(1.02); }
+
+/* ——— pills ——— */
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { padding: 10px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; font-weight: 550; }
+.pill.muted { color: var(--muted); font-weight: 450; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+
+/* ——— menu bar ——— */
+.mb { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+@media (max-width: 820px) { .mb { grid-template-columns: 1fr; } }
+.stage { min-width: 0; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; color: #fff;
+         background: radial-gradient(520px 340px at 90% 0%, #4a3bd0 0%, rgba(74,59,208,.3) 40%, transparent 70%), #0f0d1d; border: 1px solid #2a2745; }
+.stage > * { min-width: 0; } .stage .eyebrow { color: #b9b0ff; margin-top: auto; padding-top: 6px; } .stage h3 { font-size: 24px; letter-spacing: -.02em; } .stage > p { color: #b3aed6; font-size: 16px; }
+.mbar { align-self: flex-end; display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 9px; background: rgba(255,255,255,.14); font-size: 14px; font-weight: 550; }
+.mbar svg { width: 14px; height: 18px; }
+.pop { background: #fbfaff; color: #17152b; border-radius: 16px; padding: 8px 16px 12px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.8); margin-top: -8px; }
+.pop .rem { border-color: #e9e6f3; position: relative; } .pop small { color: #645f80; margin-left: auto; white-space: nowrap; display: inline; }
+.pop .rem > span:nth-child(3) { flex: 1; }
+.pop label.rem:last-of-type { border-bottom: 0; }
+.pop h4 { margin: 12px 0 2px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: #645f80; } .pop h4.late { color: #d6453d; }
+.pop footer { all: unset; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 12px; border-top: 1px solid #e9e6f3; font-size: 13px; color: #645f80; }
+.pop footer b { padding: 7px 12px; border-radius: 9px; background: var(--violet); color: #fff; font-weight: 600; }
+.qa-in { background: #fbfaff; color: #17152b; border-radius: 13px; padding: 14px 16px; font: 16px/1.4 var(--sans); min-height: 51px; box-shadow: 0 0 0 4px rgba(125,112,255,.28); }
+.qa-in .caret { background: var(--violet); width: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 13px; border-radius: 999px; font-size: 14px; font-weight: 550; border: 1px solid rgba(255,255,255,.14); color: #8f8ab4; transition: all .35s cubic-bezier(.3,1.4,.5,1); }
+.chip.on { background: #fff; border-color: #fff; color: #3f30d4; transform: translateY(-2px); }
+.qa-out { font: 13.5px/1.7 var(--mono); background: rgba(0,0,0,.34); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; color: #dcd9f5; overflow-x: auto; white-space: nowrap; opacity: .25; transition: opacity .5s ease; }
+.qa-out.on { opacity: 1; } .qa-out small { display: block; font: 12px/1.4 var(--sans); color: #8a85b3; margin-bottom: 2px; }
+
+/* ——— install ——— */
+.get .card { gap: 14px; } .get .card .btn { margin: 6px 0 0; justify-self: start; } .get .card .brew { margin: 6px 0 0; display: flex; } .get .brew button { margin-left: auto; }
+.get .brew { font-size: 13px; } .get .brew code { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+p code { white-space: nowrap; }
+
+/* ——— safety ——— */
+.safe { background: var(--editor); color: #f1effc; border-radius: calc(var(--radius) + 10px); padding: clamp(28px, 5vw, 56px); display: grid; gap: clamp(24px, 4vw, 40px); }
+.safe .lead { color: #b3aed6; }
+.safe .grid3 { gap: 14px; }
+.safe .card { background: rgba(255,255,255,.045); border-color: rgba(255,255,255,.09); }
+.safe .card p { color: #b3aed6; }
+.safe .ico { background: rgba(125,112,255,.2); color: #c3bcff; }
+.diff { font: 13.5px/1.8 var(--mono); background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px 18px; overflow-x: auto; white-space: nowrap; }
+.diff .m { color: #f09a9a; } .diff .p { color: #8fd6b4; } .diff mark { background: rgba(143,214,180,.22); color: inherit; border-radius: 4px; padding: 1px 3px; }
+
+/* ——— support ——— */
+.support { text-align: center; }
+.support .box { background: linear-gradient(180deg, color-mix(in srgb, var(--violet) 12%, var(--surface)), var(--surface)); border: 1px solid var(--line); border-radius: calc(var(--radius) + 10px); padding: clamp(32px, 6vw, 64px) 20px; display: grid; gap: 18px; justify-items: center; }
+.support .lead { margin-inline: auto; }
+
+/* ——— faq ——— */
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--violet); font-weight: 400; font-size: 24px; line-height: 1; transition: transform .2s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin-top: 10px; color: var(--muted); max-width: 62ch; }
+
+footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 14.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+footer .sp { margin-left: auto; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Remindian</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#routing">Routing</a>
+      <a href="#safety">Safety</a>
+      <a href="#menubar">Menu bar</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Santofer/Remindian">GitHub</a>
+      <a class="keep btn primary" href="#get">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.png" alt="Remindian app icon: a violet glass crystal with a check mark">
+    <h1>Stop switching. Start <em>syncing.</em></h1>
+    <p class="lead">Remindian keeps the tasks in your Obsidian notes and your Apple Reminders in step, in both directions. Write a task in a note, tick it off on your iPhone, and the note updates itself.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Santofer/Remindian/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download for Mac
+      </a>
+      <span class="btn soon" aria-disabled="true" title="Not on the Mac App Store yet">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.700 3-.700s1.800.700 3 .700c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600 0 0-2.500-1-2.500-3.800zM14.100 5.700c.600-.800 1.100-1.900 1-3-.900 0-2.100.600-2.700 1.400-.600.700-1.100 1.800-1 2.900 1 .100 2.100-.500 2.700-1.300z"/></svg>
+        Mac App Store <small>· coming soon</small>
+      </span>
+    </div>
+    <div class="brew">
+      <code>brew install --cask santofer/tap/remindian</code>
+      <button type="button" data-copy>Copy</button>
+    </div>
+    <p class="meta">Free and open source · macOS 13 or later · Apple silicon and Intel</p>
+
+    <div class="demo" id="demo" aria-label="Animated demonstration: a task typed in an Obsidian note appears in Apple Reminders, and a reminder ticked off is marked done in the note.">
+      <div class="win editor">
+        <header><i></i><i></i><i></i><b>Obsidian</b> · Week 50.md</header>
+        <div class="note" id="note"></div>
+      </div>
+      <div class="bridge" id="bridge"><span class="packet"></span><img src="assets/icon.png" alt=""></div>
+      <div class="win">
+        <header><i></i><i></i><i></i><b>Reminders</b></header>
+        <div class="list"><h4>Work</h4><div id="rems"></div></div>
+      </div>
+    </div>
+    <p class="caption" id="caption">&nbsp;</p>
+  </div>
+</section>
+
+<section id="how" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Your vault stays the source of truth.</h2>
+      <p class="lead">Remindian lives in the menu bar. It reads the tasks already written in your notes and mirrors them where you actually get reminded.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><span class="num">1</span><h3>Write tasks the way you already do</h3><p>Obsidian Tasks syntax, TaskNotes, or your own Markdown conventions. Due dates, priorities, tags and repeats are understood.</p></div>
+      <div class="card reveal"><span class="num">2</span><h3>They show up as real reminders</h3><p>With due dates, alerts, the right list, and a link that opens the note the task came from.</p></div>
+      <div class="card reveal"><span class="num">3</span><h3>Changes travel back</h3><p>Tick one off on your phone, move a date, add a reminder from Siri — the matching line in your note is updated, and nothing else on it is touched.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="routing">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Routing</span>
+      <h2>Every task lands in the right list.</h2>
+      <p class="lead">Send tasks to lists by tag, by heading, by file, by folder, or by a tag on the whole note. Pick a rule to see where the task goes.</p>
+    </div>
+    <div class="route reveal">
+      <div class="rules" id="rules">
+        <button class="rule" type="button" data-list="work" aria-pressed="true"><code>- [ ] Review the Northwind contract #work</code><span>A tag on the task</span><em>tag → Work</em></button>
+        <button class="rule" type="button" data-list="home" aria-pressed="false"><code>## Home &nbsp;›&nbsp; - [ ] Call the plumber</code><span>The heading the task sits under</span><em>heading → Home</em></button>
+        <button class="rule" type="button" data-list="clients" aria-pressed="false"><code>Clients/Acme.md &nbsp;›&nbsp; - [ ] Send the proposal</code><span>The folder the note lives in</span><em>folder → Clients</em></button>
+        <button class="rule" type="button" data-list="inbox" aria-pressed="false"><code>- [ ] Renew passport</code><span>Nothing matches</span><em>default → Reminders</em></button>
+      </div>
+      <div class="lists">
+        <h3>Your Reminders lists</h3>
+        <div class="lst hit" data-list="work"><i style="background:#6155f5"></i><b>Work</b><small>12</small></div>
+        <div class="lst" data-list="home"><i style="background:#f2a23a"></i><b>Home</b><small>5</small></div>
+        <div class="lst" data-list="clients"><i style="background:#2bb38a"></i><b>Clients</b><small>8</small></div>
+        <div class="lst" data-list="inbox"><i style="background:#e8615a"></i><b>Reminders</b><small>3</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap">
+    <div class="two">
+      <div class="card reveal">
+        <span class="eyebrow">Read from</span>
+        <h3>Three ways to write tasks</h3>
+        <div class="pills"><span class="pill">Obsidian Tasks</span><span class="pill">TaskNotes</span><span class="pill">Generic Markdown</span></div>
+        <p>Not an Obsidian user? Generic Markdown works on any folder of <code>.md</code> files, with markers you define.</p>
+      </div>
+      <div class="card reveal">
+        <span class="eyebrow">Sync to</span>
+        <h3>Where you get reminded</h3>
+        <div class="pills"><span class="pill">Apple Reminders</span><span class="pill">Things 3</span><span class="pill">Todoist</span><span class="pill">TickTick</span></div>
+        <p>Apple Reminders brings your tasks to iPhone, Apple Watch, Siri and CarPlay without another app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" style="padding-top:0">
+  <div class="wrap">
+    <div class="safe reveal">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" style="color:#b9b0ff">Safety</span>
+        <h2>Built to be trusted with a real vault.</h2>
+        <p class="lead">Your notes matter more than any sync. Remindian edits one line at a time, and only the part that changed.</p>
+      </div>
+      <div class="diff" aria-label="Example of a surgical edit: only the checkbox and a completion date change.">
+        <div class="m">- [ ] Book dentist 🔁 every 6 months ⏫ 📅 2026-12-09 #health</div>
+        <div class="p">- [<mark>x</mark>] Book dentist 🔁 every 6 months ⏫ 📅 2026-12-09 #health<mark> ✅ 2026-12-06</mark></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.600"/></svg></span><h3>Preview before anything changes</h3><p>A dry run lists every reminder that would be created, updated or removed, without touching a thing.</p></div>
+        <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4.500V9h4.500"/></svg></span><h3>Backups and undo</h3><p>Every note is backed up before it is edited, and the last sync can be undone from the menu bar.</p></div>
+        <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.500 3v5.500c0 4.500-3.200 7.800-7.500 9.500-4.300-1.700-7.500-5-7.500-9.500V6L12 3z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg></span><h3>It refuses to mass-delete</h3><p>If a sync would remove more than 25 reminders at once, it stops and asks. A health check explains what it sees.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menubar" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Menu bar</span>
+      <h2>One click from whatever you're doing.</h2>
+      <p class="lead">Remindian has no window to manage. What is due sits in the menu bar, and a new task is a sentence away.</p>
+    </div>
+    <div class="mb">
+      <div class="stage reveal">
+        <span class="mbar"><svg viewBox="224 140 582 750" aria-hidden="true"><path fill="#fff" d="M476 140 L772 338 L806 648 L566 890 L262 764 L224 410 Z"/><path d="M372 548 L470 646 L662 454" fill="none" stroke="#1a1733" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>3 due today</span>
+        <div class="pop">
+          <h4 class="late">Overdue</h4>
+          <label class="rem"><input type="checkbox"><span class="dot"></span><span class="t">Renew car insurance</span><small>Yesterday</small></label>
+          <h4>Today</h4>
+          <label class="rem"><input type="checkbox"><span class="dot"></span><span class="t">Prepare the board deck</span><small>10:00</small></label>
+          <label class="rem"><input type="checkbox"><span class="dot"></span><span class="t">Call the accountant</span><small>14:30</small></label>
+          <label class="rem"><input type="checkbox" checked><span class="dot"></span><span class="t">Water the plants</span><small>Done</small></label>
+          <footer><span>Synced 2 min ago</span><b>Sync Now</b></footer>
+        </div>
+        <span class="eyebrow">Today at a glance</span>
+        <h3>Due and overdue, tickable in place.</h3>
+        <p>Go on, tick one. A pinned window can also keep your open tasks floating above your work.</p>
+      </div>
+      <div class="stage reveal" id="qa" aria-label="Animated demonstration: a sentence typed in quick add is parsed into a due date, a repeat rule, a priority and a tag.">
+        <div class="qa-in"><span id="qa-text"></span><span class="caret"></span></div>
+        <div class="chips">
+          <span class="chip" data-at="friday">📅 Friday</span><span class="chip" data-at="every month">🔁 Every month</span><span class="chip" data-at="!!">🔼 Medium priority</span><span class="chip" data-at="#home"># home</span>
+        </div>
+        <div class="qa-out" id="qa-out"><small>Written to your inbox note</small>- [ ] Pay rent 🔁 every month 🔼 📅 2026-12-11 #home</div>
+        <span class="eyebrow">Quick add</span>
+        <h3>Type it like you'd say it.</h3>
+        <p>Dates, repeats, priorities and tags are picked out of plain English or French, from the menu bar, a global shortcut, Shortcuts or Spotlight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Details</span>
+      <h2>Small things that add up.</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><h3>Times and alerts</h3><p>A due time in your note becomes an alert in Apple Reminders, so your phone actually buzzes.</p></div>
+      <div class="card reveal"><h3>A link back to the note</h3><p>Each reminder can carry a link that opens the exact note the task came from.</p></div>
+      <div class="card reveal"><h3>Recurring tasks, handled</h3><p>Repeat rules are carried across, and finished occurrences stay history instead of piling up.</p></div>
+      <div class="card reveal"><h3>Several vaults, several setups</h3><p>Profiles let a work vault and a personal vault sync on their own schedule, to their own lists.</p></div>
+      <div class="card reveal"><h3>Runs by itself</h3><p>On a timer, when a note changes, at login, or from a global shortcut. It updates itself too.</p></div>
+      <div class="card reveal"><h3>In your language</h3><p>English, French and Simplified Chinese, following your Mac's language.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Install</span>
+      <h2>Get Remindian.</h2>
+      <p class="lead">Free, for macOS 13 or later, on Apple silicon and Intel. A setup assistant walks you through your vault and your lists in a minute.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><h3>Direct download</h3><p>The latest disk image from GitHub. It keeps itself up to date afterwards.</p>
+        <a class="btn primary" href="https://github.com/Santofer/Remindian/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Mac</a></div>
+      <div class="card reveal"><h3>Homebrew</h3><p>One line in Terminal, and <code>brew upgrade</code> handles the rest.</p>
+        <div class="brew"><code>brew install --cask santofer/tap/remindian</code><button type="button" data-copy>Copy</button></div></div>
+      <div class="card reveal"><h3>Mac App Store</h3><p>A signed App Store edition is in the works. Until then, the download above is the same app.</p>
+        <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.700c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.700-1.300z"/></svg>Coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="box reveal">
+      <span class="eyebrow">Free, and staying free</span>
+      <h2>Made by one person, in the open.</h2>
+      <p class="lead">Remindian is MIT-licensed. No account, no subscription, no telemetry: your notes never leave your Mac except to reach the task app you chose. If it saves you time, a coffee keeps it going.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="https://buymeacoffee.com/santofer" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8 3.500v1.500M11.500 3.500v1.500"/></svg>
+          Buy me a coffee
+        </a>
+        <a class="btn ghost" href="https://github.com/sponsors/Santofer" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 2.500C19 15.700 12 20 12 20z"/></svg>
+          Sponsor on GitHub
+        </a>
+        <a class="btn ghost" href="https://github.com/Santofer/Remindian" rel="noopener">Star the project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <div class="head reveal"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+    <details><summary>Does Remindian rewrite my notes?</summary><p>No. It changes single task lines, and only the part that changed — the checkbox, a date, a priority. Emoji metadata, links, tags and everything around the line stay exactly as you wrote them, and every file is backed up first.</p></details>
+    <details><summary>Does it need Obsidian to be open?</summary><p>No. It reads the Markdown files in your vault directly. Only the TaskNotes HTTP mode needs Obsidian running.</p></details>
+    <details><summary>Will it work with my iPhone?</summary><p>Yes, through Apple Reminders and iCloud: the Mac syncs your vault with Reminders, and iCloud carries reminders to your other devices and back.</p></details>
+    <details><summary>Why does macOS warn me when I first open it?</summary><p>The current build is not notarised by Apple yet, so the first launch needs a right-click → Open. A notarised build and a Mac App Store version are on the way.</p></details>
+    <details><summary>Where is my data sent?</summary><p>Nowhere but the task app you chose. There is no Remindian server, no account and no analytics. With Apple Reminders or Things 3, nothing leaves your Mac on Remindian's account.</p></details>
+    <details><summary>Something went wrong — where do I ask?</summary><p>Open an issue on <a href="https://github.com/Santofer/Remindian/issues">GitHub</a>. Reports with steps to reproduce usually get fixed within a release or two.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" style="width:24px;height:24px">Remindian</a>
+    <a href="https://github.com/Santofer/Remindian">GitHub</a>
+    <a href="https://github.com/Santofer/Remindian/releases">Releases</a>
+    <a href="https://github.com/Santofer/Remindian/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/Santofer/Remindian/issues">Issues</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/support/">Support</a>
+    <span class="sp">MIT licence · Not affiliated with Obsidian or Apple.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // copy a command
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // routing: click or auto-cycle
+  const rules = [...document.querySelectorAll('.rule')], lists = [...document.querySelectorAll('.lst')];
+  let auto = !reduce, ri = 0;
+  const pick = (i) => { ri = i; rules.forEach((r, k) => r.setAttribute('aria-pressed', k === i)); lists.forEach(l => l.classList.toggle('hit', l.dataset.list === rules[i].dataset.list)); };
+  rules.forEach((r, i) => r.addEventListener('click', () => { auto = false; pick(i); }));
+  setInterval(() => { if (auto) pick((ri + 1) % rules.length); }, 2600);
+
+  // ——— hero demo ———
+  const note = $('note'), rems = $('rems'), bridge = $('bridge'), caption = $('caption');
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const paint = (s) => esc(s).replace(/(#[\w-]+)/g, '<span class="tag">$1</span>').replace(/((?:📅|✅) \d{4}-\d\d-\d\d)/g, '<span class="date">$1</span>');
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const say = (t) => { caption.textContent = t; };
+  const NEW = '- [ ] Send Q4 invoice to Northwind 📅 2026-12-15 #work';
+
+  function reset() {
+    note.innerHTML = '<span class="ln h"># This week</span>' +
+      ['- [ ] Prepare the board deck 📅 2026-12-10 #work', '- [ ] Call the accountant 📅 2026-12-09 #work', '- [x] Renew domain names ✅ 2026-12-04 #work']
+        .map((l, i) => `<span class="ln${l.includes('[x]') ? ' done' : ''}" data-i="${i}">${paint(l)}</span>`).join('') + '<span class="ln" id="typing"></span>';
+    rems.innerHTML = [['Prepare the board deck', 'Thursday'], ['Call the accountant', 'Wednesday']]
+      .map(([t, d], i) => `<div class="rem" data-i="${i}"><span class="dot"></span><span><span class="t">${t}</span><small>${d}</small></span></div>`).join('');
+  }
+  async function pulse(dir) {
+    bridge.classList.remove('ltr', 'rtl'); void bridge.offsetWidth;
+    bridge.classList.add('pulse', dir); await wait(700); bridge.classList.remove('pulse');
+  }
+  async function run() {
+    for (;;) {
+      reset(); say('Write a task in your note…'); await wait(1200);
+      const line = $('typing');
+      for (let i = 1; i <= [...NEW].length; i++) { line.innerHTML = paint([...NEW].slice(0, i).join('')) + '<span class="caret"></span>'; await wait(34); }
+      line.innerHTML = paint(NEW); await wait(500);
+      say('…it becomes a reminder, with its due date.'); await pulse('ltr');
+      const r = document.createElement('div'); r.className = 'rem enter';
+      r.innerHTML = '<span class="dot"></span><span><span class="t">Send Q4 invoice to Northwind</span><small>Dec 15</small></span>';
+      rems.prepend(r); await wait(40); r.classList.remove('enter'); await wait(2200);
+      say('Tick it off in Reminders, on any device…');
+      const dentist = rems.querySelector('[data-i="1"]'); await wait(600); dentist.classList.add('checked'); await wait(900);
+      say('…and the line in your note is marked done.'); await pulse('rtl');
+      const ln = note.querySelector('[data-i="1"]'); ln.classList.add('flash');
+      ln.innerHTML = paint('- [x] Call the accountant 📅 2026-12-09 #work ✅ 2026-12-06'); await wait(900);
+      ln.classList.remove('flash'); ln.classList.add('done'); await wait(3200);
+    }
+  }
+  // ——— quick add ———
+  const QA = 'Pay rent friday every month !! #home', qaText = $('qa-text'), qaOut = $('qa-out'), chips = [...document.querySelectorAll('.chip')];
+  const qaShow = (n) => { const t = QA.slice(0, n); qaText.textContent = t; chips.forEach(c => c.classList.toggle('on', t.includes(c.dataset.at))); };
+  async function quickAdd() {
+    for (;;) {
+      qaOut.classList.remove('on'); qaShow(0); await wait(900);
+      for (let i = 1; i <= QA.length; i++) { qaShow(i); await wait(70); }
+      await wait(500); qaOut.classList.add('on'); await wait(4200);
+    }
+  }
+  if (reduce) { qaShow(QA.length); qaOut.classList.add('on'); } else { quickAdd(); }
+
+  if (reduce) {
+    reset(); $('typing').innerHTML = paint(NEW);
+    say('A task written in a note becomes a reminder; ticking the reminder marks the note line done.');
+  } else { run(); }
+})();
+</script>
+</body>
+</html>
