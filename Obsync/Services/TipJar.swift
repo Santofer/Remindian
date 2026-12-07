@@ -18,6 +18,8 @@ final class TipJar: ObservableObject {
 
     @Published var products: [Product] = []
     @Published var state: State = .idle
+    /// True once the store has answered (with or without products).
+    @Published var loaded = false
 
     private var updatesTask: Task<Void, Never>?
 
@@ -42,6 +44,7 @@ final class TipJar: ObservableObject {
             products = []  // the UI shows nothing when the store is unreachable
         }
         state = .idle
+        loaded = true
     }
 
     func buy(_ product: Product) async {

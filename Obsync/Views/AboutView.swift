@@ -3,7 +3,6 @@ import SwiftUI
 struct AboutView: View {
     private let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.2.0"
     private let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "3"
-    private let releaseDate = "March 2026"
     private let githubURL = "https://github.com/Santofer/Remindian"
     #if !APPSTORE
     private let buyMeCoffeeURL = "https://buymeacoffee.com/santofer"
@@ -11,6 +10,7 @@ struct AboutView: View {
     @StateObject private var updater = UpdaterService.shared
     #else
     @StateObject private var tipJar = TipJar()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #endif
 
     var body: some View {
@@ -46,14 +46,6 @@ struct AboutView: View {
                     Text("Made by")
                         .foregroundColor(.secondary)
                     Text("Santofer")
-                        .fontWeight(.medium)
-                }
-                .font(.callout)
-
-                HStack(spacing: 4) {
-                    Text("Released")
-                        .foregroundColor(.secondary)
-                    Text(releaseDate)
                         .fontWeight(.medium)
                 }
                 .font(.callout)
@@ -195,7 +187,10 @@ struct AboutView: View {
         }
         .padding(30)
         #if APPSTORE
-        .frame(width: 340, height: tipJar.products.isEmpty ? 440 : 610)
+        .frame(width: 340, height: tipJar.products.isEmpty ? 450 : 620)
+        .overlay {
+            if tipJar.state == .thanked && !reduceMotion { ConfettiView() }
+        }
         .task { await tipJar.load() }
         #else
         .frame(width: 340, height: 580)
@@ -203,15 +198,22 @@ struct AboutView: View {
     }
 
     #if APPSTORE
-    /// Empty (nothing drawn) when the store returned no products.
     @ViewBuilder
     private var tipSection: some View {
-        if !tipJar.products.isEmpty {
+        if tipJar.products.isEmpty {
+            // The menu's "Leave a Tip…" row lands here, so say why there is nothing to tap.
+            if tipJar.loaded {
+                Text("Tips are unavailable right now.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+        } else {
             VStack(spacing: 8) {
                 Text("Remindian is free. If it saves you time, you can leave a tip.")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(width: 260)
 
                 ForEach(tipJar.products, id: \.id) { product in
@@ -232,9 +234,9 @@ struct AboutView: View {
                 case .purchasing:
                     ProgressView().controlSize(.small)
                 case .thanked:
-                    Text("Thank you!")
-                        .font(.caption)
-                        .fontWeight(.medium)
+                    Label("Thank you!", systemImage: "heart.fill")
+                        .font(.headline)
+                        .foregroundColor(.pink)
                 case .failed(let message):
                     Text(verbatim: message)
                         .font(.caption2)
@@ -249,6 +251,30 @@ struct AboutView: View {
     }
     #endif
 }
+
+#if APPSTORE
+/// One burst of falling paper after a tip. Decorative only.
+private struct ConfettiView: View {
+    @State private var fall = false
+    private let colors: [Color] = [.purple, .blue, .pink, .orange, .green, .yellow]
+
+    var body: some View {
+        GeometryReader { geo in
+            ForEach(0..<70, id: \.self) { i in
+                RoundedRectangle(cornerRadius: 1)
+                    .fill(colors[i % colors.count])
+                    .frame(width: 6, height: 10)
+                    .rotationEffect(.degrees(fall ? Double(i * 47) : 0))
+                    .position(x: CGFloat((i * 53) % 100) / 100 * geo.size.width,
+                              y: fall ? geo.size.height + 20 : -20)
+                    .animation(.easeIn(duration: 1.6 + Double(i % 7) * 0.2).delay(Double(i % 10) * 0.06), value: fall)
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear { fall = true }
+    }
+}
+#endif
 
 #Preview {
     AboutView()
