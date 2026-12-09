@@ -74,7 +74,7 @@ brew update && brew upgrade --cask santofer/tap/remindian
 
 **[Download the latest release](https://github.com/Santofer/Remindian/releases/latest)** — Universal Binary (Apple Silicon + Intel), macOS 13.0+ (Ventura).
 
-> Since the app is not notarized yet, right-click the app and select **Open** on first launch to bypass Gatekeeper. Remindian includes a built-in auto-updater that checks for new versions on launch and every 24 hours, so you only do this once.
+> From v5.37.1, Remindian is signed with a Developer ID and notarized by Apple, so it opens with a normal double-click. It includes a built-in auto-updater that checks for new versions on launch and every 24 hours.
 
 ## Features
 
@@ -132,7 +132,7 @@ brew update && brew upgrade --cask santofer/tap/remindian
 
 1. **Download** the DMG from the [latest release](https://github.com/Santofer/Remindian/releases/latest)
 2. **Drag** Remindian to your Applications folder
-3. **Right-click → Open** on first launch (required for unsigned apps)
+3. Open it. From v5.37.1 the app is signed and notarized, so no Gatekeeper workaround is needed
 4. **Follow** the onboarding wizard to select your vault, grant access, and configure mappings
 5. Tasks start syncing automatically
 

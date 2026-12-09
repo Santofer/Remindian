@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Privacy Policy — Remindian</title>
+<meta name="description" content="Remindian has no account, no analytics and no servers. Read what the app accesses and what leaves your Mac.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.png">
+<style>
+:root {
+  --plate: #f6f5fb; --surface: #ffffff; --ink: #17152b; --muted: #645f80; --line: #e4e1f0;
+  --violet: #6155f5; --violet-deep: #3f30d4; --violet-soft: #a79dff; --wash: #ecebfd;
+  --radius: 22px; --shadow: 0 1px 2px rgba(34,24,110,.06), 0 18px 40px -18px rgba(34,24,110,.28);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --plate: #100f1a; --surface: #191726; --ink: #f1effc; --muted: #a49fc4; --line: #2b2840; --wash: #221f3d; --violet: #8f84ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--plate); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+a { color: var(--violet); text-underline-offset: 3px; }
+.wrap { width: min(760px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3 { letter-spacing: -.022em; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 700; letter-spacing: -.03em; }
+h2 { font-size: clamp(24px, 4vw, 30px); font-weight: 700; margin: 48px 0 14px; }
+h3 { font-size: 19px; font-weight: 650; margin: 26px 0 6px; }
+p { margin: 0 0 14px; } ul, ol { margin: 0 0 14px; padding-left: 1.3em; } li { margin-bottom: 8px; }
+code { font: .9em var(--mono); background: var(--wash); padding: 2px 6px; border-radius: 6px; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--violet) 55%, transparent); outline-offset: 3px; border-radius: 8px; }
+
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px);
+      background: rgba(10,9,20,.86); border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+nav .wrap { width: min(1080px, 100% - 32px); display: flex; align-items: center; gap: 22px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; color: inherit; }
+.brand img { width: 30px; height: 30px; }
+nav .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; }
+nav .links a { text-decoration: none; color: #b9b4dc; } nav .links a:hover { color: #fff; }
+nav .links a.btn { height: 36px; padding: 0 15px; border-radius: 10px; font-size: 14px; color: #fff; }
+@media (max-width: 760px) { nav .links a:not(.keep) { display: none; } }
+.btn { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 14px; font: 600 16px/1 var(--sans); text-decoration: none; }
+.btn.primary { background: linear-gradient(180deg, #7a6ffb, #6155f5 55%, #5142e6); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px -10px rgba(81,66,230,.8); }
+
+.top { margin-top: -59px; padding: calc(59px + clamp(48px, 8vw, 88px)) 0 clamp(40px, 6vw, 64px); color: #fff; background: radial-gradient(1100px 700px at 88% -6%, #4a3bd0 0%, rgba(74,59,208,.34) 36%, transparent 64%), radial-gradient(900px 600px at 4% 104%, #1f1960 0%, transparent 62%), #0a0914; }
+.top .eyebrow { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: #8f84ff; }
+.top p { margin: 18px 0 0; color: #b9b4dc; font-size: clamp(17px, 2.1vw, 20px); max-width: 32em; }
+main { padding: 8px 0 clamp(56px, 9vw, 104px); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 16px; box-shadow: var(--shadow); }
+.card h3 { margin-top: 0; } .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 14px; align-items: start; }
+.steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(180deg, var(--violet-soft), #6155f5); }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 14.5px; }
+footer .wrap { width: min(1080px, 100% - 32px); display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+footer a { text-decoration: none; color: inherit; } footer a:hover { color: var(--ink); }
+footer .sp { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="">Remindian</a>
+    <div class="links">
+      <a href="/#faq">FAQ</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/Santofer/Remindian">GitHub</a>
+      <a class="keep btn primary" href="/#get">Download</a>
+    </div>
+  </div>
+</nav>
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Privacy Policy</span>
+  <h1>Your tasks stay yours.</h1>
+  <p>Remindian has no account, no analytics and no servers of ours. Here is exactly what it touches.</p>
+</div></header>
+<main><div class="wrap">
+<p class="muted">Last updated: December 7, 2026</p>
+
+<h2>What Remindian accesses</h2>
+<ul>
+  <li><b>Your vault folder.</b> You pick it. Remindian reads the Markdown files in it to find tasks, and edits single task lines when you complete or change a task elsewhere. Files are backed up on your Mac before any edit.</li>
+  <li><b>Apple Reminders.</b> After you allow it, Remindian creates, updates and reads reminders through macOS. If your reminders live in iCloud, Apple syncs them under Apple's own privacy policy.</li>
+  <li><b>Things 3 (optional).</b> If you choose Things 3, Remindian talks to it on your Mac through macOS automation. You grant that permission in System Settings.</li>
+</ul>
+
+<h2>What leaves your Mac, and when</h2>
+<p>Nothing is sent to us. Remindian has no server, no account and no tracking.</p>
+<p>Task data leaves your Mac in only one case: you connect a third-party task service as the destination. Then, during a sync, the app sends your task details (such as title, notes, dates, priority, tags and completion status) directly from your Mac to that service. What the service does with them is covered by its own privacy policy.</p>
+<table>
+  <tr><th>Service</th><th>Host</th></tr>
+  <tr><td>Todoist</td><td><code>api.todoist.com</code></td></tr>
+  <tr><td>TickTick</td><td><code>api.ticktick.com</code>, <code>ticktick.com</code> (sign-in)</td></tr>
+  <tr><td>Asana</td><td><code>app.asana.com</code></td></tr>
+  <tr><td>Linear</td><td><code>api.linear.app</code></td></tr>
+</table>
+<p style="margin-top:14px">These connections are off unless you pick the service and enter your credentials. The TickTick sign-in uses a temporary listener on your own Mac (<code>127.0.0.1</code>) to receive the reply from TickTick. It is not reachable from the internet.</p>
+<p>The direct-download version of Remindian also checks <code>api.github.com</code> for a newer release, shortly after launch and then once a day. That request asks for the latest release of Remindian. It contains nothing from your vault or tasks. GitHub sees a normal web request, such as your IP address.</p>
+<p>If you use the TaskNotes HTTP mode, Remindian talks to the address you set (by default <code>localhost</code>, on your own Mac).</p>
+
+<h2>What stays on your Mac</h2>
+<ul>
+  <li>Settings, and any API token or sign-in token you enter, in Remindian's settings file. It is readable only by your user account.</li>
+  <li>Sync state (which task matches which reminder), a sync history and logs.</li>
+  <li>Backups of vault files taken before edits, used by "Undo last sync". Old backups are removed automatically.</li>
+  <li>An audit log of file changes the app makes.</li>
+</ul>
+<p>All of this lives in Remindian's Application Support folder, or optionally inside your vault if you choose that. Nothing in it is uploaded. Deleting the app's folder removes it.</p>
+
+<h2>This website</h2>
+<p>We do not run analytics, cookies or trackers on remindian.app, and we do not collect anything through it. The site is hosted on Cloudflare Pages, which processes standard web request logs (such as IP address and browser type) to deliver and protect the site. That is under Cloudflare's privacy policy.</p>
+
+<h2>Children</h2>
+<p>Remindian is a productivity tool and is not directed at children. We do not collect any personal information from anyone, including children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will update this page and the date at the top. Remindian is open source, so you can check the code at <a href="https://github.com/Santofer/Remindian">github.com/Santofer/Remindian</a>.</p>
+
+<h2>Contact</h2>
+<p>Questions: <a href="mailto:support@remindian.app">support@remindian.app</a> or <a href="https://github.com/Santofer/Remindian/issues">GitHub issues</a>.</p>
+<p>Security reports: please use the <a href="https://github.com/Santofer/Remindian/security/advisories/new">private reporting form</a>.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" style="width:24px;height:24px">Remindian</a>
+    <a href="https://github.com/Santofer/Remindian">GitHub</a>
+    <a href="https://github.com/Santofer/Remindian/releases">Releases</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/support/">Support</a>
+    <span class="sp">MIT licence · Not affiliated with Obsidian or Apple.</span>
+  </div>
+</footer>
+</body>
+</html>

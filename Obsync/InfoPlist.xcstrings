@@ -1,38 +1,102 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "NSAppleEventsUsageDescription": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remindian a besoin d’envoyer des commandes à Things 3 pour synchroniser vos tâches."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remindian 需要向 Things 3 发送指令，以便同步你的任务。"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remindian"
           }
         }
       }
     },
-    "NSRemindersUsageDescription": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remindian a besoin d’accéder à Rappels pour synchroniser vos tâches depuis Obsidian ou TaskNotes."
+    "NSAppleEventsUsageDescription" : {
+      "comment" : "Privacy - AppleEvents Sending Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remindian needs access to send commands to Things 3 to sync your tasks."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remindian 需要访问“提醒事项”，以便同步 Obsidian 或 TaskNotes 中的任务。"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian a besoin d’envoyer des commandes à Things 3 pour synchroniser vos tâches."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian 需要向 Things 3 发送指令，以便同步你的任务。"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Copyright © 2026 Amine Benboubker"
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription" : {
+      "comment" : "Privacy - Reminders Full Access Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remindian needs access to Reminders to sync your tasks from Obsidian or TaskNotes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian a besoin d’accéder à Rappels pour synchroniser vos tâches depuis Obsidian ou TaskNotes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian 需要访问“提醒事项”，以便同步 Obsidian 或 TaskNotes 中的任务。"
+          }
+        }
+      }
+    },
+    "NSRemindersUsageDescription" : {
+      "comment" : "Privacy - Reminders Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remindian needs access to Reminders to sync your tasks from Obsidian or TaskNotes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian a besoin d’accéder à Rappels pour synchroniser vos tâches depuis Obsidian ou TaskNotes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remindian 需要访问“提醒事项”，以便同步 Obsidian 或 TaskNotes 中的任务。"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -148,8 +148,10 @@ struct GeneralSettingsView: View {
                             .tag(SyncConfiguration.TaskDestinationType.asana)
                         Label("Linear", image: "linear")
                             .tag(SyncConfiguration.TaskDestinationType.linear)
+                        #if !APPSTORE
                         Label("Calendar Feed", systemImage: "calendar")
                             .tag(SyncConfiguration.TaskDestinationType.calendarFeed)
+                        #endif
                     }
                     .onChange(of: syncManager.config.taskDestinationType) { _ in
                         syncManager.updateSourceAndDestination()
@@ -188,21 +190,7 @@ struct GeneralSettingsView: View {
                     }
 
                     if syncManager.config.taskDestinationType == .tickTick {
-                        if !TickTickDestination.isOAuthConfigured {
-                            // OAuth credentials not yet registered
-                            HStack {
-                                Image(systemName: "exclamationmark.triangle.fill")
-                                    .foregroundColor(.orange)
-                                Text("TickTick integration coming soon")
-                                    .foregroundColor(.secondary)
-                            }
-                            .padding(.leading, 20)
-
-                            Text("TickTick OAuth registration is pending. This destination will be available in a future update.")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                                .padding(.leading, 20)
-                        } else if syncManager.config.tickTickAccessToken.isEmpty {
+                        if syncManager.config.tickTickAccessToken.isEmpty {
                             Button("Connect TickTick") {
                                 syncManager.connectTickTick()
                             }
@@ -927,6 +915,18 @@ struct ListMappingsView: View {
 struct TaskNotesSettingsView: View {
     @EnvironmentObject var syncManager: SyncManager
 
+    /// App Store builds have no CLI mode: a stored "cli" is shown (and run) as file mode, without rewriting the saved config.
+    private var integrationModeBinding: Binding<String> {
+        #if APPSTORE
+        Binding(
+            get: { syncManager.config.taskNotesIntegrationMode == "cli" ? "file" : syncManager.config.taskNotesIntegrationMode },
+            set: { syncManager.config.taskNotesIntegrationMode = $0 }
+        )
+        #else
+        $syncManager.config.taskNotesIntegrationMode
+        #endif
+    }
+
     var body: some View {
         ScrollView {
             Form {
@@ -934,8 +934,10 @@ struct TaskNotesSettingsView: View {
                     HStack {
                         Text("Integration:")
                             .foregroundColor(.secondary)
-                        Picker("", selection: $syncManager.config.taskNotesIntegrationMode) {
+                        Picker("", selection: integrationModeBinding) {
+                            #if !APPSTORE
                             Text("CLI (mtn)").tag("cli")
+                            #endif
                             Text("Direct Files").tag("file")
                             Text("HTTP API").tag("http")
                         }
@@ -946,6 +948,7 @@ struct TaskNotesSettingsView: View {
                         syncManager.updateSourceAndDestination()
                     }
 
+                    #if !APPSTORE
                     if syncManager.config.taskNotesIntegrationMode == "cli" {
                         Text("Uses mdbase-tasknotes CLI. Works without Obsidian. Install: npm install -g mdbase-tasknotes")
                             .font(.caption)
@@ -976,7 +979,10 @@ struct TaskNotesSettingsView: View {
                             .font(.caption)
                             .foregroundColor(.secondary)
                         }
-                    } else if syncManager.config.taskNotesIntegrationMode == "http" {
+                    }
+                    #endif
+
+                    if syncManager.config.taskNotesIntegrationMode == "http" {
                         Text("Uses the TaskNotes plugin HTTP API. Requires Obsidian to be open.")
                             .font(.caption)
                             .foregroundColor(.secondary)

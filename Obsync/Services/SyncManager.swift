@@ -237,7 +237,12 @@ class SyncManager: ObservableObject {
         case .taskNotes:
             let source = TaskNotesSource()
             if let config = config {
+                #if APPSTORE
+                // A stored "cli" (the old default) behaves as file mode; the saved config is left untouched.
+                source.integrationMode = TaskNotesSource.IntegrationMode(rawValue: config.taskNotesIntegrationMode).flatMap { $0 == .cli ? .fileBased : $0 } ?? .fileBased
+                #else
                 source.integrationMode = TaskNotesSource.IntegrationMode(rawValue: config.taskNotesIntegrationMode) ?? .cli
+                #endif
                 source.mtnPath = config.taskNotesMtnPath
                 if !config.taskNotesApiUrl.isEmpty {
                     source.apiBaseUrl = config.taskNotesApiUrl
@@ -1402,6 +1407,7 @@ class SyncManager: ObservableObject {
 
     // MARK: - mtn Binary Selection (Sandbox)
 
+    #if !APPSTORE
     func selectMtnBinary() {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
@@ -1425,6 +1431,7 @@ class SyncManager: ObservableObject {
             debugLog("[SyncManager] Selected mtn binary: \(url.path)")
         }
     }
+    #endif
 
     // MARK: - Launch at Login
 

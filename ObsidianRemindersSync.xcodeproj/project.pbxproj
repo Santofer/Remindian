@@ -26,6 +26,7 @@
 		017 /* SyncHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119; };
 		018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 120; };
 		ICNB /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = ICNR; };
+		PRVB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = PRVR; };
 		LOCB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LOCR; };
 		IPLB /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = IPLR; };
 		019 /* FileWatcherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121; };
@@ -38,6 +39,8 @@
 		026 /* RemindersDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128; };
 		027 /* Things3Destination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 129; };
 		028 /* UpdaterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130; };
+		TJB /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = TJR; };
+		TJTB /* TipJarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TJTR; };
 		029 /* TodoistDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131; };
 		030 /* TickTickDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 132; };
 		031 /* OAuthCallbackHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133; };
@@ -142,6 +145,7 @@
 		119 /* SyncHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncHistoryView.swift; sourceTree = "<group>"; };
 		120 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ICNR /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		PRVR /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		LOCR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		IPLR /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		121 /* FileWatcherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcherService.swift; sourceTree = "<group>"; };
@@ -153,6 +157,9 @@
 		127 /* TaskNotesSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskNotesSource.swift; sourceTree = "<group>"; };
 		128 /* RemindersDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersDestination.swift; sourceTree = "<group>"; };
 		129 /* Things3Destination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Things3Destination.swift; sourceTree = "<group>"; };
+		TJR /* TipJar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJar.swift; sourceTree = "<group>"; };
+		TJTR /* TipJarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarTests.swift; sourceTree = "<group>"; };
+		TJSK /* Tips.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Tips.storekit; sourceTree = "<group>"; };
 		130 /* UpdaterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterService.swift; sourceTree = "<group>"; };
 		131 /* TodoistDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoistDestination.swift; sourceTree = "<group>"; };
 		132 /* TickTickDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TickTickDestination.swift; sourceTree = "<group>"; };
@@ -264,8 +271,10 @@
 				120 /* Assets.xcassets */,
 				ICNR /* AppIcon.icon */,
 				LOCR /* Localizable.xcstrings */,
+				TJSK /* Tips.storekit */,
 				IPLR /* InfoPlist.xcstrings */,
 				112 /* Info.plist */,
+				PRVR /* PrivacyInfo.xcprivacy */,
 				113 /* Remindian.entitlements */,
 			);
 			path = Obsync;
@@ -325,6 +334,7 @@
 				117 /* AuditLog.swift */,
 				121 /* FileWatcherService.swift */,
 				130 /* UpdaterService.swift */,
+				TJR /* TipJar.swift */,
 				133 /* OAuthCallbackHandler.swift */,
 				137 /* RecurrenceConverter.swift */,
 				SM1 /* SafeMode.swift */,
@@ -408,6 +418,7 @@
 				SHU /* SecurityHardeningTests.swift */,
 				GFU /* GlobalFilterTests.swift */,
 				DHU /* DueHorizonTests.swift */,
+				TJTR /* TipJarTests.swift */,
 				STU /* SubtaskHandlingTests.swift */,
 				PSU /* ProfileScheduleTests.swift */,
 				HLU /* SyncHealthTests.swift */,
@@ -512,6 +523,7 @@
 				ICNB /* AppIcon.icon in Resources */,
 				LOCB /* Localizable.xcstrings in Resources */,
 				IPLB /* InfoPlist.xcstrings in Resources */,
+				PRVB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -549,6 +561,7 @@
 				026 /* RemindersDestination.swift in Sources */,
 				027 /* Things3Destination.swift in Sources */,
 				028 /* UpdaterService.swift in Sources */,
+				TJB /* TipJar.swift in Sources */,
 				029 /* TodoistDestination.swift in Sources */,
 				030 /* TickTickDestination.swift in Sources */,
 				031 /* OAuthCallbackHandler.swift in Sources */,
@@ -611,6 +624,7 @@
 				SHT /* SecurityHardeningTests.swift in Sources */,
 				GFT /* GlobalFilterTests.swift in Sources */,
 				DHT /* DueHorizonTests.swift in Sources */,
+				TJTB /* TipJarTests.swift in Sources */,
 				STT /* SubtaskHandlingTests.swift in Sources */,
 				PST /* ProfileScheduleTests.swift in Sources */,
 				HLT /* SyncHealthTests.swift in Sources */,
@@ -758,6 +772,63 @@
 			};
 			name = Release;
 		};
+		704 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "arm64 x86_64";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "APPSTORE $(inherited)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = AppStore;
+		};
 		702 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -766,19 +837,21 @@
 				CODE_SIGN_ENTITLEMENTS = Obsync/Remindian.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Obsync/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Amine Benboubker";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Remindian needs access to Reminders to sync your tasks from Obsidian or TaskNotes.";
 				INFOPLIST_KEY_NSRemindersUsageDescription = "Remindian needs access to Reminders to sync your tasks with Obsidian.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 5.37.0;
+				MARKETING_VERSION = 5.37.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -794,19 +867,21 @@
 				CODE_SIGN_ENTITLEMENTS = Obsync/Remindian.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Obsync/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Amine Benboubker";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Remindian needs access to Reminders to sync your tasks from Obsidian or TaskNotes.";
 				INFOPLIST_KEY_NSRemindersUsageDescription = "Remindian needs access to Reminders to sync your tasks with Obsidian.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 5.37.0;
+				MARKETING_VERSION = 5.37.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -814,12 +889,42 @@
 			};
 			name = Release;
 		};
+		705 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Obsync/Remindian.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 38;
+				DEVELOPMENT_TEAM = 29LGF597H5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Obsync/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Amine Benboubker";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Remindian needs access to Reminders to sync your tasks from Obsidian or TaskNotes.";
+				INFOPLIST_KEY_NSRemindersUsageDescription = "Remindian needs access to Reminders to sync your tasks with Obsidian.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 5.37.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = AppStore;
+		};
 		T70 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.tests;
@@ -835,7 +940,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.tests;
@@ -846,6 +951,22 @@
 			};
 			name = Release;
 		};
+		T72 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 38;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remindian.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Remindian.app/Contents/MacOS/Remindian";
+			};
+			name = AppStore;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -854,6 +975,7 @@
 			buildConfigurations = (
 				702 /* Debug */,
 				703 /* Release */,
+				705 /* AppStore */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -863,6 +985,7 @@
 			buildConfigurations = (
 				700 /* Debug */,
 				701 /* Release */,
+				704 /* AppStore */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -872,6 +995,7 @@
 			buildConfigurations = (
 				T70 /* Debug */,
 				T71 /* Release */,
+				T72 /* AppStore */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

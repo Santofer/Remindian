@@ -950,7 +950,11 @@ enum Things3Error: LocalizedError, Equatable {
         case .appleScriptAccessDenied:
             return "Cannot access Things 3 via AppleScript. Please grant access in System Settings > Privacy & Security > Automation."
         case .notAuthorized:
+            #if APPSTORE
+            return "Remindian isn't allowed to control Things 3. Open System Settings → Privacy & Security → Automation, find Remindian, and turn ON the Things3 switch."
+            #else
             return "Remindian isn't allowed to control Things 3. Open System Settings → Privacy & Security → Automation, find Remindian, and turn ON the Things3 switch. If Remindian or Things3 isn't listed, run `tccutil reset AppleEvents com.remindian.app` in Terminal and start a sync again to re-trigger the permission prompt."
+            #endif
         case .appleScriptError(let message):
             return "Things 3 AppleScript error: \(message)"
         case .appleScriptTimeout:

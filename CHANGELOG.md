@@ -4,6 +4,17 @@ All notable changes to Remindian (formerly Obsync) are documented here.
 
 ---
 
+## v5.37.1 (December 2026)
+
+Signed and notarized.
+
+### Changed
+
+- **Remindian is now signed with a Developer ID and notarized by Apple.** It opens with a normal double-click: no more right-click → Open, no more "Open Anyway" in System Settings. Nothing else changes in this version.
+- Because the signature changed, macOS may ask once more for access to Reminders (or to control Things 3) after this update. If the app can no longer read your vault, pick the folder again in Settings.
+
+---
+
 ## v5.37.0 (December 2026)
 
 The crystal now shows you a sync is running.

@@ -16,7 +16,9 @@ import SwiftUI
 
 struct MenuBarView: View {
     @EnvironmentObject var syncManager: SyncManager
+    #if !APPSTORE
     @StateObject private var updater = UpdaterService.shared
+    #endif
     @State private var quickAddText = ""
     @FocusState private var quickAddFocused: Bool
 
@@ -58,10 +60,12 @@ struct MenuBarView: View {
             todaySection
                 .padding(.bottom, 4)
 
+            #if !APPSTORE
             if updater.updateAvailable {
                 sectionDivider
                 updateBanner
             }
+            #endif
 
             sectionDivider
 
@@ -373,6 +377,7 @@ struct MenuBarView: View {
         .padding(.top, 2)
     }
 
+    #if !APPSTORE
     private var updateBanner: some View {
         Button {
             updater.downloadUpdate()
@@ -406,6 +411,7 @@ struct MenuBarView: View {
         .padding(.horizontal, 6)
         .padding(.vertical, 2)
     }
+    #endif
 
     // MARK: - Footer
 
@@ -421,6 +427,11 @@ struct MenuBarView: View {
             RowButton(icon: "info.circle", title: "About Remindian") {
                 openAboutWindow()
             }
+            #if APPSTORE
+            RowButton(icon: "heart", title: "Leave a Tip…") {
+                openAboutWindow()
+            }
+            #endif
             RowButton(icon: "power", title: "Quit") {
                 NSApplication.shared.terminate(nil)
             }

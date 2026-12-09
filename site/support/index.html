@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Support — Remindian</title>
+<meta name="description" content="Set up Remindian, fix common problems and report a bug.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.png">
+<style>
+:root {
+  --plate: #f6f5fb; --surface: #ffffff; --ink: #17152b; --muted: #645f80; --line: #e4e1f0;
+  --violet: #6155f5; --violet-deep: #3f30d4; --violet-soft: #a79dff; --wash: #ecebfd;
+  --radius: 22px; --shadow: 0 1px 2px rgba(34,24,110,.06), 0 18px 40px -18px rgba(34,24,110,.28);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --plate: #100f1a; --surface: #191726; --ink: #f1effc; --muted: #a49fc4; --line: #2b2840; --wash: #221f3d; --violet: #8f84ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--plate); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+a { color: var(--violet); text-underline-offset: 3px; }
+.wrap { width: min(760px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3 { letter-spacing: -.022em; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 700; letter-spacing: -.03em; }
+h2 { font-size: clamp(24px, 4vw, 30px); font-weight: 700; margin: 48px 0 14px; }
+h3 { font-size: 19px; font-weight: 650; margin: 26px 0 6px; }
+p { margin: 0 0 14px; } ul, ol { margin: 0 0 14px; padding-left: 1.3em; } li { margin-bottom: 8px; }
+code { font: .9em var(--mono); background: var(--wash); padding: 2px 6px; border-radius: 6px; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--violet) 55%, transparent); outline-offset: 3px; border-radius: 8px; }
+
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px);
+      background: rgba(10,9,20,.86); border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+nav .wrap { width: min(1080px, 100% - 32px); display: flex; align-items: center; gap: 22px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; color: inherit; }
+.brand img { width: 30px; height: 30px; }
+nav .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; }
+nav .links a { text-decoration: none; color: #b9b4dc; } nav .links a:hover { color: #fff; }
+nav .links a.btn { height: 36px; padding: 0 15px; border-radius: 10px; font-size: 14px; color: #fff; }
+@media (max-width: 760px) { nav .links a:not(.keep) { display: none; } }
+.btn { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 14px; font: 600 16px/1 var(--sans); text-decoration: none; }
+.btn.primary { background: linear-gradient(180deg, #7a6ffb, #6155f5 55%, #5142e6); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px -10px rgba(81,66,230,.8); }
+
+.top { margin-top: -59px; padding: calc(59px + clamp(48px, 8vw, 88px)) 0 clamp(40px, 6vw, 64px); color: #fff; background: radial-gradient(1100px 700px at 88% -6%, #4a3bd0 0%, rgba(74,59,208,.34) 36%, transparent 64%), radial-gradient(900px 600px at 4% 104%, #1f1960 0%, transparent 62%), #0a0914; }
+.top .eyebrow { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: #8f84ff; }
+.top p { margin: 18px 0 0; color: #b9b4dc; font-size: clamp(17px, 2.1vw, 20px); max-width: 32em; }
+main { padding: 8px 0 clamp(56px, 9vw, 104px); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 16px; box-shadow: var(--shadow); }
+.card h3 { margin-top: 0; } .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 14px; align-items: start; }
+.steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(180deg, var(--violet-soft), #6155f5); }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 14.5px; }
+footer .wrap { width: min(1080px, 100% - 32px); display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+footer a { text-decoration: none; color: inherit; } footer a:hover { color: var(--ink); }
+footer .sp { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="">Remindian</a>
+    <div class="links">
+      <a href="/#faq">FAQ</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/Santofer/Remindian">GitHub</a>
+      <a class="keep btn primary" href="/#get">Download</a>
+    </div>
+  </div>
+</nav>
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Support</span>
+  <h1>Need a hand?</h1>
+  <p>Set-up steps, fixes for common problems, and where to report a bug.</p>
+</div></header>
+<main><div class="wrap">
+
+<h2>Get started</h2>
+<ol class="steps">
+  <li><div><b>Pick your vault.</b> Choose the Obsidian vault folder when Remindian asks.</div></li>
+  <li><div><b>Allow Reminders.</b> Grant access when macOS asks.</div></li>
+  <li><div><b>Choose a destination.</b> Apple Reminders, Things 3, Todoist or TickTick.</div></li>
+  <li><div><b>Sync.</b> Use "Preview Changes" first if you want to see what will happen, then run a sync from the menu bar.</div></li>
+</ol>
+
+<h2>Troubleshooting</h2>
+<div class="card"><h3>Nothing syncs, or Reminders is empty</h3>
+<p>Check System Settings → Privacy &amp; Security → Reminders and make sure Remindian is allowed. Also check that the vault folder you picked still exists and is the right one.</p></div>
+<div class="card"><h3>Things 3 does not respond</h3>
+<p>Allow Remindian to control Things 3 in System Settings → Privacy &amp; Security → Automation. Things 3 also needs its URL access turned on, with its token entered in Remindian.</p></div>
+<div class="card"><h3>I want to check before anything changes</h3>
+<p>Use "Preview Changes" from the menu bar, or turn on Dry run mode in Settings. Nothing is modified in a dry run.</p></div>
+<div class="card"><h3>A sync changed my notes and I want it back</h3>
+<p>Remindian backs up every file before editing it. Use "Undo last sync" in the menu bar to restore the files changed by your last sync.</p></div>
+<div class="card"><h3>The app crashed, and now it does not sync on its own</h3>
+<p>After a crash during start-up, Remindian opens in Safe Mode and pauses automatic syncs so it can always open. A banner in the menu bar lets you resume when you are ready.</p></div>
+<div class="card"><h3>Todoist or TickTick will not connect</h3>
+<p>For Todoist, paste a valid personal API token from Todoist Settings → Integrations → Developer. For TickTick, sign in again from Remindian's settings.</p></div>
+<p>More answers are in the <a href="/#faq">FAQ on the home page</a>.</p>
+
+<h2>Report a bug</h2>
+<p>Open an issue on <a href="https://github.com/Santofer/Remindian/issues">GitHub</a>, or email <a href="mailto:support@remindian.app">support@remindian.app</a>. Please include:</p>
+<ul>
+  <li>Your Remindian and macOS versions.</li>
+  <li>Which destination you use (Reminders, Things 3, Todoist, TickTick).</li>
+  <li>What you did, what you expected and what happened.</li>
+  <li>An example task line, with private details removed.</li>
+</ul>
+<p>Do not post API tokens or passwords.</p>
+<p>For security problems, use the <a href="https://github.com/Santofer/Remindian/security/advisories/new">private reporting form</a> instead of a public issue.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" style="width:24px;height:24px">Remindian</a>
+    <a href="https://github.com/Santofer/Remindian">GitHub</a>
+    <a href="https://github.com/Santofer/Remindian/releases">Releases</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/support/">Support</a>
+    <span class="sp">MIT licence · Not affiliated with Obsidian or Apple.</span>
+  </div>
+</footer>
+</body>
+</html>

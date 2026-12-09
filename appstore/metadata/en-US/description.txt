@@ -1,0 +1,39 @@
+Remindian keeps the tasks written in your Markdown notes and your reminders in step, in both directions, from the menu bar.
+
+Write a task in a note and it appears as a reminder, with its due date, alert and list. Tick it off on your iPhone or Apple Watch and the matching line in your note is marked done. Your notes stay the source of truth: Remindian edits one task line at a time, and only the part that changed.
+
+Remindian is free. There is no account, no subscription and no ads.
+
+WHAT IT DOES
+• Two-way sync of completions, due dates, start dates, priorities, tags and repeats
+• Reads Obsidian Tasks lines, TaskNotes files, or your own Markdown conventions (Generic Markdown works on any folder of .md files)
+• Sends tasks to the right list by tag, heading, file, folder or note tag
+• Due times become alerts; each reminder can link back to the note it came from
+• Menu bar view of what is due today and overdue, with inline completion
+• Pinned Tasks window that floats above your work, with search and grouping by date, priority or tag
+• Quick add: type "Pay rent friday every month !! #home" in English or French and it picks out the date, repeat, priority and tag
+• Shortcuts and Spotlight actions: Sync Now and Add Task
+• Syncs on a timer, when a note changes, at login, or with a global shortcut
+• Several profiles, so a work vault and a personal vault sync on their own schedule
+• Interface in English, French and Simplified Chinese
+
+SAFE WITH A REAL VAULT
+• Dry run: preview every reminder that would be created, updated or removed
+• Automatic backups of each note before it is edited, and undo for the last sync
+• Stops and asks before removing a large number of reminders
+• Reads Markdown files directly. Obsidian does not need to be open.
+
+PRIVATE BY DESIGN
+Remindian has no server, no account and no analytics. Your notes stay on your Mac. The only data that leaves it goes to the task service you choose to connect, if you choose one.
+
+WORKS WITH
+Apple Reminders is the default destination and brings your tasks to iPhone, Apple Watch, Siri and CarPlay through iCloud. You can also send tasks to Todoist, TickTick, Asana, Linear, or a calendar feed (.ics file) you subscribe to. Those services ask for your own sign-in or token.
+
+Things 3 is also supported as a destination if you have it installed.
+
+GETTING STARTED
+A short setup assistant asks you to choose your notes folder, grant access to Reminders and pick your lists. If you do not use Obsidian, any folder of Markdown files works.
+
+Requires macOS 13 or later.
+
+Remindian is an independent app. It is not affiliated with or endorsed by Obsidian, Apple, Cultured Code (Things), Doist (Todoist), TickTick, Asana or Linear. All product names are trademarks of their owners.

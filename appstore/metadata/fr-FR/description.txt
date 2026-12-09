@@ -1,0 +1,39 @@
+Remindian garde les tâches écrites dans vos notes Markdown et vos rappels alignés, dans les deux sens, depuis la barre des menus.
+
+Écrivez une tâche dans une note : elle apparaît comme un rappel, avec son échéance, son alerte et sa liste. Cochez-la sur votre iPhone ou votre Apple Watch : la ligne correspondante de la note est marquée comme terminée. Vos notes restent la référence : Remindian modifie une ligne de tâche à la fois, et seulement la partie qui a changé.
+
+Remindian est gratuit. Pas de compte, pas d'abonnement, pas de publicité.
+
+CE QUE FAIT L'APP
+• Synchronisation dans les deux sens des tâches terminées, échéances, dates de début, priorités, tags et répétitions
+• Lit les lignes du plugin Obsidian Tasks, les fichiers TaskNotes ou vos propres conventions Markdown (le mode Markdown générique fonctionne sur n'importe quel dossier de fichiers .md)
+• Envoie chaque tâche dans la bonne liste selon son tag, son titre de section, son fichier, son dossier ou le tag de la note
+• Une heure d'échéance devient une alerte ; chaque rappel peut renvoyer vers la note d'où vient la tâche
+• Dans la barre des menus : ce qui est dû aujourd'hui ou en retard, avec case à cocher
+• Fenêtre de tâches épinglées qui flotte au-dessus de votre travail, avec recherche et regroupement par date, priorité ou tag
+• Ajout rapide : tapez « Payer le loyer vendredi tous les mois !! #maison », en français ou en anglais, et la date, la répétition, la priorité et le tag sont reconnus
+• Actions Raccourcis et Spotlight : Synchroniser maintenant et Ajouter une tâche
+• Synchronisation à intervalle régulier, à chaque modification d'une note, à l'ouverture de session ou avec un raccourci clavier global
+• Plusieurs profils : un coffre professionnel et un coffre personnel se synchronisent chacun à leur rythme
+• Interface en français, en anglais et en chinois simplifié
+
+SANS RISQUE POUR UN VRAI COFFRE
+• Simulation : aperçu de chaque rappel qui serait créé, modifié ou supprimé
+• Sauvegarde automatique de chaque note avant modification, et annulation de la dernière synchronisation
+• S'arrête et demande confirmation avant de supprimer un grand nombre de rappels
+• Lit directement les fichiers Markdown : Obsidian n'a pas besoin d'être ouvert
+
+PRIVÉ PAR CONCEPTION
+Remindian n'a ni serveur, ni compte, ni outil de mesure d'audience. Vos notes restent sur votre Mac. Les seules données qui en sortent vont vers le service de tâches que vous choisissez de connecter, le cas échéant.
+
+COMPATIBILITÉ
+Rappels d'Apple est la destination par défaut : vos tâches arrivent sur iPhone, Apple Watch, Siri et CarPlay via iCloud. Vous pouvez aussi envoyer vos tâches vers Todoist, TickTick, Asana, Linear, ou un calendrier à abonnement (fichier .ics). Ces services demandent votre propre connexion ou jeton.
+
+Things 3 est aussi pris en charge comme destination si vous l'avez installé.
+
+POUR COMMENCER
+Un court assistant vous fait choisir le dossier de vos notes, autoriser l'accès à Rappels et choisir vos listes. Si vous n'utilisez pas Obsidian, n'importe quel dossier de fichiers Markdown convient.
+
+Nécessite macOS 13 ou version ultérieure.
+
+Remindian est une app indépendante. Elle n'est ni affiliée à Obsidian, Apple, Cultured Code (Things), Doist (Todoist), TickTick, Asana ou Linear, ni approuvée par ces sociétés. Tous les noms de produits sont des marques de leurs propriétaires.

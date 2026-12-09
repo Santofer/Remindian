@@ -143,7 +143,7 @@ struct OnboardingView: View {
 
                 GroupBox("Sync To") {
                     Picker("Sync tasks to:", selection: $syncManager.config.taskDestinationType) {
-                        ForEach(SyncConfiguration.TaskDestinationType.allCases, id: \.self) { type in
+                        ForEach(SyncConfiguration.TaskDestinationType.allCases.filter(Self.isOfferedDestination), id: \.self) { type in
                             Text(type.displayName).tag(type)
                         }
                     }
@@ -472,6 +472,15 @@ struct OnboardingView: View {
     }
 
     // MARK: - Helpers
+
+    /// The Calendar Feed writes to a typed path with no sandbox bookmark, so App Store builds don't offer it.
+    private static func isOfferedDestination(_ type: SyncConfiguration.TaskDestinationType) -> Bool {
+        #if APPSTORE
+        return type != .calendarFeed
+        #else
+        return true
+        #endif
+    }
 
     private var destinationDescription: String {
         switch syncManager.config.taskDestinationType {
