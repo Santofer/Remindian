@@ -158,6 +158,24 @@ class SyncEngine {
         return calendar.startOfDay(for: reminderDue) > calendar.startOfDay(for: lineDue)
     }
 
+    /// The occurrence that was just checked off in the destination, or nil.
+    ///
+    /// Checking off a repeating reminder never shows up as a completion: the
+    /// reminder moves to its next date and leaves a completed copy behind. A
+    /// later date alone could be the user postponing it, so the completed copy —
+    /// same title, due on the day the vault still has — is what tells them apart.
+    static func completedOccurrence(obsidian: SyncTask, reminder: SyncTask, destinationTasks: [SyncTask], calendar: Calendar = .current) -> Date? {
+        guard !obsidian.isCompleted, !reminder.isCompleted,
+              obsidian.recurrenceRule != nil, reminder.recurrenceRule != nil,
+              let due = obsidian.dueDate, let next = reminder.dueDate,
+              calendar.startOfDay(for: next) > calendar.startOfDay(for: due) else { return nil }
+        let hasCompletedCopy = destinationTasks.contains {
+            $0.isCompleted && $0.title == reminder.title && $0.remindersId != reminder.remindersId
+                && $0.dueDate.map { calendar.isDate($0, inSameDayAs: due) } == true
+        }
+        return hasCompletedCopy ? due : nil
+    }
+
     /// The vault task that a mapped task was renamed to, or nil.
     ///
     /// A task's ID includes its title, so a rename looks like one task deleted
@@ -849,7 +867,12 @@ class SyncEngine {
 
                                     // Due date writeback
                                     let dueDateDiffers = !datesAreEqualByDay(rTask.dueDate, oTask.dueDate)
-                                    if dueDateDiffers && config.enableDueDateWriteback {
+                                    // A checked-off occurrence always moves the date on,
+                                    // even with due-date writeback off. Otherwise the vault
+                                    // would push the finished date back to the reminder.
+                                    let occurrence = SyncEngine.completedOccurrence(
+                                        obsidian: oTask, reminder: rTask, destinationTasks: remindersTasks)
+                                    if dueDateDiffers && (config.enableDueDateWriteback || occurrence != nil) {
                                         debugLog("[SyncEngine] Due date changed in destination for \"\(oTask.title)\"")
                                         metadataChanges.newDueDate = .some(rTask.dueDate)
                                         taskForReminders.dueDate = rTask.dueDate
@@ -905,6 +928,9 @@ class SyncEngine {
                                                 )
                                             }
                                             do {
+                                                if let occurrence = occurrence {
+                                                    try source.recordCompletedOccurrence(task: adjustedTask, occurrence: occurrence, config: config)
+                                                }
                                                 try source.updateTaskMetadata(task: adjustedTask, changes: metadataChanges, config: config)
                                                 if let fp = oTask.obsidianSource?.filePath { filesWrittenByEngine.insert(fp) }
                                             } catch {

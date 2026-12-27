@@ -122,6 +122,52 @@ enum RecurrenceConverter {
         }
     }
 
+    // MARK: - RRULE: TaskNotes `recurrence` → Obsidian string
+
+    /// Convert the RRULE TaskNotes stores (`DTSTART:20270110;FREQ=MONTHLY;INTERVAL=3`)
+    /// to the canonical rule string used everywhere else (`🔁 every 3 months`).
+    ///
+    /// Only rules that survive the trip unchanged are converted. A `BYDAY`,
+    /// `BYMONTHDAY` or `BYMONTH` is accepted when it just restates the due date
+    /// ("weekly on Sunday", due on a Sunday). Anything else — several weekdays,
+    /// "2nd Saturday", `UNTIL`, `COUNT` — returns nil, and the task syncs as a
+    /// one-off, rather than repeating on the wrong days.
+    static func obsidianRule(fromRRule raw: String, dueDate: Date?, calendar: Calendar = .current) -> String? {
+        var parts: [String: String] = [:]
+        for piece in raw.uppercased().components(separatedBy: CharacterSet(charactersIn: ";\n")) {
+            var p = piece.trimmingCharacters(in: .whitespaces)
+            if p.hasPrefix("RRULE:") { p = String(p.dropFirst(6)) }
+            if p.isEmpty || p.hasPrefix("DTSTART") { continue }
+            let kv = p.components(separatedBy: "=")
+            guard kv.count == 2, parts[kv[0]] == nil else { return nil }
+            parts[kv[0]] = kv[1]
+        }
+
+        let units = ["DAILY": "day", "WEEKLY": "week", "MONTHLY": "month", "YEARLY": "year"]
+        guard let freq = parts.removeValue(forKey: "FREQ"), let unit = units[freq] else { return nil }
+        guard let interval = Int(parts.removeValue(forKey: "INTERVAL") ?? "1"), interval > 0 else { return nil }
+
+        for (key, value) in parts {
+            guard let due = dueDate else { return nil }
+            let expected: String
+            switch (key, freq) {
+            case ("BYDAY", "WEEKLY"):
+                expected = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][calendar.component(.weekday, from: due) - 1]
+            case ("BYMONTHDAY", "MONTHLY"), ("BYMONTHDAY", "YEARLY"):
+                expected = String(calendar.component(.day, from: due))
+            case ("BYMONTH", "YEARLY"):
+                expected = String(calendar.component(.month, from: due))
+            default:
+                return nil
+            }
+            guard value == expected else { return nil }
+        }
+        // YEARLY;BYMONTHDAY=9 without BYMONTH means the 9th of *every* month.
+        if freq == "YEARLY", parts["BYMONTHDAY"] != nil, parts["BYMONTH"] == nil { return nil }
+
+        return "🔁 " + (interval == 1 ? "every \(unit)" : "every \(interval) \(unit)s")
+    }
+
     // MARK: - Equality helpers
 
     /// Compare two Obsidian rule strings semantically (after normalization

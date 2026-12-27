@@ -492,6 +492,63 @@ class TaskNotesSource: TaskSource {
         try content.write(to: fileURL, atomically: true, encoding: .utf8)
     }
 
+    /// Log one finished occurrence in `complete_instances`, the way TaskNotes does.
+    /// The note stays open; its date moves with the metadata writeback.
+    func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws {
+        guard let source = task.obsidianSource else {
+            throw ObsidianError.noSourceInformation
+        }
+        let fileURL = URL(fileURLWithPath: resolveFullPath(source: source, config: config))
+        guard fileManager.fileExists(atPath: fileURL.path) else {
+            throw ObsidianError.fileNotFound(fileURL.path)
+        }
+        FileWatcherService.shared.registerSelfModification(fileURL.path)
+        try backupService.backupFile(at: fileURL)
+
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let content = try String(contentsOf: fileURL, encoding: .utf8)
+        let updated = TaskNotesSource.addingCompletedInstance(formatter.string(from: occurrence), to: content)
+        guard updated != content else { return }
+        try updated.write(to: fileURL, atomically: true, encoding: .utf8)
+
+        auditLog.logFileModification(
+            action: "taskNotesCompleteOccurrence",
+            filePath: source.filePath,
+            lineNumber: 0,
+            beforeLine: "",
+            afterLine: "complete_instances: \(formatter.string(from: occurrence))"
+        )
+    }
+
+    /// Add a day to the `complete_instances` list in the frontmatter, whether the
+    /// list is missing, empty, inline or multi-line. No change if it's already there.
+    static func addingCompletedInstance(_ day: String, to content: String) -> String {
+        var lines = content.components(separatedBy: "\n")
+        guard lines.first?.trimmingCharacters(in: .whitespaces) == "---",
+              let end = lines.dropFirst().firstIndex(where: { $0.trimmingCharacters(in: .whitespaces) == "---" })
+        else { return content }
+
+        guard let key = lines[..<end].firstIndex(where: { $0.hasPrefix("complete_instances:") }) else {
+            lines.insert(contentsOf: ["complete_instances:", "  - \(day)"], at: end)
+            return lines.joined(separator: "\n")
+        }
+        let unquoted = CharacterSet(charactersIn: " \"'")
+        let inline = lines[key].dropFirst("complete_instances:".count)
+            .trimmingCharacters(in: CharacterSet(charactersIn: " []"))
+        var days = inline.isEmpty ? [] : inline.components(separatedBy: ",").map { $0.trimmingCharacters(in: unquoted) }
+        var last = key
+        while last + 1 < end, lines[last + 1].trimmingCharacters(in: .whitespaces).hasPrefix("- ") {
+            last += 1
+            days.append(String(lines[last].trimmingCharacters(in: .whitespaces).dropFirst(2)).trimmingCharacters(in: unquoted))
+        }
+        guard !days.contains(day) else { return content }
+        days.append(day)
+        lines.replaceSubrange(key...last, with: ["complete_instances:"] + days.map { "  - \($0)" })
+        return lines.joined(separator: "\n")
+    }
+
     func updateTaskMetadata(task: SyncTask, changes: MetadataChanges, config: SyncConfiguration) throws {
         guard let source = task.obsidianSource else {
             throw ObsidianError.noSourceInformation
@@ -977,6 +1034,14 @@ class TaskNotesSource: TaskSource {
             }
         }
 
+        // Repeats that count from completion have no Reminders equivalent: Apple
+        // always rolls from the due date.
+        var recurrenceRule: String?
+        if !isCompleted, let rrule = customFieldValues["recurrence"],
+           customFieldValues["recurrence_anchor"]?.lowercased() != "completion" {
+            recurrenceRule = RecurrenceConverter.obsidianRule(fromRRule: rrule, dueDate: dueDate)
+        }
+
         return SyncTask(
             title: title,
             isCompleted: isCompleted,
@@ -992,7 +1057,8 @@ class TaskNotesSource: TaskSource {
                 lineNumber: 1,
                 originalLine: "# \(title)"
             ),
-            lastModified: completedDate ?? Date()
+            lastModified: completedDate ?? Date(),
+            recurrenceRule: recurrenceRule
         )
     }
 

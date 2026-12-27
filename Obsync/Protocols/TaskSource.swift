@@ -27,12 +27,21 @@ protocol TaskSource {
     /// Surgically update task metadata (due date, start date, priority) in the source.
     func updateTaskMetadata(task: SyncTask, changes: MetadataChanges, config: SyncConfiguration) throws
 
+    /// Record that one occurrence of a repeating task was completed in the
+    /// destination while the task itself stays open for its next occurrence.
+    func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws
+
     /// Append a new task to the source's inbox/default location.
     /// Returns source info for mapping (file path, line number, line content).
     func appendNewTask(_ task: SyncTask, config: SyncConfiguration) throws -> SyncTask.ObsidianSource
 
     /// Check if a source file has been modified since a given timestamp.
     func hasFileChanged(task: SyncTask, since: Date, config: SyncConfiguration) -> Bool
+}
+
+/// Sources that keep no per-occurrence history don't need to opt in.
+extension TaskSource {
+    func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws {}
 }
 
 /// Metadata changes to apply in a single atomic edit.
