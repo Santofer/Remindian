@@ -28,6 +28,22 @@ struct SyncTask: Identifiable, Equatable, Codable {
     /// a future phase, to read/write EKRecurrenceRule on the Reminders side. (#57)
     var recurrenceRule: String?
 
+    /// The full repeat rule. Read from every reminder; set on the vault side only
+    /// by sources that store real RRULEs (TaskNotes). Takes precedence over
+    /// `recurrenceRule` when writing to Reminders.
+    var repeatRule: RepeatRule?
+    /// The next date counts from the day it was completed, not from the due date.
+    var repeatsFromCompletion: Bool?
+    /// It repeats in a way `repeatRule` can't hold. Never written back.
+    var hasUnsupportedRepeat: Bool?
+    /// What `SyncState` remembers to notice a repeat edited in Reminders.
+    var repeatKey: String { repeatRule?.rrule ?? (hasUnsupportedRepeat == true ? "unsupported" : "") }
+
+    /// TaskNotes contexts, without `@`, for `@context` list mappings.
+    var contexts: [String]?
+    /// Every value of the field that picks the list, when it holds several.
+    var listCandidates: [String]?
+
     // Source tracking for sync
     var obsidianSource: ObsidianSource?
     var remindersId: String?
@@ -758,7 +774,7 @@ extension SyncTask {
             return RecurrenceConverter.format(rule: rule)
         }()
 
-        return SyncTask(
+        var task = SyncTask(
             title: reminder.title ?? "Untitled",
             isCompleted: reminder.isCompleted,
             priority: Priority.fromReminders(Int(reminder.priority)),
@@ -773,6 +789,11 @@ extension SyncTask {
             url: reminder.url,
             recurrenceRule: recurrenceRule
         )
+        if let rule = reminder.recurrenceRules?.first {
+            task.repeatRule = RepeatRule(rule: rule, due: task.dueDate)
+            task.hasUnsupportedRepeat = task.repeatRule == nil
+        }
+        return task
     }
     
     /// Apply task properties to an EKReminder.
@@ -940,7 +961,9 @@ extension SyncTask {
             }
             // Otherwise this push is completing a live reminder. If that one
             // recurs, its rule stays so Apple can roll it to the next occurrence.
-        } else if let ruleText = recurrenceRule, let rule = RecurrenceConverter.parse(ruleText: ruleText) {
+        } else if let rule = repeatRule, rule.isNative {
+            reminder.recurrenceRules = [rule.eventKitRule]
+        } else if repeatRule == nil, let ruleText = recurrenceRule, let rule = RecurrenceConverter.parse(ruleText: ruleText) {
             reminder.recurrenceRules = [rule]
         } else {
             // Drop any existing rules. (EventKit requires removing by instance.)

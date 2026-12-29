@@ -74,6 +74,7 @@
 		T0A /* InboxWritebackRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T19; };
 		T0B /* V5_9_0_RegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1A; };
 		T0C /* AgeFilterWritebackRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1B; };
+		TNRECB /* TaskNotesRecurrenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TNRECF; };
 		T0D /* ObsidianURIHandlingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1C; };
 		T0E /* IgnoredMarkersRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1D; };
 		T0F /* TaskNotesSlugTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1E; };
@@ -195,6 +196,7 @@
 		T19 /* InboxWritebackRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxWritebackRegressionTests.swift; sourceTree = "<group>"; };
 		T1A /* V5_9_0_RegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V5_9_0_RegressionTests.swift; sourceTree = "<group>"; };
 		T1B /* AgeFilterWritebackRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgeFilterWritebackRegressionTests.swift; sourceTree = "<group>"; };
+		TNRECF /* TaskNotesRecurrenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskNotesRecurrenceTests.swift; sourceTree = "<group>"; };
 		T1C /* ObsidianURIHandlingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObsidianURIHandlingTests.swift; sourceTree = "<group>"; };
 		T1D /* IgnoredMarkersRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IgnoredMarkersRegressionTests.swift; sourceTree = "<group>"; };
 		T1E /* TaskNotesSlugTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskNotesSlugTests.swift; sourceTree = "<group>"; };
@@ -396,6 +398,7 @@
 				T19 /* InboxWritebackRegressionTests.swift */,
 				T1A /* V5_9_0_RegressionTests.swift */,
 				T1B /* AgeFilterWritebackRegressionTests.swift */,
+				TNRECF /* TaskNotesRecurrenceTests.swift */,
 				T1C /* ObsidianURIHandlingTests.swift */,
 				T1D /* IgnoredMarkersRegressionTests.swift */,
 				T1E /* TaskNotesSlugTests.swift */,
@@ -602,6 +605,7 @@
 				T0A /* InboxWritebackRegressionTests.swift in Sources */,
 				T0B /* V5_9_0_RegressionTests.swift in Sources */,
 				T0C /* AgeFilterWritebackRegressionTests.swift in Sources */,
+				TNRECB /* TaskNotesRecurrenceTests.swift in Sources */,
 				T0D /* ObsidianURIHandlingTests.swift in Sources */,
 				T0E /* IgnoredMarkersRegressionTests.swift in Sources */,
 				T0F /* TaskNotesSlugTests.swift in Sources */,

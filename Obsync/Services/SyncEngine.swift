@@ -158,6 +158,44 @@ class SyncEngine {
         return calendar.startOfDay(for: reminderDue) > calendar.startOfDay(for: lineDue)
     }
 
+    /// The occurrences checked off in the destination since the last sync, oldest first.
+    ///
+    /// Checking off a repeating reminder never shows up as a completion: the
+    /// reminder moves to its next date and leaves a completed copy behind. A
+    /// later date alone could be the user postponing it, so the completed copies —
+    /// same title, due from the day the vault still has — are what tell them
+    /// apart. There can be several when this Mac was asleep for a while.
+    static func completedOccurrences(obsidian: SyncTask, reminder: SyncTask, destinationTasks: [SyncTask], calendar: Calendar = .current) -> [(due: Date, completed: Date?)] {
+        guard !obsidian.isCompleted, obsidian.repeatRule != nil || obsidian.recurrenceRule != nil,
+              reminder.isCompleted || reminder.repeatRule != nil || reminder.recurrenceRule != nil,
+              let due = obsidian.dueDate, let next = reminder.dueDate else { return [] }
+        let first = calendar.startOfDay(for: due), end = calendar.startOfDay(for: next)
+        guard end > first else { return [] }
+        let copies: [(due: Date, completed: Date?)] = destinationTasks.compactMap { copy in
+            guard copy.isCompleted, copy.title == reminder.title, copy.remindersId != reminder.remindersId,
+                  let day = copy.dueDate, calendar.startOfDay(for: day) >= first, day < end else { return nil }
+            return (day, copy.completedDate)
+        }.sorted { $0.due < $1.due }
+        // Without the vault's own day among them it was moved, not checked off.
+        guard let earliest = copies.first, calendar.isDate(earliest.due, inSameDayAs: due) else { return [] }
+        return copies
+    }
+
+    static func sameRepeat(_ a: SyncTask, _ b: SyncTask) -> Bool {
+        switch (a.repeatRule, b.repeatRule) {
+        case (nil, nil): return true
+        case let (x?, y?): return x.isEquivalent(to: y, due: b.dueDate)
+        default: return false
+        }
+    }
+
+    /// `day` with the time of day of `date`.
+    static func keepingTime(of date: Date?, on day: Date, calendar: Calendar = .current) -> Date {
+        guard let date = date else { return day }
+        let t = calendar.dateComponents([.hour, .minute], from: date)
+        return calendar.date(bySettingHour: t.hour ?? 0, minute: t.minute ?? 0, second: 0, of: day) ?? day
+    }
+
     /// The vault task that a mapped task was renamed to, or nil.
     ///
     /// A task's ID includes its title, so a rename looks like one task deleted
@@ -667,7 +705,15 @@ class SyncEngine {
                     let oHash = SyncState.generateTaskHash(oTask)
                     let rHash = SyncState.generateTaskHash(rTask)
                     let oChanged = mapping.hasObsidianChanged(currentHash: oHash)
-                    let rChanged = mapping.hasRemindersChanged(currentHash: rHash)
+                    // A repeat edited in the destination. Compared with what the
+                    // reminder held after the last sync, so the app rewording a rule
+                    // we wrote is not an edit. Unknown until recorded once.
+                    let repeatEdited = source.writesRepeats
+                        && !oTask.isCompleted && !rTask.isCompleted
+                        && oTask.hasUnsupportedRepeat != true && rTask.hasUnsupportedRepeat != true
+                        && mapping.lastRemindersRepeat != nil && mapping.lastRemindersRepeat != rTask.repeatKey
+                        && !SyncEngine.sameRepeat(oTask, rTask)
+                    let rChanged = mapping.hasRemindersChanged(currentHash: rHash) || repeatEdited
 
                     // Check if completion status differs between Obsidian and Reminders.
                     // This should trigger writeback regardless of oChanged, because oChanged
@@ -746,11 +792,41 @@ class SyncEngine {
                                     taskForReminders.startDate = rTask.startDate
                                 }
                                 taskForReminders.priority = rTask.priority
+                                if repeatEdited {
+                                    taskForReminders.repeatRule = rTask.repeatRule
+                                    taskForReminders.recurrenceRule = rTask.repeatRule?.text
+                                }
+                            }
+
+                            // Checked off, but the task repeats in a way Reminders can't.
+                            // Move it to its next date instead of closing it.
+                            var movedOn = false
+                            if completionDiffers, rTask.isCompleted, config.enableCompletionWriteback,
+                               let rule = oTask.repeatRule, !rule.isNative, let due = oTask.dueDate,
+                               let next = rule.next(after: oTask.repeatsFromCompletion == true ? (rTask.completedDate ?? Date()) : due) {
+                                movedOn = true
+                                completionWritebackIds.insert(mapping.obsidianId)
+                                taskForReminders.dueDate = SyncEngine.keepingTime(of: due, on: next)
+                                if !fileNotModifiedBeforeSync {
+                                    throw ObsidianError.fileModifiedDuringSync   // retried next sync
+                                }
+                                if !config.dryRunMode {
+                                    var changes = MetadataChanges()
+                                    changes.newDueDate = .some(taskForReminders.dueDate)
+                                    if oTask.repeatsFromCompletion == true {
+                                        changes.newRecurrence = .some(rule.taskNotesValue(start: rTask.completedDate ?? Date()))
+                                    }
+                                    try source.recordCompletedOccurrence(task: oTask, occurrence: due, config: config)
+                                    try source.updateTaskMetadata(task: oTask, changes: changes, config: config)
+                                    if let fp = oTask.obsidianSource?.filePath { filesWrittenByEngine.insert(fp) }
+                                }
+                                result.completionsWrittenBack += 1
+                                debugLog("[SyncEngine] Repeat moved on by Remindian: \"\(oTask.title)\"")
                             }
 
                             // If completed in Reminders but not in Obsidian, keep it completed
                             // and write back to Obsidian (including recurrence handling)
-                            if completionDiffers && rTask.isCompleted && !oTask.isCompleted {
+                            if completionDiffers && rTask.isCompleted && !oTask.isCompleted && !movedOn {
                                 taskForReminders.isCompleted = true
                                 taskForReminders.completedDate = rTask.completedDate
                                 debugLog("[SyncEngine] Task completed in Reminders: \"\(oTask.title)\", writeback enabled=\(config.enableCompletionWriteback), vaultPath=\(config.vaultPath)")
@@ -781,6 +857,15 @@ class SyncEngine {
                                             )
                                         }
                                         debugLog("[SyncEngine] Writing completion back: \"\(oTask.title)\"")
+                                        // The final occurrence of a repeat that ends:
+                                        // log it like the ones before it.
+                                        if oTask.repeatRule != nil, let last = rTask.dueDate ?? oTask.dueDate {
+                                            let earlier = SyncEngine.completedOccurrences(
+                                                obsidian: oTask, reminder: rTask, destinationTasks: remindersTasks).map(\.due)
+                                            for day in earlier + [last] {
+                                                try source.recordCompletedOccurrence(task: adjustedTask, occurrence: day, config: config)
+                                            }
+                                        }
                                         let inserted = try source.markTaskComplete(
                                             task: adjustedTask,
                                             completionDate: rTask.completedDate ?? Date(),
@@ -849,11 +934,31 @@ class SyncEngine {
 
                                     // Due date writeback
                                     let dueDateDiffers = !datesAreEqualByDay(rTask.dueDate, oTask.dueDate)
-                                    if dueDateDiffers && config.enableDueDateWriteback {
+                                    // A checked-off occurrence always moves the date on,
+                                    // even with due-date writeback off. Otherwise the vault
+                                    // would push the finished date back to the reminder.
+                                    let occurrences = SyncEngine.completedOccurrences(
+                                        obsidian: oTask, reminder: rTask, destinationTasks: remindersTasks)
+                                    var newDue = rTask.dueDate
+                                    var seriesIsOver = false
+                                    if oTask.repeatsFromCompletion == true, let rule = oTask.repeatRule,
+                                       let done = occurrences.last {
+                                        // Reminders counted from the due date. Count from
+                                        // the day it was checked off instead.
+                                        let doneOn = done.completed ?? Date()
+                                        if let next = rule.next(after: doneOn) {
+                                            newDue = SyncEngine.keepingTime(of: oTask.dueDate, on: next)
+                                            metadataChanges.newRecurrence = .some(rule.taskNotesValue(start: doneOn))
+                                        } else {
+                                            seriesIsOver = true
+                                            newDue = done.due
+                                        }
+                                    }
+                                    if dueDateDiffers && (config.enableDueDateWriteback || !occurrences.isEmpty) {
                                         debugLog("[SyncEngine] Due date changed in destination for \"\(oTask.title)\"")
-                                        metadataChanges.newDueDate = .some(rTask.dueDate)
-                                        taskForReminders.dueDate = rTask.dueDate
-                                        changeDescriptions.append("Due date → \(rTask.dueDate.map { DateFormatter.obsidianDateFormatter.string(from: $0) } ?? "removed")")
+                                        metadataChanges.newDueDate = .some(newDue)
+                                        taskForReminders.dueDate = newDue
+                                        changeDescriptions.append("Due date → \(newDue.map { DateFormatter.obsidianDateFormatter.string(from: $0) } ?? "removed")")
                                     }
 
                                     // Start date writeback
@@ -863,6 +968,17 @@ class SyncEngine {
                                         metadataChanges.newStartDate = .some(rTask.startDate)
                                         taskForReminders.startDate = rTask.startDate
                                         changeDescriptions.append("Start date → \(rTask.startDate.map { DateFormatter.obsidianDateFormatter.string(from: $0) } ?? "removed")")
+                                    }
+
+                                    // Repeat writeback
+                                    if repeatEdited {
+                                        debugLog("[SyncEngine] Repeat changed in destination for \"\(oTask.title)\"")
+                                        if let rule = rTask.repeatRule, let start = newDue {
+                                            metadataChanges.newRecurrence = .some(rule.taskNotesValue(start: start))
+                                        } else {
+                                            metadataChanges.newRecurrence = .some(nil)
+                                        }
+                                        changeDescriptions.append("Repeat → \(rTask.repeatRule?.text ?? "removed")")
                                     }
 
                                     // Priority writeback
@@ -905,7 +1021,21 @@ class SyncEngine {
                                                 )
                                             }
                                             do {
+                                                for occurrence in occurrences {
+                                                    try source.recordCompletedOccurrence(task: adjustedTask, occurrence: occurrence.due, config: config)
+                                                }
                                                 try source.updateTaskMetadata(task: adjustedTask, changes: metadataChanges, config: config)
+                                                if seriesIsOver {
+                                                    // Take the repeat off first: completing a
+                                                    // repeating reminder only moves it on.
+                                                    let done = occurrences.last?.completed ?? Date()
+                                                    try source.markTaskComplete(task: adjustedTask, completionDate: done, config: config)
+                                                    taskForReminders.repeatRule = nil
+                                                    taskForReminders.recurrenceRule = nil
+                                                    try await destination.updateTask(withId: mapping.remindersId, from: taskForReminders, config: config)
+                                                    taskForReminders.isCompleted = true
+                                                    taskForReminders.completedDate = done
+                                                }
                                                 if let fp = oTask.obsidianSource?.filePath { filesWrittenByEngine.insert(fp) }
                                             } catch {
                                                 debugLog("[SyncEngine] Metadata writeback failed for \"\(oTask.title)\": \(error)")
@@ -933,7 +1063,7 @@ class SyncEngine {
                             // completion flowing FROM the destination (e.g. Things 3 Logbook).
                             // The task is already in its final state there; sending a redundant
                             // update can fail for tasks in the Logbook/archive.
-                            let completionFromDestination = completionDiffers && rTask.isCompleted && !oTask.isCompleted
+                            let completionFromDestination = completionDiffers && rTask.isCompleted && !oTask.isCompleted && !movedOn
                             let needsDestinationUpdate = !completionFromDestination || oChanged
 
                             if !config.dryRunMode {
@@ -961,7 +1091,8 @@ class SyncEngine {
                                         obsidianId: mapping.obsidianId,
                                         remindersId: mapping.remindersId,
                                         obsidianHash: mapping.lastObsidianHash,
-                                        remindersHash: mapping.lastRemindersHash
+                                        remindersHash: mapping.lastRemindersHash,
+                                        remindersRepeat: mapping.lastRemindersRepeat
                                     )
                                 } else {
                                     // Store each side's post-sync fingerprint.
@@ -997,7 +1128,8 @@ class SyncEngine {
                                         obsidianId: mapping.obsidianId,
                                         remindersId: mapping.remindersId,
                                         obsidianHash: SyncState.generateTaskHash(taskForReminders),
-                                        remindersHash: SyncState.generateTaskHash(observedReminder ?? reminderStateAfterSync)
+                                        remindersHash: SyncState.generateTaskHash(observedReminder ?? reminderStateAfterSync),
+                                        remindersRepeat: observedReminder?.repeatKey
                                     )
                                 }
                             }
@@ -1017,6 +1149,8 @@ class SyncEngine {
                                 errorMessage: error.localizedDescription
                             ))
                         }
+                    } else if source.writesRepeats, mapping.lastRemindersRepeat != rTask.repeatKey, !config.dryRunMode {
+                        syncState.recordRepeat(rTask.repeatKey, obsidianId: mapping.obsidianId)
                     }
 
                     processedObsidianIds.insert(mapping.obsidianId)
@@ -1417,7 +1551,8 @@ class SyncEngine {
                             obsidianId: obsidianId,
                             remindersId: matched.id,
                             obsidianHash: pushOK == nil ? "" : SyncState.generateTaskHash(task),
-                            remindersHash: SyncState.generateTaskHash(observedReminder ?? matched.task)
+                            remindersHash: SyncState.generateTaskHash(observedReminder ?? matched.task),
+                            remindersRepeat: observedReminder?.repeatKey
                         )
                     }
 
@@ -1699,11 +1834,13 @@ class SyncEngine {
                     config: config
                 )
                 let hash = SyncState.generateTaskHash(item.task)
+                let created = item.task.repeatRule == nil ? nil : await destination.currentTask(withId: reminderId)
                 syncState.addOrUpdateMapping(
                     obsidianId: item.obsidianId,
                     remindersId: reminderId,
                     obsidianHash: hash,
-                    remindersHash: hash
+                    remindersHash: hash,
+                    remindersRepeat: created?.repeatKey
                 )
                 result.created += 1
                 result.details.append(SyncLogDetail(

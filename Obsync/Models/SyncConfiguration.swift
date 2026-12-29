@@ -921,7 +921,7 @@ class SyncConfiguration: ObservableObject, Codable {
     /// outside — #88 was a bug precisely because the winning rule wasn't visible.
     /// This is the single source of truth; `resolveTargetList` is a thin wrapper,
     /// so the explanation can never drift from the actual decision.
-    func explainTargetList(tag: String?, filePath: String?, tags: [String] = [], heading: String? = nil, noteTags: [String] = []) -> (list: String, reason: String) {
+    func explainTargetList(tag: String?, filePath: String?, tags: [String] = [], heading: String? = nil, noteTags: [String] = [], contexts: [String] = []) -> (list: String, reason: String) {
         let cleanTag = {
             guard let tag = tag else { return "" }
             return (tag.hasPrefix("#") || tag.hasPrefix("+")) ? String(tag.dropFirst()) : tag
@@ -987,6 +987,14 @@ class SyncConfiguration: ObservableObject, Codable {
                 } else {
                     break
                 }
+            }
+        }
+
+        // 1a′. `@context` mappings (TaskNotes). The `@` keeps them apart from tags,
+        // so a task can carry both and an explicit tag mapping still wins.
+        for context in contexts {
+            if let mapping = listMappings.first(where: { $0.obsidianTag.lowercased() == "@" + context.lowercased() }) {
+                return (mapping.remindersList, "context mapping “@\(context)”")
             }
         }
 
@@ -1088,22 +1096,36 @@ class SyncConfiguration: ObservableObject, Codable {
     }
 
     /// The destination list for a task. See `explainTargetList` for the reasoning.
-    func resolveTargetList(tag: String?, filePath: String?, tags: [String] = [], heading: String? = nil, noteTags: [String] = []) -> String {
-        explainTargetList(tag: tag, filePath: filePath, tags: tags, heading: heading, noteTags: noteTags).list
+    func resolveTargetList(tag: String?, filePath: String?, tags: [String] = [], heading: String? = nil, noteTags: [String] = [], contexts: [String] = []) -> String {
+        explainTargetList(tag: tag, filePath: filePath, tags: tags, heading: heading, noteTags: noteTags, contexts: contexts).list
     }
 
     /// The destination list for a scanned task — every routing input comes from
     /// the task itself, so a caller cannot forget one.
     func resolveTargetList(for task: SyncTask) -> String {
-        resolveTargetList(tag: task.targetList,
-                          filePath: task.obsidianSource?.filePath,
-                          tags: task.tags,
-                          heading: task.obsidianSource?.sectionHeading,
-                          noteTags: task.obsidianSource?.noteTags ?? [])
+        // With several values ("quick, errands"), the one that names a list decides.
+        let named = task.listCandidates?.first { candidate in
+            listMappings.contains {
+                $0.obsidianTag.trimmingCharacters(in: CharacterSet(charactersIn: "#+@")).caseInsensitiveCompare(candidate) == .orderedSame
+            } || configuredListNames.contains { Self.spaceless($0).caseInsensitiveCompare(Self.spaceless(candidate)) == .orderedSame }
+        }
+        return resolveTargetList(tag: named ?? task.targetList,
+                                 filePath: task.obsidianSource?.filePath,
+                                 tags: task.tags,
+                                 heading: task.obsidianSource?.sectionHeading,
+                                 noteTags: task.obsidianSource?.noteTags ?? [],
+                                 contexts: task.contexts ?? [])
+    }
+
+    /// The context that an `@context` mapping gives `listName`, without the `@`.
+    func contextForList(_ listName: String) -> String? {
+        listMappings.first {
+            $0.obsidianTag.hasPrefix("@") && $0.obsidianTag.count > 1 && $0.remindersList.lowercased() == listName.lowercased()
+        }.map { String($0.obsidianTag.dropFirst()) }
     }
 
     func obsidianTagForList(_ listName: String) -> String? {
-        return listMappings.first { $0.remindersList.lowercased() == listName.lowercased() }?.obsidianTag
+        return listMappings.first { !$0.obsidianTag.hasPrefix("@") && $0.remindersList.lowercased() == listName.lowercased() }?.obsidianTag
     }
 
     /// The tag (without `#`) to write on a vault line for a reminder that lives
