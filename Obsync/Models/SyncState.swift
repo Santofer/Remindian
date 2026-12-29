@@ -81,6 +81,10 @@ class SyncState: Codable {
         var lastObsidianHash: String
         var lastRemindersHash: String
         var lastSyncDate: Date
+        /// The reminder's repeat as last seen (`SyncTask.repeatKey`). Compared with
+        /// itself, not with the vault, because Reminders rewords some rules. Nil
+        /// when not recorded yet, also in state files from earlier versions.
+        var lastRemindersRepeat: String?
 
         func hasObsidianChanged(currentHash: String) -> Bool {
             return currentHash != lastObsidianHash
@@ -252,13 +256,14 @@ class SyncState: Codable {
         return idxByObsidianId[obsidianId] != nil
     }
 
-    func addOrUpdateMapping(obsidianId: String, remindersId: String, obsidianHash: String, remindersHash: String) {
+    func addOrUpdateMapping(obsidianId: String, remindersId: String, obsidianHash: String, remindersHash: String, remindersRepeat: String? = nil) {
         let newMapping = TaskMapping(
             obsidianId: obsidianId,
             remindersId: remindersId,
             lastObsidianHash: obsidianHash,
             lastRemindersHash: remindersHash,
-            lastSyncDate: Date()
+            lastSyncDate: Date(),
+            lastRemindersRepeat: remindersRepeat
         )
 
         if let i = idxByObsidianId[obsidianId] {
@@ -280,6 +285,11 @@ class SyncState: Codable {
             idxByObsidianId[obsidianId] = i
             idxByRemindersId[remindersId] = i
         }
+    }
+
+    func recordRepeat(_ key: String, obsidianId: String) {
+        guard let i = idxByObsidianId[obsidianId] else { return }
+        mappings[i].lastRemindersRepeat = key
     }
 
     func removeMapping(obsidianId: String) {

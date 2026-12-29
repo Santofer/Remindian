@@ -27,6 +27,10 @@ protocol TaskSource {
     /// Surgically update task metadata (due date, start date, priority) in the source.
     func updateTaskMetadata(task: SyncTask, changes: MetadataChanges, config: SyncConfiguration) throws
 
+    /// Whether a repeat changed in the destination can be written back
+    /// (`MetadataChanges.newRecurrence`).
+    var writesRepeats: Bool { get }
+
     /// Record that one occurrence of a repeating task was completed in the
     /// destination while the task itself stays open for its next occurrence.
     func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws
@@ -41,6 +45,7 @@ protocol TaskSource {
 
 /// Sources that keep no per-occurrence history don't need to opt in.
 extension TaskSource {
+    var writesRepeats: Bool { false }
     func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws {}
 }
 
@@ -50,8 +55,9 @@ struct MetadataChanges {
     var newStartDate: Date?? = nil
     var newPriority: SyncTask.Priority? = nil  // nil = no change
     var newTags: [String]? = nil  // nil = no change, [] = remove all, ["#tag"] = set
+    var newRecurrence: String?? = nil  // RRULE; same convention as the dates
 
     var hasChanges: Bool {
-        return newDueDate != nil || newStartDate != nil || newPriority != nil || newTags != nil
+        return newDueDate != nil || newStartDate != nil || newPriority != nil || newTags != nil || newRecurrence != nil
     }
 }

@@ -563,7 +563,7 @@ struct ListMappingsView: View {
                 // when items are removed by id. (#62.3)
                 ForEach(syncManager.config.listMappings) { mapping in
                     HStack {
-                        Text(mapping.obsidianTag.hasPrefix("+") ? mapping.obsidianTag : "#\(mapping.obsidianTag)")
+                        Text(mapping.obsidianTag.hasPrefix("+") || mapping.obsidianTag.hasPrefix("@") ? mapping.obsidianTag : "#\(mapping.obsidianTag)")
                             .fontWeight(.medium)
                             .foregroundColor(.accentColor)
 
@@ -588,7 +588,7 @@ struct ListMappingsView: View {
             .frame(minHeight: 100)
 
             HStack {
-                TextField("Tag (e.g., work or +project)", text: $newTag)
+                TextField("Tag or @context (e.g., work, @office)", text: $newTag)
                     .textFieldStyle(.roundedBorder)
                     .frame(minWidth: 120, maxWidth: 250)
 

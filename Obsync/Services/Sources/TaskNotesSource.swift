@@ -492,6 +492,8 @@ class TaskNotesSource: TaskSource {
         try content.write(to: fileURL, atomically: true, encoding: .utf8)
     }
 
+    var writesRepeats: Bool { true }
+
     /// Log one finished occurrence in `complete_instances`, the way TaskNotes does.
     /// The note stays open; its date moves with the metadata writeback.
     func recordCompletedOccurrence(task: SyncTask, occurrence: Date, config: SyncConfiguration) throws {
@@ -556,10 +558,19 @@ class TaskNotesSource: TaskSource {
 
         if integrationMode == .cli, effectiveMtnPath != nil {
             try updateTaskMetadataViaCli(task: task, changes: changes, config: config)
+            // The CLI has no option for the repeat, so that part goes to the file.
+            guard changes.newRecurrence != nil else { return }
+            var rest = MetadataChanges()
+            rest.newRecurrence = changes.newRecurrence
+            try updateTaskMetadataInFile(source: source, changes: rest, config: config)
             return
         }
 
         // Fallback to file-based
+        try updateTaskMetadataInFile(source: source, changes: changes, config: config)
+    }
+
+    private func updateTaskMetadataInFile(source: SyncTask.ObsidianSource, changes: MetadataChanges, config: SyncConfiguration) throws {
         let fileURL = URL(fileURLWithPath: resolveFullPath(source: source, config: config))
         guard fileManager.fileExists(atPath: fileURL.path) else {
             throw ObsidianError.fileNotFound(fileURL.path)
@@ -569,6 +580,15 @@ class TaskNotesSource: TaskSource {
         try backupService.backupFile(at: fileURL)
 
         var content = try String(contentsOf: fileURL, encoding: .utf8)
+
+        if let recurrence = changes.newRecurrence {
+            if let rrule = recurrence {
+                content = updateFrontmatterField(in: content, field: "recurrence", value: rrule)
+            } else {
+                content = removeFrontmatterField(in: content, field: "recurrence")
+                content = removeFrontmatterField(in: content, field: "recurrence_anchor")
+            }
+        }
 
         if let dueDateChange = changes.newDueDate {
             if let date = dueDateChange {
@@ -771,13 +791,25 @@ class TaskNotesSource: TaskSource {
         // Write list field value when using project/context (#20)
         if let targetList = task.targetList, !targetList.isEmpty {
             let lf = listField.lowercased()
-            if lf == "project" {
-                frontmatter += "\(fm.project): \(targetList)\n"
-            } else if lf == "context" {
-                frontmatter += "\(fm.context): \(targetList)\n"
+            // TaskNotes keeps contexts and projects as lists. The default list is
+            // where a task goes without one, so it isn't worth naming: it only
+            // showed up as a "Reminders" context on everything added on the phone.
+            if let context = config.contextForList(targetList) {
+                let field = fm.context.lowercased().hasPrefix("context") ? fm.context : "contexts"
+                frontmatter += "\(field):\n  - \(context)\n"
+            } else if lf == "project" || lf == "context" {
+                if targetList.caseInsensitiveCompare(config.defaultList) != .orderedSame {
+                    frontmatter += "\(lf == "project" ? fm.project : fm.context):\n  - \(targetList)\n"
+                }
             } else if lf != "tags" {
                 frontmatter += "\(listField): \(targetList)\n"
             }
+        }
+
+        // Without this the next sync would see a note that doesn't repeat, and
+        // take the repeat off the reminder.
+        if !task.isCompleted, let rule = task.repeatRule, let due = task.dueDate {
+            frontmatter += "recurrence: \(rule.taskNotesValue(start: due))\nrecurrence_anchor: scheduled\n"
         }
 
         frontmatter += "dateCreated: \(dateFormatter.string(from: Date()))\n"
@@ -877,6 +909,19 @@ class TaskNotesSource: TaskSource {
         return result.trimmingCharacters(in: .whitespaces)
     }
 
+    /// One YAML list item: no quotes, no wikilink brackets.
+    private func cleanListValue(_ raw: String) -> String {
+        stripWikilinks(raw.trimmingCharacters(in: CharacterSet(charactersIn: " \"'")))
+    }
+
+    /// A field's values, whether it is a scalar or an inline list (`[a, b]`).
+    private func splitListValue(_ value: String) -> [String] {
+        guard value.hasPrefix("["), value.hasSuffix("]"), !value.hasPrefix("[[") || value.hasPrefix("[[[") else {
+            return [cleanListValue(value)].filter { !$0.isEmpty }
+        }
+        return value.dropFirst().dropLast().components(separatedBy: ",").map(cleanListValue).filter { !$0.isEmpty }
+    }
+
     /// Parse a single TaskNotes .md file into a SyncTask.
     private func parseTaskNotesFile(_ fileURL: URL, vaultPath: String) throws -> SyncTask {
         let content = try String(contentsOf: fileURL, encoding: .utf8)
@@ -895,8 +940,7 @@ class TaskNotesSource: TaskSource {
         var completedDate: Date?
         var tags: [String] = []
         var title = fileURL.deletingPathExtension().lastPathComponent
-        var projectValue: String?
-        var contextValue: String?
+        var listValues: [String: [String]] = [:]  // Every value of a field, scalar or list
         var customFieldValues: [String: String] = [:]  // For custom list field lookup
 
         let fm = fieldMapping
@@ -921,8 +965,16 @@ class TaskNotesSource: TaskSource {
             }
 
             if inFrontmatter && !frontmatterEnded {
+                if trimmed.hasPrefix("- "), let key = lastArrayKey {
+                    // YAML multi-line array item. Checked before the `key: value`
+                    // case: an item can contain a colon ("[[Trip: Rome]]").
+                    let item = cleanListValue(String(trimmed.dropFirst(2)))
+                    if !item.isEmpty {
+                        listValues[key, default: []].append(item)
+                        if fm.fieldLookup[key] == "tags" { tags.append("#\(item)") }
+                    }
                 // Parse YAML fields
-                if let colonIndex = trimmed.firstIndex(of: ":") {
+                } else if let colonIndex = trimmed.firstIndex(of: ":") {
                     let key = String(trimmed[..<colonIndex]).trimmingCharacters(in: .whitespaces)
                     var value = String(trimmed[trimmed.index(after: colonIndex)...]).trimmingCharacters(in: .whitespaces)
                     // Strip YAML quotes if present (#28)
@@ -934,6 +986,7 @@ class TaskNotesSource: TaskSource {
                     // Store all field values for custom list field lookup (#20)
                     if !value.isEmpty {
                         customFieldValues[keyLower] = value
+                        listValues[keyLower] = splitListValue(value)
                     }
 
                     // Use field mapping to identify which property this field represents (#19)
@@ -971,12 +1024,6 @@ class TaskNotesSource: TaskSource {
                         if !cleaned.isEmpty {
                             tags = cleaned.components(separatedBy: ",").map { "#\($0.trimmingCharacters(in: .whitespaces))" }
                         }
-                        lastArrayKey = "tags"
-                    case "project":
-                        projectValue = stripWikilinks(value)
-                        lastArrayKey = nil
-                    case "context":
-                        contextValue = stripWikilinks(value)
                         lastArrayKey = nil
                     default:
                         // Also check for legacy field names that aren't in the mapping
@@ -990,12 +1037,7 @@ class TaskNotesSource: TaskSource {
                         }
                         lastArrayKey = nil
                     }
-                } else if trimmed.hasPrefix("- ") && lastArrayKey == "tags" {
-                    // YAML multi-line array item (under tags:)
-                    let tagValue = String(trimmed.dropFirst(2)).trimmingCharacters(in: .whitespaces)
-                    if !tagValue.isEmpty {
-                        tags.append("#\(tagValue)")
-                    }
+                    if value.isEmpty { lastArrayKey = keyLower }
                 } else {
                     lastArrayKey = nil
                 }
@@ -1018,31 +1060,37 @@ class TaskNotesSource: TaskSource {
 
         // Determine target list based on listField setting (#20)
         let targetList: String?
+        let firstTag = tags.first.map { $0.hasPrefix("#") ? String($0.dropFirst()) : $0 }
+        func values(_ field: String) -> [String] { listValues[field.lowercased().trimmingCharacters(in: .whitespaces)] ?? [] }
+        func withoutAt(_ v: String) -> String { v.hasPrefix("@") ? String(v.dropFirst()) : v }
+        let candidates: [String]
         switch listField.lowercased() {
-        case "project":
-            targetList = projectValue
-        case "context":
-            targetList = contextValue
-        case "tags":
-            targetList = tags.first.map { $0.hasPrefix("#") ? String($0.dropFirst()) : $0 }
-        default:
-            // Custom field name — look it up in parsed values
-            if let customValue = customFieldValues[listField.lowercased()], !customValue.isEmpty {
-                targetList = stripWikilinks(customValue)
-            } else {
-                targetList = tags.first.map { $0.hasPrefix("#") ? String($0.dropFirst()) : $0 }
-            }
+        case "project": candidates = values(fm.project)
+        case "context": candidates = values(fm.context).map(withoutAt)
+        case "tags": candidates = []
+        default: candidates = values(listField)  // Custom field name
+        }
+        switch listField.lowercased() {
+        case "project", "context": targetList = candidates.first
+        default: targetList = candidates.first ?? firstTag
+        }
+        // `contexts` is TaskNotes' own name for the field; the mapping may point
+        // the context property somewhere else.
+        var contexts: [String] = []
+        for field in [fm.context, "contexts", "context"] {
+            for v in values(field).map(withoutAt) where !contexts.contains(v) { contexts.append(v) }
         }
 
-        // Repeats that count from completion have no Reminders equivalent: Apple
-        // always rolls from the due date.
-        var recurrenceRule: String?
-        if !isCompleted, let rrule = customFieldValues["recurrence"],
-           customFieldValues["recurrence_anchor"]?.lowercased() != "completion" {
-            recurrenceRule = RecurrenceConverter.obsidianRule(fromRRule: rrule, dueDate: dueDate)
+        // Reminders always counts from the due date. For a repeat that counts from
+        // completion the engine corrects the next date once it is checked off.
+        let fromCompletion = customFieldValues["recurrence_anchor"]?.lowercased() == "completion"
+        var repeatRule: RepeatRule?
+        if !isCompleted, let rrule = customFieldValues["recurrence"], let due = dueDate {
+            repeatRule = RepeatRule(rrule: rrule, fromCompletion: fromCompletion)
+            if repeatRule?.isOver(after: due) == true { repeatRule = nil }
         }
 
-        return SyncTask(
+        var task = SyncTask(
             title: title,
             isCompleted: isCompleted,
             priority: priority,
@@ -1058,8 +1106,14 @@ class TaskNotesSource: TaskSource {
                 originalLine: "# \(title)"
             ),
             lastModified: completedDate ?? Date(),
-            recurrenceRule: recurrenceRule
+            recurrenceRule: repeatRule?.text
         )
+        task.repeatRule = repeatRule
+        task.repeatsFromCompletion = fromCompletion
+        task.hasUnsupportedRepeat = repeatRule == nil && customFieldValues["recurrence"] != nil
+        task.contexts = contexts.isEmpty ? nil : contexts
+        task.listCandidates = candidates.isEmpty ? nil : candidates
+        return task
     }
 
     // MARK: - HTTP API
@@ -1209,7 +1263,7 @@ class TaskNotesSource: TaskSource {
                     break
                 }
             }
-            if inFrontmatter && trimmed.lowercased().hasPrefix("\(field):") {
+            if inFrontmatter && trimmed.lowercased().hasPrefix("\(field.lowercased()):") {
                 lines[i] = "\(field): \(value)"
                 fieldFound = true
             }
@@ -1228,7 +1282,7 @@ class TaskNotesSource: TaskSource {
                 inFrontmatter = !inFrontmatter
                 return false
             }
-            if inFrontmatter && trimmed.lowercased().hasPrefix("\(field):") {
+            if inFrontmatter && trimmed.lowercased().hasPrefix("\(field.lowercased()):") {
                 return true
             }
             return false
